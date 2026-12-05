@@ -1,0 +1,327 @@
+/* ==========================================================================
+   PixelBro on a desktop browser: a full-window web app (2026-12-03, third pass)
+   Every desktop browser, the host's and everyone else's, gets this layout (only phones and small windows get the
+   touch layout, body.remote-mode). A clear-glass sidebar on the left (brand, pages, and the live-status, restart and
+   power buttons), and the page itself in one large glass panel beside it: a top bar with the page's name and status,
+   then the page, using the whole window. Chat is two panes (channels | conversation) with the conversation centred and
+   a floating glass composer. The live status (HUD) floats as a glass panel on the right.
+   Same HTML and features as the phone layout: this file only re-lays them out for windows wider than 960 px. Colours
+   come from the theme tokens in glass.css (light/dark and every theme still apply).
+   ========================================================================== */
+
+@media (min-width: 961px) {
+
+  /* ---------------------------------------------------------------- tokens */
+  :root[data-skin] body:not(.remote-mode):not(.remote-preview) {
+    --dk-side: 244px;
+    --dk-gap: 10px;
+    --dk-top: 58px;
+    --dk-radius: 20px;
+    --dk-max: 1320px;
+    --dk-chat: 880px;
+    --dk-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI Variable", "Segoe UI", Roboto, system-ui, sans-serif;
+    --dk-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+    /* clear glass: the sidebar lets the wallpaper through, the page panel is a touch denser so text stays easy to read */
+    --dk-side-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.035));
+    --dk-panel: linear-gradient(180deg, rgba(14, 16, 28, 0.5), rgba(10, 12, 22, 0.58));
+    --dk-card: rgba(255, 255, 255, 0.045);
+    --dk-card-2: rgba(255, 255, 255, 0.075);
+    --dk-float: linear-gradient(180deg, rgba(30, 32, 48, 0.72), rgba(20, 22, 36, 0.8));
+    --dk-rim: inset 0 1px 0 rgba(255, 255, 255, 0.16), inset 0 0 0 1px rgba(255, 255, 255, 0.07);
+    --dk-line: rgba(255, 255, 255, 0.08);
+    --dk-hover: rgba(255, 255, 255, 0.06);
+    --dk-shadow: 0 2px 8px rgba(0, 0, 0, 0.18), 0 30px 80px -40px rgba(0, 0, 0, 0.75);
+    --dk-blur: blur(34px) saturate(185%);
+    /* a livelier wallpaper behind the glass (glass.css #glass-wall reads these) */
+    --wall-a: 0.5; --wall-b: 0.38; --wall-c: 0.32;
+    /* names the rest of this file and older rules use */
+    --site-card: var(--dk-card);
+    --site-line: var(--dk-line);
+    --site-shadow: var(--dk-rim);
+    --site-radius: 16px;
+    --header-h: var(--dk-top);
+    font-family: var(--dk-sans);
+    font-size: 15px;
+    line-height: 1.55;
+    letter-spacing: 0;
+    background: transparent;
+  }
+  :root[data-skin][data-theme="light"] body:not(.remote-mode):not(.remote-preview) {
+    --dk-side-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.46), rgba(255, 255, 255, 0.3));
+    --dk-panel: linear-gradient(180deg, rgba(255, 255, 255, 0.66), rgba(255, 255, 255, 0.58));
+    --dk-card: rgba(255, 255, 255, 0.62);
+    --dk-card-2: rgba(255, 255, 255, 0.82);
+    --dk-float: linear-gradient(180deg, rgba(255, 255, 255, 0.8), rgba(250, 250, 253, 0.86));
+    --dk-rim: inset 0 1px 0 rgba(255, 255, 255, 0.95), inset 0 0 0 1px rgba(255, 255, 255, 0.5), 0 0 0 1px rgba(15, 23, 42, 0.05);
+    --dk-line: rgba(15, 23, 42, 0.08);
+    --dk-hover: rgba(15, 23, 42, 0.05);
+    --dk-shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 30px 70px -40px rgba(30, 41, 59, 0.4);
+    --wall-a: 0.36; --wall-b: 0.28; --wall-c: 0.24;
+  }
+  :root[data-skin] body:not(.remote-mode):not(.remote-preview)::before { background-image: none !important; opacity: 0 !important; }
+  :root[data-skin] body:not(.remote-mode):not(.remote-preview) .left-rail::after, :root[data-skin] body:not(.remote-mode):not(.remote-preview) .floating-header::after, :root[data-skin] body:not(.remote-mode):not(.remote-preview) .panel-box::before, :root[data-skin] body:not(.remote-mode):not(.remote-preview) .panel-box::after { display: none !important; }
+
+  /* plain type for labels (codes and logs stay monospace) */
+  :root[data-skin] body:not(.remote-mode):not(.remote-preview) :is(.brand-tag, .header-subtitle, .status-capsule, .header-badge, .header-lan-label, .chat-rail-slide-btn,
+    .chat-archive-count, .route-select, .msg-meta-bar, .panel-title-left, .chip-badge, .form-heading, .priority-tag,
+    .theme-menu-title, .gallery-status, .gallery-tag, .gallery-card-meta, .lightbox-label, .hud-deck-title,
+    .hud-section-label, .ic-node-header, .memory-die-title, .hud-card-header, .code-widget-header, .mem-stat-title,
+    .cooldown-tier-title, .security-toast-title, .song-sub, .guest-code-label, .guest-code-summary,
+    .models-section-label, .role-sheet-eyebrow, .sheet-group-label, .model-option-badge, .model-option-meta,
+    .installed-meta, .health-meta, .device-card-meta, .elev-activity-head, .ms-note-h, .code-display-label, .msg-badge,
+    .capsule-text, .nav-label, .rail-action-text) {
+    font-family: var(--dk-sans);
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  /* ---------------------------------------------------------------- the window: sidebar + page panel */
+  :root[data-skin] body:not(.remote-mode):not(.remote-preview) .app-shell { flex-direction: row; gap: var(--dk-gap); padding: var(--dk-gap); box-sizing: border-box; }
+
+  /* Sidebar: brand, the pages, then live status / restart / power at the bottom */
+  :root[data-skin] body:not(.remote-mode):not(.remote-preview) .left-rail, :root[data-skin] body:not(.remote-mode):not(.remote-preview) .left-rail:hover {
+    position: relative;
+    width: var(--dk-side) !important;
+    min-width: var(--dk-side) !important;
+    height: 100%;
+    margin: 0 !important;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 4px;
+    padding: 14px 10px 10px;
+    border: 0;
+    border-radius: var(--dk-radius);
+    background: var(--dk-side-bg) !important;
+    box-shadow: var(--dk-rim), var(--dk-shadow) !important;
+    -webkit-backdrop-filter: var(--dk-blur);
+    backdrop-filter: var(--dk-blur);
+    overflow: hidden;
+    transition: none;
+    z-index: 70;
+  }
+  :root[data-skin] body:not(.remote-mode):not(.remote-preview) :is(.rail-brand-meta, .nav-label, .rail-action-text) { opacity: 1 !important; transform: none !important; pointer-events: auto; }
+  :root[data-skin] body:not(.remote-mode):not(.remote-preview) .rail-brand { display: flex; align-items: center; gap: 11px; padding: 2px 8px 14px; margin: 0 0 8px; border-bottom: 1px solid var(--dk-line); }
+  :root[data-skin] body:not(.remote-mode):not(.remote-preview) .rail-brand .reactor-die-core { width: 34px; height: 34px; }
+  :root[data-skin] body:not(.remote-mode):not(.remote-preview) .rail-brand-meta { display: flex !important; flex-direction: column; gap: 1px; width: auto !important; min-width: 0; }
+  :root[data-skin] body:not(.remote-mode):not(.remote-preview) .brand-name { font-family: var(--dk-display); font-size: 17px; font-weight: 760; letter-spacing: -0.02em; text-shadow: none; }
+  :root[data-skin] body:not(.remote-mode):not(.remote-preview) .brand-tag { display: block; font-size: 11.5px; font-weight: 600; color: var(--text-muted); letter-spacing: 0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  :root[data-skin] body:not(.remote-mode):not(.remote-preview) .rail-nav-group { flex-direction: column; gap: 2px; flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; }
+  :root[data-skin] body:not(.remote-mode):not(.remote-preview) .rail-nav-group::-webkit-scrollbar { display: none; }
+  :root[data-skin] body:not(.remote-mode):not(.remote-preview) .nav-btn {
+    height: 40px;
+    padding: 0 12px;
+    gap: 12px;
+    border: 0;
+    border-radius: 11px;
+    color: var(--text-secondary);
+    background: transparent !important;
+    box-shadow: none !important;
+    transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+  }
+  :root[data-skin] body:not(.remote-mode):not(.remote-preview) .nav-btn .nav-icon-wrap { width: 18px; height: 18px; opacity: 0.85; }
+  :root[data-skin] body:not(.remote-mode):not(.remote-preview) .nav-btn .nav-icon-wrap svg { width: 18px; height: 18px; }
+  :root[data-skin] body:not(.remote-mode):not(.remote-preview) .nav-label { display: inline !important; font-size: 14.5px; font-weight: 560; }
+  :root[data-skin] body:not(.remote-mode):not(.remote-preview) .nav-btn:hover { background: var(--dk-hover) !important; color: var(--text-strong); }
+  :root[data-skin] body:not(.remote-mode):not(.remote-preview) .nav-btn.active {
+    color: var(--text-strong);
+    background: linear-gradient(90deg, rgba(var(--accent-rgb), 0.24), rgba(var(--accent-rgb), 0.08)) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), inset 0 0 0 1px rgba(var(--accent-rgb), 0.28) !important;
+  }
+  :root[data-skin] body:not(.remote-mode):not(.remote-preview) .nav-btn.active .nav-icon-wrap { color: rgb(var(--accent-rgb)); opacity: 1; }
+  :root[data-skin] body:not(.remote-mode):not(.remote-preview) .nav-btn .nav-indicator { display: none; }
+  :root[data-skin] body:not(.remote-mode):not(.remote-preview) .rail-bottom-actions { display: flex; flex-direction: column; gap: 2px; padding-top: 8px; border-top: 1px solid var(--dk-line); }
+  :root[data-skin] body:not(.remote-mode):not(.remote-preview) .rail-icon-btn { height: 38px; padding: 0 12px; gap: 12px; border: 0; border-radius: 11px; color: var(--text-secondary); }
+  :root[data-skin] body:not(.remote-mode):not(.remote-preview) .rail-icon-btn svg { width: 17px; height: 17px; }
+  :root[data-skin] body:not(.remote-mode):not(.remote-preview) .rail-action-text { font-size: 14px; font-weight: 550; }
+  :root[data-skin] body:not(.remote-mode):not(.remote-preview) .rail-icon-btn:hover { background: var(--dk-hover); color: var(--text-strong); }
+  :root[data-skin] body:not(.remote-mode):not(.remote-preview) .hud-toggle-btn.is-on, :root[data-skin] body.hud-open:not(.remote-mode):not(.remote-preview) .hud-toggle-btn { color: rgb(var(--accent-rgb)); }
+  :root[data-skin] body:not(.remote-mode):not(.remote-preview) .rail-shutdown-btn:hover { background: rgba(var(--danger-rgb), 0.14); color: var(--danger-bright); }
+
+  /* The page panel: one large glass pane with a top bar, the page scrolling under it */
+  :root[data-skin] body:not(.remote-mode):not(.remote-preview) .center-stage {
+    flex: 1;
+    min-width: 0;
+    width: auto;
+    height: 100%;
+    margin: 0 !important;
+    border-radius: var(--dk-radius);
+    background: var(--dk-panel) !important;
+    box-shadow: var(--dk-rim), var(--dk-shadow);
+    -webkit-backdrop-filter: var(--dk-blur);
+    backdrop-filter: var(--dk-blur);
+    overflow: hidden;
+  }
+
+  /* Top bar: the page's name, who's here and what the server is doing; the actions live in the sidebar */
+  :root[data-skin] body:not(.remote-mode):not(.remote-preview) .floating-header {
+    height: var(--dk-top);
+    min-height: var(--dk-top);
+    padding: 0 14px 0 24px;
+    gap: 12px;
+    background: transparent !important;
+    border-bottom: 1px solid var(--dk-line);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  :root[data-skin] body:not(.remote-mode):not(.remote-preview) .floating-header :is(#btn-mobile-rail-toggle, .header-brand-wrap, #btn-header-hud, #btn-header-restart, #btn-header-shutdown) { display: none !important; }
+  :root[data-skin] body:not(.remote-mode):not(.remote-preview) .header-left-cluster { gap: 12px; }
+  :root[data-skin] body:not(.remote-mode):not(.remote-preview) .header-left-cluster::before { content: "Chat"; font: 720 19px/1 var(--dk-display); letter-spacing: -0.02em; color: var(--text-strong); white-space: nowrap; }
+  :root[data-skin] body:not(.remote-mode):not(.remote-preview):has(#tab-life.active-tab) .header-left-cluster::before { content: "Life OS"; }
+  :root[data-skin] body:not(.remote-mode):not(.remote-preview):has(#tab-gallery.active-tab) .header-left-cluster::before { content: "Gallery"; }
+  :root[data-skin] body:not(.remote-mode):not(.remote-preview):has(#tab-music.active-tab) .header-left-cluster::before { content: "Music"; }
+  :root[data-skin] body:not(.remote-mode):not(.remote-preview):has(#tab-models.active-tab) .header-left-cluster::before { content: "Models"; }
+  :root[data-skin] body:not(.remote-mode):not(.remote-preview):has(#tab-network.active-tab) .header-left-cluster::before { content: "Pixel Network"; }
+  :root[data-skin] body:not(.remote-mode):not(.remote-preview):has(#tab-devices.active-tab) .header-left-cluster::before { content: "Access"; }
+  :root[data-skin] body:not(.remote-mode):not(.remote-preview):has(#tab-settings.active-tab) .header-left-cluster::before { content: "Settings"; }
+  :root[data-skin] body:not(.remote-mode):not(.remote-preview) .floating-header :is(.header-capsule, .header-pill-btn, .header-badge) {
+    height: 32px;
+    border-radius: 10px !important;
+    font-size: 13px;
+    background: var(--dk-card) !important;
+    border: 0 !important;
+    box-shadow: var(--dk-rim) !important;
+  }
+  :root[data-skin] body:not(.remote-mode):not(.remote-preview) .floating-header .header-pill-btn:hover { background: var(--dk-card-2) !important; }
+  :root[data-skin] body:not(.remote-mode):not(.remote-preview) .floating-header .header-badge { display: inline-flex; align-items: center; padding: 0 11px; color: var(--text-secondary); font-weight: 600; }
+  :root[data-skin] body:not(.remote-mode):not(.remote-preview) .floating-header .user-capsule { color: var(--text-secondary); }
+
+  /* Pages: the whole width of the panel, wide content capped so lines stay readable */
+  :root[data-skin] body:not(.remote-mode):not(.remote-preview) .tab-view:not(#tab-command) { padding: 28px max(32px, calc((100% - var(--dk-max)) / 2)) 72px; }
+  :root[data-skin] body:not(.remote-mode):not(.remote-preview) .tab-view.active-tab { animation: dk-page 0.22s ease-out; }
+  :root[data-skin] body:not(.remote-mode):not(.remote-preview) #tab-command.active-tab { animation: none; }
+  :root[data-skin] body:not(.remote-mode):not(.remote-preview) .tab-view > :is(.panel-box, .section-grid, .models-hero, div, section) { width: 100%; }
+  :root[data-skin] body:not(.remote-mode):not(.remote-preview) .models-hero-title { font-family: var(--dk-display); font-size: 30px; font-weight: 760; letter-spacing: -0.025em; }
+  :root[data-skin] body:not(.remote-mode):not(.remote-preview) .models-hero { padding: 0 0 8px; margin-bottom: 20px; background: none; border: 0; box-shadow: none; }
+
+  /* Chat: channels on the left, the conversation centred on the right, a floating glass composer */
+  :root[data-skin] body:not(.remote-mode):not(.remote-preview) #tab-command { padding: 0; overflow: hidden; }
+  :root[data-skin] body:not(.remote-mode):not(.remote-preview) #tab-command .command-workspace-split { height: 100%; width: 100%; max-width: none; margin: 0; border: 0; }
+  :root[data-skin] body:not(.remote-mode):not(.remote-preview) .chat-left-rail, :root[data-skin] body:not(.remote-mode):not(.remote-preview) .chat-left-rail.expanded {
+    width: 272px; min-width: 272px;
+    padding: 14px 10px 10px;
+    background: rgba(var(--ink-rgb), 0.025) !important;
+    border-right: 1px solid var(--dk-line);
+    -webkit-backdrop-filter: none; backdrop-filter: none;
+  }
+  :root[data-skin] body:not(.remote-mode):not(.remote-preview) .chat-rail-tabs-list { gap: 2px; padding: 4px 2px 12px; }
+  :root[data-skin] body:not(.remote-mode):not(.remote-preview) .chat-rail-tab { border-radius: 11px; padding: 9px 10px; transition: background 0.12s ease; }
+  :root[data-skin] body:not(.remote-mode):not(.remote-preview) .chat-rail-tab:hover { background: var(--dk-hover); }
+  :root[data-skin] body:not(.remote-mode):not(.remote-preview) .chat-rail-tab.active { background: rgba(var(--accent-rgb), 0.14); box-shadow: inset 0 0 0 1px rgba(var(--accent-rgb), 0.26); }
+  :root[data-skin] body:not(.remote-mode):not(.remote-preview) .chat-rail-tab.active::before { display: none; }
+  :root[data-skin] body:not(.remote-mode):not(.remote-preview) .chat-tab-icon-wrap { border-radius: 9px; background: var(--dk-card-2); }
+  :root[data-skin] body:not(.remote-mode):not(.remote-preview) .chat-tab-full-name { font-size: 14.5px; font-weight: 600; }
+  :root[data-skin] body:not(.remote-mode):not(.remote-preview) .chat-tab-owner { font-size: 12.5px; }
+  :root[data-skin] body:not(.remote-mode):not(.remote-preview) .chat-stream { gap: 18px; padding: 30px max(32px, calc((100% - var(--dk-chat)) / 2)) 18px; }
+  :root[data-skin] body:not(.remote-mode):not(.remote-preview) .quick-chips-bar { padding: 4px max(32px, calc((100% - var(--dk-chat)) / 2)); }
+  :root[data-skin] body:not(.remote-mode):not(.remote-preview) .chip-btn { height: 32px; border-radius: 999px; background: var(--dk-card) !important; border: 0 !important; box-shadow: var(--dk-rim); font-size: 12.5px; }
+  :root[data-skin] body:not(.remote-mode):not(.remote-preview) .chip-btn:hover { background: var(--dk-card-2) !important; color: var(--text-strong); }
+
+  /* ---------------------------------------------------------------- messages */
+  :root[data-skin] body:not(.remote-mode):not(.remote-preview) .msg-card { border: 0; border-radius: 18px; padding: 12px 16px 14px; box-shadow: none; animation-duration: 0.15s; }
+  :root[data-skin] body:not(.remote-mode):not(.remote-preview) .msg-card.assistant-msg {
+    background: var(--dk-card) !important;
+    border: 0 !important;
+    box-shadow: var(--dk-rim) !important;
+    -webkit-backdrop-filter: none; backdrop-filter: none;
+    max-width: 100%;
+  }
+  :root[data-skin] body:not(.remote-mode):not(.remote-preview) :is(.msg-card.user-msg, .msg-card:not(.assistant-msg)) { max-width: min(72%, 640px); border-radius: 18px 18px 6px 18px !important; }
+  :root[data-skin] body:not(.remote-mode):not(.remote-preview) .msg-meta-bar { margin-bottom: 4px; gap: 10px; }
+  :root[data-skin] body:not(.remote-mode):not(.remote-preview) .msg-badge { font-size: 12.5px; font-weight: 600; color: var(--text-muted); background: none; border: 0; padding: 0; }
+  :root[data-skin] body:not(.remote-mode):not(.remote-preview) .msg-meta-right { font-family: var(--dk-sans); font-size: 12px; color: var(--text-subtle); }
+  :root[data-skin] body:not(.remote-mode):not(.remote-preview) .msg-body { font-size: 15.5px; line-height: 1.62; }
+  :root[data-skin] body:not(.remote-mode):not(.remote-preview) .msg-model { font-weight: 500; opacity: 0.7; margin-left: 4px; }
+  :root[data-skin] body:not(.remote-mode):not(.remote-preview) :is(.generated-img-wrap img, .msg-card video) { border-radius: 12px; }
+
+  /* composer: a floating capsule of glass */
+  :root[data-skin] body:not(.remote-mode):not(.remote-preview) .composer-dock {
+    width: calc(100% - 64px);
+    max-width: var(--dk-chat);
+    margin: 8px auto 20px;
+    padding: 7px 7px 7px 10px;
+    border: 0 !important;
+    border-radius: 22px !important;
+    background: var(--dk-card-2) !important;
+    box-shadow: var(--dk-rim), 0 18px 44px -20px rgba(0, 0, 0, 0.6) !important;
+    -webkit-backdrop-filter: var(--dk-blur); backdrop-filter: var(--dk-blur);
+  }
+  :root[data-skin] body:not(.remote-mode):not(.remote-preview) .composer-dock:focus-within { box-shadow: var(--dk-rim), 0 0 0 3px rgba(var(--accent-rgb), 0.2), 0 18px 44px -20px rgba(0, 0, 0, 0.6) !important; }
+  :root[data-skin] body:not(.remote-mode):not(.remote-preview) #prompt-input { font-family: var(--dk-sans); font-size: 15.5px; }
+  :root[data-skin] body:not(.remote-mode):not(.remote-preview) .composer-send-btn { border-radius: 15px !important; width: 40px; height: 40px; }
+  :root[data-skin] body:not(.remote-mode):not(.remote-preview) .route-select { border-radius: 12px !important; }
+
+  /* ---------------------------------------------------------------- cards, buttons, fields */
+  :root[data-skin] body:not(.remote-mode):not(.remote-preview) :is(.panel-box, .hud-card, .memory-die-card, .theme-card, .code-display-card, .host-code-card) {
+    border: 0 !important;
+    border-radius: var(--site-radius) !important;
+    background: var(--dk-card) !important;
+    box-shadow: var(--dk-rim) !important;
+    -webkit-backdrop-filter: none; backdrop-filter: none;   /* the page panel already blurs what's behind it */
+  }
+  :root[data-skin] body:not(.remote-mode):not(.remote-preview) .panel-box { padding: 24px 28px; margin-bottom: 22px; }
+  :root[data-skin] body:not(.remote-mode):not(.remote-preview) .panel-title { margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid var(--dk-line); }
+  :root[data-skin] body:not(.remote-mode):not(.remote-preview) .panel-title-left { font-family: var(--dk-display); font-size: 19px; font-weight: 720; letter-spacing: -0.02em; color: var(--text-strong); }
+  :root[data-skin] body:not(.remote-mode):not(.remote-preview) .panel-glow-dot { display: none; }
+  :root[data-skin] body:not(.remote-mode):not(.remote-preview) .panel-desc { font-size: 14.5px; color: var(--text-secondary); max-width: 780px; }
+  :root[data-skin] body:not(.remote-mode):not(.remote-preview) .panel-box :is([class*="-card"]:not(.panel-box):not(.msg-card):not(.theme-card):not(.skin-card)) { border-radius: 14px; border-color: var(--dk-line); }
+  :root[data-skin] body:not(.remote-mode):not(.remote-preview) .section-grid { gap: 22px; }
+
+  :root[data-skin] body:not(.remote-mode):not(.remote-preview) :is(.btn-crimson, .btn-outline) { border-radius: 11px !important; font-weight: 600; padding-left: 16px; padding-right: 16px; }
+  :root[data-skin] body:not(.remote-mode):not(.remote-preview) .btn-outline { background: var(--dk-card) !important; border: 0 !important; box-shadow: var(--dk-rim) !important; }
+  :root[data-skin] body:not(.remote-mode):not(.remote-preview) .btn-outline:hover:not(:disabled) { background: var(--dk-card-2) !important; }
+  :root[data-skin] body:not(.remote-mode):not(.remote-preview) :is(.btn-crimson, .btn-outline):active:not(:disabled) { transform: translateY(1px); }
+
+  :root[data-skin] body:not(.remote-mode):not(.remote-preview) :is(.form-input, .form-select, select.form-input, textarea.form-input, .form-textarea) { border-radius: 10px !important; }
+  :root[data-skin] body:not(.remote-mode):not(.remote-preview) :is(.form-input, .form-select, .form-textarea):focus { border-color: rgba(var(--accent-rgb), 0.6) !important; box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.16) !important; }
+
+  /* ---------------------------------------------------------------- live status: a floating glass panel on the right */
+  :root[data-skin] body:not(.remote-mode):not(.remote-preview) .hud-deck {
+    top: var(--dk-gap);
+    right: var(--dk-gap);
+    bottom: var(--dk-gap);
+    width: 392px;
+    max-width: calc(100vw - 2 * var(--dk-gap));
+    border: 0 !important;
+    border-radius: var(--dk-radius);
+    background: var(--dk-float) !important;
+    box-shadow: var(--dk-rim), var(--glass-shadow-pop) !important;
+    -webkit-backdrop-filter: blur(44px) saturate(190%);
+    backdrop-filter: blur(44px) saturate(190%);
+  }
+  :root[data-skin] body:not(.remote-mode):not(.remote-preview) .hud-deck-header { background: transparent; border-bottom: 1px solid var(--dk-line); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); }
+  :root[data-skin] body:not(.remote-mode):not(.remote-preview) .modal-card { border-radius: 20px !important; }
+
+  /* labels written with inline styles in app.js: system font, readable sizes (code stays monospace) */
+  :root[data-skin] body:not(.remote-mode):not(.remote-preview) [style*="var(--font-mono)"]:not(code):not(pre):not(kbd) { font-family: var(--dk-sans) !important; letter-spacing: 0 !important; }
+  :root[data-skin] body:not(.remote-mode):not(.remote-preview) :is([style*="font-size:9px"], [style*="font-size:9.5px"], [style*="font-size:10px"], [style*="font-size: 9px"], [style*="font-size: 10px"]) { font-size: 12px !important; }
+  :root[data-skin] body:not(.remote-mode):not(.remote-preview) [style*="font-size:11px"] { font-size: 12.5px !important; }
+  :root[data-skin] body:not(.remote-mode):not(.remote-preview) .panel-box [style*="border-left:3px solid"] { border-left-width: 0 !important; box-shadow: inset 0 0 0 1px var(--dk-line) !important; background: rgba(var(--ink-rgb), 0.03) !important; }
+  :root[data-skin] body:not(.remote-mode):not(.remote-preview) .chip-badge { border-radius: 999px; font-size: 12px; }
+}
+
+/* Narrower windows: the sidebar folds to icons, the channels column gets slimmer */
+@media (min-width: 961px) and (max-width: 1180px) {
+  :root[data-skin] body:not(.remote-mode):not(.remote-preview) { --dk-side: 68px; }
+  :root[data-skin] body:not(.remote-mode):not(.remote-preview) :is(.rail-brand-meta, .nav-label, .rail-action-text) { display: none !important; }
+  :root[data-skin] body:not(.remote-mode):not(.remote-preview) .rail-brand { justify-content: center; padding: 2px 0 12px; }
+  :root[data-skin] body:not(.remote-mode):not(.remote-preview) :is(.nav-btn, .rail-icon-btn) { justify-content: center; padding: 0; }
+  :root[data-skin] body:not(.remote-mode):not(.remote-preview) .chat-left-rail, :root[data-skin] body:not(.remote-mode):not(.remote-preview) .chat-left-rail.expanded { width: 232px; min-width: 232px; }
+  :root[data-skin] body:not(.remote-mode):not(.remote-preview) .tab-view:not(#tab-command) { padding-left: 24px; padding-right: 24px; }
+}
+
+@keyframes dk-page { from { opacity: 0; transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) { :root[data-skin] body:not(.remote-mode):not(.remote-preview) .tab-view.active-tab { animation: none; } }
+
+/* Music player on a desktop browser (2026-12-03): the mini player sits at the foot of the sidebar, above its buttons */
+@media (min-width: 961px) {
+  :root[data-skin] body:not(.remote-mode):not(.remote-preview) .mp-mini {
+    left: calc(var(--dk-gap) + 10px); bottom: calc(var(--dk-gap) + 10px); width: calc(var(--dk-side) - 20px); transform: none; z-index: 80;
+  }
+  :root[data-skin] body:not(.remote-mode):not(.remote-preview).has-mp-mini .left-rail { padding-bottom: 128px; }
+  :root[data-skin] body:not(.remote-mode):not(.remote-preview) .mp-mini-in {
+    display: grid; grid-template-columns: repeat(4, 1fr); justify-items: center; row-gap: 6px; padding: 10px 8px 12px; border-radius: 16px;
+    background: var(--dk-card-2); border-color: var(--dk-line); box-shadow: var(--dk-rim);
+  }
+  :root[data-skin] body:not(.remote-mode):not(.remote-preview) .mp-mini-open { grid-column: 1 / -1; width: 100%; padding: 0 2px; }
+  :root[data-skin] body:not(.remote-mode):not(.remote-preview) .mp-flash { left: calc(var(--dk-side) + (100% - var(--dk-side)) / 2); bottom: 36px; }
+}

@@ -1,0 +1,16 @@
+# PixelBro Worker (Python 3.12, Windows, NVIDIA CUDA).
+# PyTorch is installed first by install.ps1 from the CUDA 12.8 index (torch 2.7.1+cu128: the build ACE-Step uses on
+# Windows; CUDA 12.8 is what RTX 50-series / Blackwell GPUs need). These are the versions released alongside it.
+diffusers>=0.35,<0.36
+transformers>=4.56,<4.57
+accelerate>=1.10,<2
+peft>=0.17,<0.18  # LoRA loading (DMD2 for LUSTIFY pictures)
+huggingface_hub>=0.34,<1.0
+safetensors>=0.4.5
+pillow>=10.4
+numpy>=1.26,<3
+fastapi>=0.115,<1
+uvicorn>=0.32,<1
+httpx>=0.27,<1
+cryptography>=43
+psutil>=6

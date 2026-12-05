@@ -1,0 +1,379 @@
+<!doctype html>
+<html>
+<head>
+  <style>body { margin:0; overflow:hidden; background:#0a0e17; color:#e6e8ff; font-family:sans-serif; }</style>
+</head>
+<body>
+  <canvas id="c"></canvas>
+  <script>
+    const c = document.getElementById('c');
+    const ctx = c.getContext('2d');
+    
+    function resize() {
+      c.width = window.innerWidth;
+      c.height = window.innerHeight;
+    }
+    resize();
+    window.addEventListener('resize', resize);
+    
+    // Generate stars
+    const stars = [];
+    for (let i=0; i<300; i++) {
+      stars.push({
+        x: Math.random() * c.width,
+        y: Math.random() * c.height,
+        s: 0.5 + Math.random()*1.5,
+        a: 0.2 + Math.random()*0.4
+      });
+    }
+    
+    // Game state
+    let gameState = 'start';
+    let score = 0;
+    const maxConstellations = 8;
+    let gameTime = 60; // seconds
+    let startTime = Date.now();
+    
+    // Player ship
+    const player = {
+      x: c.width/2,
+      y: c.height/2,
+      r: 15,
+      dx: 0,
+      dy: 0,
+      maxSpeed: 3.5
+    };
+    
+    // Constellations (fading star charts)
+    let constellations = [];
+    
+    // Particles for hit effects
+    let particles = [];
+    
+    function spawnConstellation() {
+      if (constellations.length < maxConstellations) {
+        const size = 8 + Math.random()*15;
+        const hueStart = 240; // Blue
+        const hueEnd = 60;    // Orange/Yellow
+        const lifetime = 8000; // ms
+        
+        constellations.push({
+          x: Math.random() * c.width,
+          y: Math.random() * c.height,
+          size,
+          hueStart,
+          hueEnd,
+          startTime: Date.now(),
+          alpha: 1.0
+        });
+      }
+    }
+    
+    // Initial spawn
+    for (let i=0; i<maxConstellations; i++) {
+      spawnConstellation();
+    }
+    
+    // Input handling
+    const keys = {};
+    window.addEventListener('keydown', e => keys[e.key] = true);
+    window.addEventListener('keyup', e => keys[e.key] = false);
+    
+    let isDragging = false;
+    let lastX, lastY;
+    
+    c.addEventListener('touchstart', (e) => {
+      if (!isDragging) {
+        const touch = e.touches[0];
+        lastX = touch.clientX;
+        lastY = touch.clientY;
+        isDragging = true;
+      }
+    }, { passive: false });
+    
+    c.addEventListener('touchmove', (e) => {
+      if (isDragging) {
+        const touch = e.touches[0];
+        player.dx += (touch.clientX - lastX) * 0.15;
+        player.dy += (touch.clientY - lastY) * 0.15;
+        lastX = touch.clientX;
+        lastY = touch.clientY;
+      }
+    }, { passive: false });
+    
+    c.addEventListener('touchend', () => isDragging = false);
+    
+    c.addEventListener('mousedown', (e) => {
+      if (!isDragging && e.button === 0) {
+        lastX = e.clientX;
+        lastY = e.clientY;
+        isDragging = true;
+      }
+    });
+    
+    window.addEventListener('mouseup', () => isDragging = false);
+    
+    window.addEventListener('mousemove', (e) => {
+      if (isDragging) {
+        player.dx += (e.movementX * 0.25);
+        player.dy += (e.movementY * 0.25);
+      }
+    });
+    
+    // Draw background
+    function drawBackground() {
+      ctx.fillStyle = '#0a0e17';
+      ctx.fillRect(0, 0, c.width, c.height);
+      
+      // Starry gradient
+      const grad = ctx.createLinearGradient(0, 0, 0, c.height);
+      grad.addColorStop(0, 'rgba(5, 8, 20, 0.7)');
+      grad.addColorStop(1, '#0a0e17');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, c.width, c.height);
+      
+      // Draw stars
+      for (const star of stars) {
+        ctx.beginPath();
+        ctx.arc(star.x, star.y, star.s, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(180, 200, 255, ${star.a})`;
+        ctx.fill();
+      }
+    }
+    
+    // Draw player
+    function drawPlayer() {
+      const size = player.r;
+      const angle = Math.atan2(player.dy, player.dx);
+      
+      // Ship body (triangle)
+      ctx.beginPath();
+      ctx.moveTo(player.x + size * 0.7, player.y);
+      ctx.lineTo(player.x - size * 0.35, player.y - size * 0.6);
+      ctx.lineTo(player.x - size * 0.35, player.y + size * 0.6);
+      ctx.closePath();
+      
+      // Color based on speed
+      const speed = Math.sqrt(player.dx*player.dx + player.dy*player.dy) / player.maxSpeed;
+      const hue = 240 + (180 - 240) * speed; // Blue to green as speed increases
+      ctx.fillStyle = `hsl(${hue}, 75%, 60%)`;
+      ctx.fill();
+      
+      // Outline
+      ctx.strokeStyle = '#e6e8ff';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+    }
+    
+    // Draw constellations
+    function drawConstellations() {
+      for (let i = constellations.length - 1; i >= 0; i--) {
+        const c = constellations[i];
+        
+        // Calculate color based on time
+        const elapsed = Date.now() - c.startTime;
+        const t = Math.min(elapsed / 8000, 1);
+        const hue = c.hueStart + (c.hueEnd - c.hueStart) * t;
+        c.alpha = 1.0 - t;
+        
+        // Draw constellation
+        ctx.beginPath();
+        ctx.arc(c.x, c.y, c.size, 0, Math.PI * 2);
+        ctx.fillStyle = `hsl(${hue}, 85%, ${70 + (30 * t)}%)`;
+        ctx.globalAlpha = c.alpha;
+        ctx.fill();
+        
+        // Draw inner circle for depth
+        if (c.alpha > 0.4) {
+          ctx.beginPath();
+          ctx.arc(c.x, c.y, c.size * 0.6, 0, Math.PI * 2);
+          ctx.fillStyle = `hsl(${hue}, 95%, ${80 + (20 * t)}%)`;
+          ctx.fill();
+        }
+        
+        // Check collision
+        const dx = player.x - c.x;
+        const dy = player.y - c.y;
+        if (Math.sqrt(dx*dx + dy*dy) < player.r + c.size * 1.5 && c.alpha > 0.2) {
+          score += Math.floor(100 / (c.size * 0.8));
+          particles.push({ x: c.x, y: c.y, size: c.size * 0.7, color: `hsl(${hue}, 95%, ${80 + (20 * t)}%)` });
+          constellations.splice(i, 1);
+          spawnConstellation();
+        }
+      }
+    }
+    
+    // Draw particles
+    function drawParticles() {
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size * 0.5, 0, Math.PI * 2);
+        ctx.fillStyle = p.color;
+        ctx.fill();
+        
+        // Fade and move
+        p.size *= 0.93;
+        p.x += (Math.random() - 0.5) * 1.2;
+        p.y += (Math.random() - 0.5) * 1.2;
+        
+        if (p.size < 0.5) {
+          particles.splice(i, 1);
+        }
+      }
+    }
+    
+    // Draw text with auto-resizing
+    function drawText(text, x, y, align = 'center', fontSize = Math.min(c.width, c.height) / 18) {
+      ctx.font = `${fontSize}px Arial`;
+      ctx.textAlign = align;
+      
+      const lines = [];
+      let currentLine = '';
+      for (const word of text.split(' ')) {
+        if (ctx.measureText(currentLine + word).width < c.width * 0.9) {
+          currentLine += word + ' ';
+        } else {
+          lines.push(currentLine.trim());
+          currentLine = word + ' ';
+        }
+      }
+      lines.push(currentLine.trim());
+      
+      for (let i = 0; i < lines.length; i++) {
+        ctx.fillText(lines[i], x, y + i * fontSize * 1.2);
+      }
+    }
+    
+    // Draw UI
+    function drawUI() {
+      const fontSize = Math.min(c.width, c.height) / 18;
+      
+      // Score
+      ctx.font = `${fontSize}px Arial`;
+      ctx.fillStyle = '#e6e8ff';
+      ctx.textAlign = 'left';
+      ctx.fillText(`Score: ${score}`, 20, fontSize * 1.5);
+      
+      // Time left (only in game)
+      if (gameState === 'playing') {
+        const timeLeft = Math.max(0, Math.floor(gameTime - (Date.now() - startTime) / 1000));
+        drawText(`Time: ${timeLeft}s`, c.width - 20, fontSize * 1.5, 'right');
+      }
+    }
+    
+    // Draw start screen
+    function drawStartScreen() {
+      const fontSize = Math.min(c.width, c.height) / 18;
+      
+      ctx.fillStyle = '#e6e8ff';
+      ctx.textAlign = 'center';
+      
+      // Title
+      drawText("Stellar Cartographer's Drift", c.width/2, c.height * 0.35, 'center', fontSize * 2);
+      
+      // Instructions
+      const instructions = [
+        "Navigate through fading star charts",
+        "Use arrow keys or WASD to steer",
+        "Tap/drag the screen to move"
+      ];
+      
+      for (let i=0; i<instructions.length; i++) {
+        drawText(instructions[i], c.width/2, c.height * 0.5 + i * fontSize * 1.8, 'center', fontSize);
+      }
+      
+      // Start prompt
+      drawText("Press any key to start", c.width/2, c.height * 0.8, 'center', fontSize * 0.9);
+    }
+    
+    // Draw game over screen
+    function drawGameOver() {
+      const fontSize = Math.min(c.width, c.height) / 18;
+      
+      ctx.fillStyle = '#e6e8ff';
+      ctx.textAlign = 'center';
+      
+      drawText("Game Over", c.width/2, c.height * 0.4, 'center', fontSize * 2);
+      drawText(`Score: ${score}`, c.width/2, c.height * 0.55, 'center', fontSize * 1.5);
+      drawText("Press Space to Restart", c.width/2, c.height * 0.7, 'center', fontSize * 0.9);
+    }
+    
+    // Update game state
+    function update() {
+      const dt = 16; // ms per frame (approx)
+      
+      if (gameState === 'playing') {
+        gameTime -= dt / 1000;
+        
+        // Player movement
+        player.dx *= 0.95;
+        player.dy *= 0.95;
+        
+        if (keys['ArrowUp'] || keys['w']) player.dy -= 0.2;
+        if (keys['ArrowDown'] || keys['s']) player.dy += 0.2;
+        if (keys['ArrowLeft'] || keys['a']) player.dx -= 0.2;
+        if (keys['ArrowRight'] || keys['d']) player.dx += 0.2;
+        
+        // Limit speed
+        const speed = Math.sqrt(player.dx*player.dx + player.dy*player.dy);
+        if (speed > player.maxSpeed) {
+          const ratio = player.maxSpeed / speed;
+          player.dx *= ratio;
+          player.dy *= ratio;
+        }
+        
+        // Update player position
+        player.x += player.dx;
+        player.y += player.dy;
+        
+        // Boundary wrap
+        player.x = (player.x + c.width) % c.width;
+        player.y = (player.y + c.height) % c.height;
+        
+        // Check game over
+        if (gameTime <= 0 || Object.keys(keys).length === 0 && !isDragging) {
+          gameState = 'gameOver';
+        }
+      } else if (gameState === 'start' && (Object.keys(keys).length > 0 || isDragging)) {
+        gameState = 'playing';
+        startTime = Date.now();
+        score = 0;
+        constellations = [];
+        for (let i=0; i<maxConstellations; i++) spawnConstellation();
+      } else if (gameState === 'gameOver' && keys[' '] || isDragging) {
+        gameState = 'start';
+        gameTime = 60;
+        score = 0;
+        constellations = [];
+        for (let i=0; i<maxConstellations; i++) spawnConstellation();
+      }
+    }
+    
+    // Main game loop
+    function gameLoop() {
+      ctx.clearRect(0, 0, c.width, c.height);
+      
+      drawBackground();
+      drawConstellations();
+      drawParticles();
+      
+      if (gameState === 'playing') {
+        drawPlayer();
+        drawUI();
+      } else if (gameState === 'start') {
+        drawStartScreen();
+      } else if (gameState === 'gameOver') {
+        drawGameOver();
+      }
+      
+      update();
+      requestAnimationFrame(gameLoop);
+    }
+    
+    // Start the game
+    gameLoop();
+  </script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+{
+  "image": ["stabilityai/sdxl-turbo"],
+  "controlnet": true,
+  "ollama": ["qwen2.5:7b-instruct", "qwen2.5-coder:7b", "deepseek-r1:8b"]
+}

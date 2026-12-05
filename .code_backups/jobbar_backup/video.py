@@ -1,0 +1,191 @@
+"""
+Local video generation with LTX-2.3 (int4) on Apple Silicon, via the MIT-licensed MLX port in
+vendor/ltx-2-mlx (its own Python environment, like ACE-Step for music).
+
+Each request is one `ltx-2-mlx generate --distilled` run: it loads the Gemma text encoder, encodes the
+prompt, frees it, renders the clip with the distilled transformer (half resolution, then a 2x spatial
+upscale) and writes an MP4 with matching stereo audio. Nothing stays in memory afterwards, so there is
+no idle server to shut down. Runs are offline: weights must already be downloaded (Models > Storage).
+"""
+
+import asyncio
+import os
+import secrets
+import shutil
+import time
+from pathlib import Path
+from typing import Any, Dict, Optional
+
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+LTX_DIR = PROJECT_ROOT / "vendor" / "ltx-2-mlx"
+LTX_BIN = LTX_DIR / ".venv" / "bin" / "ltx-2-mlx"
+LTX_MODELS_DIR = LTX_DIR / "models"
+GEMMA_REPO = "mlx-community/gemma-3-12b-it-4bit"
+GENERATED_VIDEO_DIR = PROJECT_ROOT / "static" / "generated_video"
+FRAME_RATE = 24
+RUN_TIMEOUT_SEC = 60 * 60  # an M1 Pro takes minutes per clip; an hour means something is stuck
+FFMPEG = shutil.which("ffmpeg") or "/opt/homebrew/bin/ffmpeg"
+
+# Files the distilled pipeline needs from the int4 pack (the full repo also has dev/LoRA files we skip)
+REQUIRED_PACK_FILES = (
+    "transformer-distilled-1.1.safetensors",
+    "connector.safetensors",
+    "vae_decoder.safetensors",
+    "vae_encoder.safetensors",
+    "vocoder.safetensors",
+    "audio_vae.safetensors",
+    "spatial_upscaler_x2_v1_1.safetensors",
+)
+
+
+def model_dir(model_id: str) -> Path:
+    return LTX_MODELS_DIR / model_id
+
+
+def _hf_cache_dir(repo: str) -> Path:
+    hub = Path(os.environ.get("HF_HUB_CACHE") or (Path.home() / ".cache" / "huggingface" / "hub"))
+    return hub / ("models--" + repo.replace("/", "--"))
+
+
+def text_encoder_downloaded() -> bool:
+    snaps = _hf_cache_dir(GEMMA_REPO) / "snapshots"
+    return snaps.is_dir() and any(any(s.glob("*.safetensors")) for s in snaps.iterdir())
+
+
+def pack_downloaded(model_id: str) -> bool:
+    d = model_dir(model_id)
+    return all((d / f).exists() and (d / f).stat().st_size > 0 for f in REQUIRED_PACK_FILES)
+
+
+def installed() -> bool:
+    return LTX_BIN.exists()
+
+
+def ready(model_id: str) -> bool:
+    return installed() and pack_downloaded(model_id) and text_encoder_downloaded() and Path(FFMPEG).exists()
+
+
+def frames_for(duration_sec: float, frame_rate: int = FRAME_RATE) -> int:
+    """LTX needs 8k+1 frames; 4 s at 24 fps -> 97."""
+    k = max(2, round(duration_sec * frame_rate / 8))
+    return 8 * k + 1
+
+
+class VideoEngine:
+    def __init__(self) -> None:
+        self._proc: Optional[asyncio.subprocess.Process] = None
+
+    @property
+    def busy(self) -> bool:
+        return self._proc is not None and self._proc.returncode is None
+
+    def resident_info(self) -> Optional[Dict[str, Any]]:
+        """For the HUD's resident-models list while a clip renders."""
+        if not self.busy:
+            return None
+        mem = 0.0
+        try:
+            import psutil
+
+            p = psutil.Process(self._proc.pid)
+            mem = sum(c.memory_info().rss for c in [p, *p.children(recursive=True)]) / 1024**3
+        except Exception:
+            pass
+        return {"name": "LTX-2.3 video (int4)", "runtime": "ltx-mlx · rendering", "memory_gb": round(mem, 2)}
+
+    async def generate(
+        self, prompt: str, duration_sec: int, resolution: str, model_id: str,
+        frame_rate: int = FRAME_RATE, seed: int = -1, audio: bool = True, low_ram: bool = False,
+    ) -> Dict[str, Any]:
+        if not ready(model_id):
+            missing = []
+            if not installed():
+                missing.append("the ltx-2-mlx engine")
+            if not pack_downloaded(model_id):
+                missing.append(f"the {model_id} video model")
+            if not text_encoder_downloaded():
+                missing.append("the Gemma 3 12B text encoder")
+            if not Path(FFMPEG).exists():
+                missing.append("ffmpeg")
+            return {"ok": False, "error": "Video generation isn't ready: missing " + ", ".join(missing) + ". Download it in Models > Storage."}
+
+        width, height = (int(x) for x in resolution.split("x"))
+        GENERATED_VIDEO_DIR.mkdir(parents=True, exist_ok=True)
+        stem = f"pixelbro_vid_{int(time.time() * 1000)}_{secrets.token_urlsafe(9).replace('-', 'x').replace('_', 'y')}"
+        out_path = GENERATED_VIDEO_DIR / f"{stem}.mp4"
+        cmd = [
+            str(LTX_BIN), "generate",
+            "--model", str(model_dir(model_id)),
+            "--gemma", GEMMA_REPO,
+            "--distilled",
+            "--prompt", prompt,
+            "--frames", str(frames_for(duration_sec, frame_rate)),
+            "--frame-rate", str(frame_rate),
+            "--width", str(width),
+            "--height", str(height),
+            "--output", str(out_path),
+            "--seed", str(seed if seed >= 0 else -1),
+            *([] if audio else ["--no-audio"]),
+            *(["--low-ram"] if low_ram else []),
+        ]
+        env = {
+            **os.environ,
+            "HF_HUB_OFFLINE": "1",  # never download during a run
+            "PATH": f"{Path(FFMPEG).parent}:{os.environ.get('PATH', '')}",
+        }
+        started = time.time()
+        tail: list = []
+        try:
+            self._proc = await asyncio.create_subprocess_exec(
+                *cmd, cwd=str(LTX_DIR), env=env, stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.STDOUT,
+            )
+
+            async def read_output() -> None:
+                assert self._proc and self._proc.stdout
+                async for raw in self._proc.stdout:
+                    line = raw.decode("utf-8", "replace").strip()
+                    if line:
+                        tail.append(line[-300:])
+                        del tail[:-12]
+
+            await asyncio.wait_for(asyncio.gather(read_output(), self._proc.wait()), timeout=RUN_TIMEOUT_SEC)
+        except asyncio.TimeoutError:
+            if self._proc and self._proc.returncode is None:
+                self._proc.kill()
+            out_path.unlink(missing_ok=True)
+            return {"ok": False, "error": f"Video generation took over {RUN_TIMEOUT_SEC // 60} minutes and was stopped."}
+        finally:
+            rc = self._proc.returncode if self._proc else None
+            self._proc = None
+
+        if rc != 0 or not out_path.exists() or out_path.stat().st_size == 0:
+            out_path.unlink(missing_ok=True)
+            reason = next((l for l in reversed(tail) if "error" in l.lower() or "Error" in l), tail[-1] if tail else "")
+            return {"ok": False, "error": f"ltx-2-mlx failed (exit {rc}). {reason}".strip()}
+
+        poster = GENERATED_VIDEO_DIR / f"{stem}.jpg"
+        await self._make_poster(out_path, poster, at_sec=max(0.5, duration_sec / 2))
+        return {
+            "ok": True,
+            "filename": out_path.name,
+            "video_url": f"/static/generated_video/{out_path.name}",
+            "poster_url": f"/static/generated_video/{poster.name}" if poster.exists() else "",
+            "elapsed_sec": round(time.time() - started, 1),
+            "width": width,
+            "height": height,
+        }
+
+    @staticmethod
+    async def _make_poster(video: Path, poster: Path, at_sec: float = 1.0) -> None:
+        """A mid-clip frame as a JPEG (the subject is usually in shot by then), so iPhones show a thumbnail before play."""
+        try:
+            p = await asyncio.create_subprocess_exec(
+                FFMPEG, "-y", "-loglevel", "error", "-ss", f"{at_sec:.2f}", "-i", str(video), "-frames:v", "1", "-q:v", "4", str(poster),
+                stdout=asyncio.subprocess.DEVNULL, stderr=asyncio.subprocess.DEVNULL,
+            )
+            await asyncio.wait_for(p.wait(), timeout=60)
+        except Exception:
+            pass
+
+
+video_engine = VideoEngine()

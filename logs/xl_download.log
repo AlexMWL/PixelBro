@@ -1,0 +1,54 @@
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Downloading 'configuration_acestep_v15.py' to 'checkpoints/acestep-v15-xl-sft/.cache/huggingface/download/s_rIei101rwLAcQoqVZX_A48m88=.e54e1c82f004851d356a0589c8ea94227ed61274.incomplete'
+Download complete. Moving file to checkpoints/acestep-v15-xl-sft/configuration_acestep_v15.py
+Downloading 'model-00003-of-00004.safetensors' to 'checkpoints/acestep-v15-xl-sft/.cache/huggingface/download/DaGOU-KRMVrY0aYktrsE34tL0Bs=.befe558365f53bc6c44f3f7e521cb2dd026927a817c36aa05ad94fcd80a533a9.incomplete'
+Downloading 'README.md' to 'checkpoints/acestep-v15-xl-sft/.cache/huggingface/download/Xn7B-BWUGOee2Y6hCZtEhtFu4BE=.7d121a0faf0c050dc973f5844d05fed3c78ba72b.incomplete'
+Downloading 'model-00001-of-00004.safetensors' to 'checkpoints/acestep-v15-xl-sft/.cache/huggingface/download/IO4xwqmZYzFmxznkwkiNSBwO1H0=.1d304b8a34859cd92c349c71ae6c27d50564844c7f7611d2d32913f67508e5a4.incomplete'
+Download complete. Moving file to checkpoints/acestep-v15-xl-sft/README.md
+Downloading 'apg_guidance.py' to 'checkpoints/acestep-v15-xl-sft/.cache/huggingface/download/eMRqZg2MS8KL0LodgmWkijxL1lc=.3f114a281bd6f978d6a6495a987f758fb19d47a2.incomplete'
+Downloading 'config.json' to 'checkpoints/acestep-v15-xl-sft/.cache/huggingface/download/8_PA_wEVGiVa2goH2H4KQOQpvVY=.bfab8d221eae38793fbcfa06679d105d31d645bf.incomplete'
+Downloading 'model-00002-of-00004.safetensors' to 'checkpoints/acestep-v15-xl-sft/.cache/huggingface/download/t9msAuTjAZjuQnmzGOwTjiptvIU=.94e33648f514fdd00f473f2d2680af959204b58b15f7ab37246ac16d066aac87.incomplete'
+Download complete. Moving file to checkpoints/acestep-v15-xl-sft/apg_guidance.py
+Downloading 'model-00004-of-00004.safetensors' to 'checkpoints/acestep-v15-xl-sft/.cache/huggingface/download/-dFtyT7kcgbTHt1cy9JKqruJCR4=.dfbc77aa26e54d0127892d6e7f3c0868bfc4623aa067867f6595c3b2fb7d31a4.incomplete'
+Download complete. Moving file to checkpoints/acestep-v15-xl-sft/config.json
+Downloading 'model.safetensors.index.json' to 'checkpoints/acestep-v15-xl-sft/.cache/huggingface/download/yVzAsSxRSINSz-tQbpx-TLpfkLU=.d383f21e424f222cf9af0677ca983d71ffac34b5.incomplete'
+Download complete. Moving file to checkpoints/acestep-v15-xl-sft/model.safetensors.index.json
+Downloading '.gitattributes' to 'checkpoints/acestep-v15-xl-sft/.cache/huggingface/download/wPaCkH-WbT7GsmxMKKrNZTV4nSM=.a6344aac8c09253b3b630fb776ae94478aa0275b.incomplete'
+Download complete. Moving file to checkpoints/acestep-v15-xl-sft/.gitattributes
+Fetching 12 files:   8%|▊         | 1/12 [00:00<00:06,  1.63it/s]Downloading 'silence_latent.pt' to 'checkpoints/acestep-v15-xl-sft/.cache/huggingface/download/ElRBWWI5TCuATnn_R9vwcjBPCHE=.a778e9dd942f5e8b2c09c55370782d318834432b03dabbcdf70e6ed49ad6358b.incomplete'
+Downloading 'modeling_acestep_v15_xl_base.py' to 'checkpoints/acestep-v15-xl-sft/.cache/huggingface/download/tXyVUfUhMSigjU9myUILOdc5G1M=.f6e93358c71d9feefae880c705c484b7eef1990b.incomplete'
+Download complete. Moving file to checkpoints/acestep-v15-xl-sft/modeling_acestep_v15_xl_base.py
+Download complete. Moving file to checkpoints/acestep-v15-xl-sft/silence_latent.pt
+Download complete. Moving file to checkpoints/acestep-v15-xl-sft/model-00003-of-00004.safetensors
+Download complete. Moving file to checkpoints/acestep-v15-xl-sft/model-00004-of-00004.safetensors
+Download complete. Moving file to checkpoints/acestep-v15-xl-sft/model-00001-of-00004.safetensors
+Fetching 12 files:  50%|█████     | 6/12 [06:06<06:25, 64.26s/it]Download complete. Moving file to checkpoints/acestep-v15-xl-sft/model-00002-of-00004.safetensors
+Fetching 12 files:  58%|█████▊    | 7/12 [06:15<04:26, 53.29s/it]Fetching 12 files: 100%|██████████| 12/12 [06:15<00:00, 31.33s/it]
+/Users/discotots/Desktop/jarvis/vendor/ACE-Step-1.5/checkpoints/acestep-v15-xl-sft
+Fetching 13 files:   0%|          | 0/13 [00:00<?, ?it/s]Downloading 'model-00002-of-00002.safetensors' to 'checkpoints/acestep-5Hz-lm-4B/.cache/huggingface/download/Dr_lZJDwE1cnGAQMwA77jJEQIk8=.6302100c3577e2f1dbf32573e9b5e6e6b1bea7af101b433c2d3d6280faa8ab68.incomplete'
+Downloading 'model-00001-of-00002.safetensors' to 'checkpoints/acestep-5Hz-lm-4B/.cache/huggingface/download/aoe4E07IMh7reFyUkVoVk040mQk=.ada9d0d4ff48f112de3f7b82cd4e7d57b4245932657e8b8edc9a5ded6a23b77f.incomplete'
+Downloading '.gitattributes' to 'checkpoints/acestep-5Hz-lm-4B/.cache/huggingface/download/wPaCkH-WbT7GsmxMKKrNZTV4nSM=.744ea4af9d05a1d2de292e5b0d3eae6441c064dc.incomplete'
+Downloading 'merges.txt' to 'checkpoints/acestep-5Hz-lm-4B/.cache/huggingface/download/PtHk0z_I45atnj23IIRhTExwT3w=.31349551d90c7606f325fe0f11bbb8bd5fa0d7c7.incomplete'
+Download complete. Moving file to checkpoints/acestep-5Hz-lm-4B/.gitattributes
+Fetching 13 files:   8%|▊         | 1/13 [00:00<00:02,  4.99it/s]Downloading 'config.json' to 'checkpoints/acestep-5Hz-lm-4B/.cache/huggingface/download/8_PA_wEVGiVa2goH2H4KQOQpvVY=.f072db2e55ae58afe5d64a4aaa358219176c030d.incomplete'
+Download complete. Moving file to checkpoints/acestep-5Hz-lm-4B/config.json
+Downloading 'added_tokens.json' to 'checkpoints/acestep-5Hz-lm-4B/.cache/huggingface/download/SeqzFlf9ZNZ3or_wZAOIdsM3Yxw=.584075018edeacd6dcc031b3e2cbbf90836eba41.incomplete'
+Downloading 'chat_template.jinja' to 'checkpoints/acestep-5Hz-lm-4B/.cache/huggingface/download/yIUQ6Jg7XpBWXEkozaEkS2ih05g=.01be9b307daa2d425f7c168c9fb145a286e0afb4.incomplete'
+Downloading 'model.safetensors.index.json' to 'checkpoints/acestep-5Hz-lm-4B/.cache/huggingface/download/yVzAsSxRSINSz-tQbpx-TLpfkLU=.639e42fb383cbe3accbf08678deca94ee221f1bd.incomplete'
+Download complete. Moving file to checkpoints/acestep-5Hz-lm-4B/chat_template.jinja
+Downloading 'README.md' to 'checkpoints/acestep-5Hz-lm-4B/.cache/huggingface/download/Xn7B-BWUGOee2Y6hCZtEhtFu4BE=.09b1e911e95bb4543e08bfa19ad93bf53e2bc05f.incomplete'
+Downloading 'special_tokens_map.json' to 'checkpoints/acestep-5Hz-lm-4B/.cache/huggingface/download/ahkChHUJFxEmOdq5GDFEmerRzCY=.aa26266349a0f38be608e07138c9047356309551.incomplete'
+Download complete. Moving file to checkpoints/acestep-5Hz-lm-4B/added_tokens.json
+Download complete. Moving file to checkpoints/acestep-5Hz-lm-4B/merges.txt
+Download complete. Moving file to checkpoints/acestep-5Hz-lm-4B/model.safetensors.index.json
+Download complete. Moving file to checkpoints/acestep-5Hz-lm-4B/README.md
+Fetching 13 files:  15%|█▌        | 2/13 [00:00<00:02,  4.98it/s]Download complete. Moving file to checkpoints/acestep-5Hz-lm-4B/special_tokens_map.json
+Downloading 'tokenizer.json' to 'checkpoints/acestep-5Hz-lm-4B/.cache/huggingface/download/HgM_lKo9sdSCfRtVg7MMFS7EKqo=.35af56c3f5cb3ea2cc578aa28a8937770981d504f183ac5c8c38baf4bbd4af4d.incomplete'
+Downloading 'tokenizer_config.json' to 'checkpoints/acestep-5Hz-lm-4B/.cache/huggingface/download/vzaExXFZNBay89bvlQv-ZcI6BTg=.6cd70cdd89425971794f5235562edcc608b0629a6c4686ae51a8b8c8b8ba5e95.incomplete'
+Downloading 'vocab.json' to 'checkpoints/acestep-5Hz-lm-4B/.cache/huggingface/download/j3m-Hy6QvBddw8RXA1uSWl1AJ0c=.4783fe10ac3adce15ac8f358ef5462739852c569.incomplete'
+Download complete. Moving file to checkpoints/acestep-5Hz-lm-4B/vocab.json
+Download complete. Moving file to checkpoints/acestep-5Hz-lm-4B/tokenizer_config.json
+Download complete. Moving file to checkpoints/acestep-5Hz-lm-4B/tokenizer.json
+Download complete. Moving file to checkpoints/acestep-5Hz-lm-4B/model-00002-of-00002.safetensors
+Download complete. Moving file to checkpoints/acestep-5Hz-lm-4B/model-00001-of-00002.safetensors
+Fetching 13 files:  54%|█████▍    | 7/13 [02:00<01:56, 19.43s/it]Fetching 13 files: 100%|██████████| 13/13 [02:00<00:00,  9.26s/it]
+/Users/discotots/Desktop/jarvis/vendor/ACE-Step-1.5/checkpoints/acestep-5Hz-lm-4B

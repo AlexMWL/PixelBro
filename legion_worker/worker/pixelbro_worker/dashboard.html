@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Legion · PixelBro Worker</title>
+<style>
+  :root {
+    --bg: #0a0d1c; --bg-2: #0f1328; --panel: #131834; --panel-2: #1a2045; --panel-3: #222a55;
+    --line: rgba(255,255,255,0.07); --line-2: rgba(255,255,255,0.12);
+    --text: #eef0ff; --text-2: #b9bde0; --muted: #7d83ad;
+    --brand: #ff4d5e; --gpu: #76b900; --cpu: #4a8dff; --mem: #a78bfa; --mac: #5eead4; --srv: #f0abfc; --warn: #ffc93c; --bad: #ff6b6b; --ok: #34d399;
+    --mono: ui-monospace, "Cascadia Mono", "SF Mono", Consolas, monospace;
+    --shadow: 0 16px 40px rgba(0,0,0,0.38);
+  }
+  @media (prefers-color-scheme: light) {
+    :root { --bg: #eef0f8; --bg-2: #e6e9f5; --panel: #ffffff; --panel-2: #f2f3fa; --panel-3: #e6e8f4;
+      --line: rgba(20,26,60,0.08); --line-2: rgba(20,26,60,0.14); --text: #161a3a; --text-2: #3b4166; --muted: #6a7096;
+      --gpu: #4f8a00; --cpu: #2f6fe4; --mem: #7c5ce0; --mac: #0d9488; --srv: #c026d3; --shadow: 0 10px 28px rgba(20,26,60,0.09); }
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--bg); }
+  body { margin: 0; min-height: 100vh; color: var(--text); font: 14px/1.45 "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
+    background: radial-gradient(1200px 500px at 10% -10%, rgba(255,77,94,0.10), transparent 60%),
+                radial-gradient(900px 500px at 100% 0%, rgba(94,234,212,0.08), transparent 60%), var(--bg); }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 22px 20px 44px; }
+  .mono { font-family: var(--mono); }
+  .label { font: 700 10.5px/1.2 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+
+  /* header */
+  header { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 16px; }
+  .logo { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center;
+    background: linear-gradient(150deg, #ff4d5e, #7a46e6); box-shadow: 0 8px 22px rgba(255,77,94,0.35); }
+  .logo svg { width: 28px; height: 28px; image-rendering: pixelated; }
+  h1 { margin: 0; font-size: 20px; font-weight: 750; letter-spacing: 0.01em; }
+  .sub { color: var(--muted); font-size: 12.5px; }
+  .pill { display: inline-flex; align-items: center; gap: 7px; padding: 5px 11px; border-radius: 999px; font: 700 11.5px/1 var(--mono);
+    letter-spacing: 0.1em; border: 1px solid var(--line-2); background: var(--panel); white-space: nowrap; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); flex: none; }
+  .pill.ready { color: var(--ok); } .pill.ready .dot { background: var(--ok); box-shadow: 0 0 0 4px rgba(52,211,153,0.16); }
+  .pill.working { color: var(--warn); } .pill.working .dot { background: var(--warn); animation: pulse 1.4s ease-in-out infinite; }
+  .pill.paused, .pill.offline { color: var(--muted); }
+  .pill.link { color: var(--text-2); letter-spacing: 0.04em; font-weight: 600; }
+  .pill.link.on .dot { background: var(--mac); box-shadow: 0 0 0 4px rgba(94,234,212,0.16); }
+  @keyframes pulse { 50% { box-shadow: 0 0 0 6px rgba(255,201,60,0); opacity: .6; } 0%,100% { box-shadow: 0 0 0 0 rgba(255,201,60,0.5); } }
+  .spacer { flex: 1; }
+  button { font: inherit; font-weight: 650; border-radius: 999px; padding: 8px 16px; cursor: pointer; border: 1px solid var(--line-2);
+    background: var(--panel-2); color: var(--text); }
+  button:hover:not(:disabled) { filter: brightness(1.12); }
+  button:focus-visible { outline: 2px solid var(--cpu); outline-offset: 2px; }
+  button:disabled { opacity: 0.55; cursor: default; }
+  button.danger { color: #fff; background: var(--brand); border-color: transparent; }
+
+  /* cards */
+  .card { position: relative; background: linear-gradient(180deg, var(--panel), var(--bg-2)); border: 1px solid var(--line); border-radius: 18px;
+    padding: 16px 18px; box-shadow: var(--shadow); min-width: 0; }
+  .card-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+  .card-head h2 { margin: 0; font-size: 16px; font-weight: 700; }
+  .card-head .sub { flex: 1 1 200px; overflow-wrap: anywhere; }
+
+  /* right now */
+  .now { display: grid; grid-template-columns: 1fr auto; gap: 6px 18px; align-items: center; margin-bottom: 14px; overflow: hidden; }
+  .now-title { font-size: 18px; font-weight: 700; margin-top: 4px; }
+  .now-side { text-align: right; }
+  .now-side b { display: block; font: 700 22px/1.1 var(--mono); font-variant-numeric: tabular-nums; }
+  .chips { grid-column: 1 / -1; display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+  .chip { padding: 4px 10px; border-radius: 999px; background: var(--panel-2); border: 1px solid var(--line); font-size: 12px; color: var(--text-2); }
+  .chip.gpu { border-color: rgba(118,185,0,0.45); } .chip.warn { border-color: rgba(255,201,60,0.5); color: var(--warn); }
+  .shimmer { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; opacity: 0; transition: opacity .3s;
+    background: linear-gradient(90deg, transparent, var(--warn), transparent); background-size: 40% 100%; background-repeat: no-repeat;
+    animation: slide 1.6s linear infinite; }
+  .now.busy .shimmer { opacity: 1; }
+  @keyframes slide { from { background-position: -40% 0; } to { background-position: 140% 0; } }
+
+  [hidden] { display: none !important; }
+  /* machines */
+  .machines { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .machine.pc { grid-column: 1 / -1; }
+  .machines.one .machine.host { grid-column: 1 / -1; }
+  .machine-tag { font: 700 10.5px/1 var(--mono); letter-spacing: 0.14em; padding: 4px 8px; border-radius: 6px; }
+  .tag-pc { color: var(--gpu); background: rgba(118,185,0,0.12); } .tag-mac { color: var(--mac); background: rgba(94,234,212,0.12); }
+  .tag-srv { color: var(--srv); background: rgba(240,171,252,0.12); }
+  .rings { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .machine.host .rings { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ring { text-align: center; min-width: 0; }
+  .ring svg { width: 100%; max-width: 116px; aspect-ratio: 1; display: block; margin: 0 auto; }
+  .ring .track { stroke: var(--panel-3); }
+  .ring .val { transition: stroke-dashoffset .7s ease; stroke-linecap: round; }
+  .ring text.n { font: 700 21px var(--mono); fill: var(--text); }
+  .ring text.u { font: 600 10px var(--mono); fill: var(--muted); letter-spacing: 0.06em; }
+  .ring .cap { margin-top: 4px; font-size: 12px; color: var(--text-2); }
+  .ring .cap small { display: block; color: var(--muted); font-size: 11.5px; font-variant-numeric: tabular-nums; }
+  .chart { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+  .chart-head { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+  .legend { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-2); }
+  .legend i { width: 14px; height: 3px; border-radius: 2px; display: inline-block; }
+  canvas { width: 100%; height: 78px; display: block; margin-top: 8px; }
+  .facts { display: flex; gap: 6px 18px; flex-wrap: wrap; margin-top: 10px; font-size: 12.5px; color: var(--text-2); }
+  .facts span b { color: var(--text); font-weight: 650; }
+  .stale { position: absolute; inset: 0; border-radius: 18px; display: none; place-items: center; text-align: center; padding: 24px;
+    background: color-mix(in srgb, var(--panel) 82%, transparent); backdrop-filter: blur(3px); }
+  .machine.waiting .stale { display: grid; }
+  .stale p { margin: 6px auto 0; max-width: 300px; color: var(--muted); font-size: 12.5px; }
+
+  /* bottom */
+  .row3 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
+  .engines { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+  .engine { display: flex; align-items: center; gap: 8px; padding: 9px 11px; border-radius: 12px; background: var(--panel-2); border: 1px solid var(--line);
+    font-size: 12.5px; color: var(--text-2); min-width: 0; }
+  .engine b { color: var(--text); font-weight: 650; }
+  .engine .dot.on { background: var(--ok); } .engine .dot.mid { background: var(--warn); } .engine .dot.off { background: var(--bad); }
+  .totals { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+  .total { padding: 9px 10px; border-radius: 12px; background: var(--panel-2); border: 1px solid var(--line); min-width: 0; }
+  .total b { display: block; font: 700 22px/1.15 var(--mono); font-variant-numeric: tabular-nums; }
+  .total span { font-size: 11.5px; color: var(--muted); }
+  .note { margin-top: 10px; font-size: 12px; color: var(--muted); }
+
+  section.history { margin-top: 14px; }
+  .hist-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .hist-head .label { flex: 1; }
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { text-align: left; font: 700 10.5px var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); padding: 7px 8px;
+    border-bottom: 1px solid var(--line-2); white-space: nowrap; }
+  td { padding: 9px 8px; border-bottom: 1px solid var(--line); color: var(--text-2); vertical-align: top; }
+  tbody tr:hover td { background: rgba(255,255,255,0.025); }
+  td.kind { color: var(--text); font-weight: 650; white-space: nowrap; }
+  td.num { font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .st { font: 700 11.5px var(--mono); letter-spacing: 0.04em; white-space: nowrap; }
+  .st.done { color: var(--ok); } .st.failed { color: var(--bad); } .st.running, .st.queued { color: var(--warn); }
+  .st.cancelled, .st.interrupted { color: var(--muted); }
+  .empty { color: var(--muted); padding: 20px 8px; text-align: center; }
+  .err { color: var(--bad); font-size: 12px; }
+
+  .overlay { position: fixed; inset: 0; display: none; place-items: center; background: rgba(6,8,20,0.84); z-index: 10; padding: 20px; }
+  .overlay.show { display: grid; }
+  .overlay .card { max-width: 460px; text-align: center; padding: 28px; }
+  .overlay h2 { margin: 0 0 8px; }
+  code { font-family: var(--mono); background: var(--panel-2); padding: 1px 6px; border-radius: 6px; }
+
+  @media (max-width: 980px) { .machines, .row3 { grid-template-columns: 1fr; } }
+  @media (max-width: 620px) {
+    .rings, .machine.host .rings { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .totals { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .hide-sm { display: none; }
+    .now { grid-template-columns: 1fr; } .now-side { text-align: left; }
+  }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo" aria-hidden="true">
+      <svg viewBox="0 0 16 16"><rect x="2" y="4" width="12" height="9" fill="#1b1f3b"/><rect x="3" y="5" width="10" height="7" fill="#ff4d4d"/><rect x="4" y="6" width="8" height="4" fill="#16204a"/><rect x="5" y="7" width="2" height="2" fill="#3ae0ff"/><rect x="9" y="7" width="2" height="2" fill="#3ae0ff"/><rect x="7" y="1" width="2" height="2" fill="#ffd23f"/><rect x="7" y="3" width="2" height="1" fill="#1b1f3b"/><rect x="0" y="7" width="2" height="3" fill="#3a86ff"/><rect x="14" y="7" width="2" height="3" fill="#3a86ff"/></svg>
+    </div>
+    <div>
+      <h1 id="name">Legion</h1>
+      <div class="sub" id="subline">Connecting to the worker…</div>
+    </div>
+    <span class="pill offline" id="state"><span class="dot"></span><span id="state-text">…</span></span>
+    <span class="pill link" id="link" title="When PixelBro last sent its machines' load to this PC"><span class="dot"></span><span id="link-text">PixelBro: not yet</span></span>
+    <span class="spacer"></span>
+    <button id="pause">Pause</button>
+    <button id="stop" class="danger">Stop worker</button>
+  </header>
+
+  <div class="card now" id="now-card">
+    <div>
+      <div class="label">Right now</div>
+      <div class="now-title" id="now">--</div>
+    </div>
+    <div class="now-side">
+      <div class="label">Running for</div>
+      <b id="uptime">--</b>
+    </div>
+    <div class="chips" id="holding"></div>
+    <div class="shimmer" aria-hidden="true"></div>
+  </div>
+
+  <div class="machines" id="machines">
+    <section class="card machine pc" aria-labelledby="pc-title">
+      <div class="card-head">
+        <span class="machine-tag tag-pc">THIS PC</span>
+        <h2 id="pc-title">Legion</h2>
+        <span class="sub" id="pc-hw">--</span>
+      </div>
+      <div class="rings">
+        <div class="ring" id="r-gpu"></div>
+        <div class="ring" id="r-vram"></div>
+        <div class="ring" id="r-cpu"></div>
+        <div class="ring" id="r-ram"></div>
+      </div>
+      <div class="chart">
+        <div class="chart-head"><span class="label">Last 2 minutes</span>
+          <span class="legend"><i style="background:var(--gpu)"></i>GPU</span>
+          <span class="legend"><i style="background:var(--cpu)"></i>CPU</span>
+          <span class="legend"><i style="background:var(--mem)"></i>RAM</span></div>
+        <canvas id="pc-chart" aria-label="This PC's GPU, CPU and memory load over the last two minutes"></canvas>
+      </div>
+      <div class="facts" id="pc-facts"></div>
+    </section>
+
+    <section class="card machine host waiting" id="server-card" aria-labelledby="server-title"></section>
+    <section class="card machine host waiting" id="mac-card" aria-labelledby="mac-title"></section>
+  </div>
+
+  <div class="row3">
+    <section class="card">
+      <div class="card-head"><span class="label">Engines</span></div>
+      <div class="engines" id="engines"></div>
+    </section>
+    <section class="card">
+      <div class="card-head"><span class="label">Jobs done</span></div>
+      <div class="totals" id="totals"></div>
+      <div class="note">Prompts are never kept: only the kind of job, its model and size, and how it went.</div>
+    </section>
+  </div>
+
+  <section class="card history">
+    <div class="hist-head">
+      <span class="label">Job history</span>
+      <button id="clear-history">Clear history</button>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>When</th><th>Job</th><th class="hide-sm">Details</th><th class="hide-sm">From</th><th>Waited</th><th>Took</th><th>Result</th></tr></thead>
+        <tbody id="history"><tr><td colspan="7" class="empty">No jobs yet.</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+</div>
+
+<div class="overlay" id="stopped">
+  <div class="card">
+    <h2>Worker stopped</h2>
+    <p class="sub">PixelBro's other machines do every job until it's started again. Start it from the Start menu
+      (the <b>PixelBro Worker</b> shortcut), or type <code>pixelbro-worker start</code> in a terminal.</p>
+  </div>
+</div>
+
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const HIST = 60;  // samples (every 2 s: two minutes)
+const series = { gpu: [], cpu: [], ram: [], server: { cpu: [], mem: [] }, mac: { cpu: [], mem: [] } };
+let lastState = null, failures = 0, stopping = false, sampling = true;
+let pageCode = null;  // the worker code this page came with: when an update changes it, the page reloads itself
+
+const num = (v) => (typeof v === "number" && isFinite(v) ? v : null);
+const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+const fmtDur = (s) => {
+  if (s == null || !isFinite(s)) return "--";
+  s = Math.max(0, Math.round(s));
+  if (s < 60) return `${s} s`;
+  if (s < 3600) return `${Math.floor(s / 60)} min${s % 60 ? ` ${s % 60} s` : ""}`;
+  return `${Math.floor(s / 3600)} h ${Math.floor((s % 3600) / 60)} min`;
+};
+const fmtWhen = (t) => {
+  const d = new Date(t * 1000), now = new Date();
+  const time = d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+  return d.toDateString() === now.toDateString() ? time : `${d.toLocaleDateString([], { month: "short", day: "numeric" })} ${time}`;
+};
+const fmtShort = (s) => {  // for the small totals tiles
+  if (s == null || !isFinite(s)) return "--";
+  s = Math.max(0, Math.round(s));
+  return s < 60 ? `${s}s` : s < 3600 ? `${Math.floor(s / 60)}m` : `${Math.floor(s / 3600)}h ${Math.floor((s % 3600) / 60)}m`;
+};
+const push = (arr, v) => { if (v === null || !sampling) return; arr.push(v); if (arr.length > HIST) arr.shift(); };
+const KIND = { image: "Image", song: "Song", music: "Song", text: "Text answer" };
+const STATUS = { done: "Done", failed: "Failed", running: "Running", queued: "Waiting", cancelled: "Cancelled", interrupted: "Interrupted" };
+
+// A ring gauge: `pct` 0-100 drives the arc; `big`/`unit` are the number in the middle; `cap`/`detail` below
+const R = 42, CIRC = 2 * Math.PI * R;
+function ring(id, pct, color, big, unit, cap, detail) {
+  const el = $(id);
+  if (!el.firstChild) {
+    el.innerHTML = `<svg viewBox="0 0 100 100" role="img"><circle class="track" cx="50" cy="50" r="${R}" fill="none" stroke-width="9"/>
+      <circle class="val" cx="50" cy="50" r="${R}" fill="none" stroke-width="9" stroke-dasharray="${CIRC}" stroke-dashoffset="${CIRC}"
+        transform="rotate(-90 50 50)"/><text class="n" x="50" y="53" text-anchor="middle"></text><text class="u" x="50" y="68" text-anchor="middle"></text></svg>
+      <div class="cap"><span></span><small></small></div>`;
+  }
+  const p = pct === null ? 0 : Math.max(0, Math.min(100, pct));
+  const val = el.querySelector(".val");
+  val.style.stroke = color;
+  val.style.strokeDashoffset = String(CIRC * (1 - p / 100));
+  el.querySelector("text.n").textContent = big;
+  el.querySelector("text.u").textContent = unit;
+  el.querySelector(".cap span").textContent = cap;
+  el.querySelector(".cap small").textContent = detail || " ";
+  el.querySelector("svg").setAttribute("aria-label", `${cap}: ${big}${unit === "%" ? "%" : ` ${unit}`}${detail ? `, ${detail}` : ""}`);
+}
+
+function chart(canvas, lines) {
+  const ctx = canvas.getContext("2d");
+  const w = canvas.width = Math.max(1, canvas.clientWidth * devicePixelRatio);
+  const h = canvas.height = Math.max(1, canvas.clientHeight * devicePixelRatio);
+  ctx.clearRect(0, 0, w, h);
+  ctx.strokeStyle = css("--line"); ctx.lineWidth = 1;
+  for (const f of [0.25, 0.5, 0.75]) { ctx.beginPath(); ctx.moveTo(0, Math.round(h * f) + 0.5); ctx.lineTo(w, Math.round(h * f) + 0.5); ctx.stroke(); }
+  const step = w / (HIST - 1);
+  for (const [data, color] of lines) {
+    if (data.length < 2) continue;
+    const pts = data.map((v, i) => [w - (data.length - 1 - i) * step, h - (Math.min(100, v) / 100) * (h - 4) - 2]);
+    ctx.beginPath(); pts.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)));
+    ctx.strokeStyle = color; ctx.lineWidth = 2 * devicePixelRatio; ctx.lineJoin = "round"; ctx.stroke();
+    ctx.lineTo(pts[pts.length - 1][0], h); ctx.lineTo(pts[0][0], h); ctx.closePath();
+    const g = ctx.createLinearGradient(0, 0, 0, h); g.addColorStop(0, color + "40"); g.addColorStop(1, color + "00");
+    ctx.fillStyle = g; ctx.fill();
+  }
+}
+
+const hex = (name) => {  // canvas needs real hex colours for the alpha suffix
+  const v = css(name);
+  return /^#[0-9a-f]{6}$/i.test(v) ? v : "#888888";
+};
+
+function renderPc(st) {
+  const h = st.health, g = h.gpu || {}, sys = h.system || {};
+  $("name").textContent = h.name || "Legion";
+  $("pc-title").textContent = h.name || "Legion";
+  $("subline").textContent = `PixelBro worker v${h.version}${sys.host ? ` · ${sys.host}` : ""} · port ${st.port}`;
+  $("pc-hw").textContent = [g.name, sys.cpu, sys.os].filter(Boolean).join(" · ") || "--";
+
+  const gpu = num(g.util_percent), cpu = num(sys.cpu_percent);
+  const vt = num(g.vram_total_gb), vf = num(g.vram_free_gb), vu = vt && vf !== null ? Math.max(0, vt - vf) : null;
+  const rt = num(sys.ram_total_gb), ru = num(sys.ram_used_gb);
+  const ramPct = rt && ru !== null ? (ru / rt) * 100 : null;
+  push(series.gpu, gpu); push(series.cpu, cpu); push(series.ram, ramPct);
+
+  ring("r-gpu", gpu, hex("--gpu"), gpu === null ? "--" : Math.round(gpu), "%", "GPU",
+    [num(g.temp_c) !== null ? `${Math.round(g.temp_c)}°C` : "", num(g.power_w) !== null ? `${Math.round(g.power_w)} W` : ""].filter(Boolean).join(" · "));
+  ring("r-vram", vu !== null && vt ? (vu / vt) * 100 : null, hex("--gpu"), vu === null ? "--" : vu.toFixed(1), "GB", "Video memory",
+    vt ? `of ${vt} GB` : "");
+  ring("r-cpu", cpu, hex("--cpu"), cpu === null ? "--" : Math.round(cpu), "%", "CPU", sys.threads ? `${sys.threads} threads` : "");
+  ring("r-ram", ramPct, hex("--mem"), ru === null ? "--" : ru, "GB", "RAM", rt ? `of ${rt} GB` : "");
+  chart($("pc-chart"), [[series.ram, hex("--mem")], [series.cpu, hex("--cpu")], [series.gpu, hex("--gpu")]]);
+
+  const facts = [];
+  if (g.driver) facts.push(`Driver <b>${esc(g.driver)}</b>`);
+  if (num(g.power_limit_w)) facts.push(`Power limit <b>${Math.round(g.power_limit_w)} W</b>`);
+  if (g.backend) facts.push(`Backend <b>${esc(String(g.backend).toUpperCase())}</b>`);
+  $("pc-facts").innerHTML = facts.map((f) => `<span>${f}</span>`).join("");
+}
+
+const HOSTS = {
+  server: { tag: "SERVER", cls: "tag-srv", color: "--srv", title: "Server", noun: "The server",
+            what: "PixelBro's server: it runs the brain and hands out the jobs." },
+  mac: { tag: "MAC", cls: "tag-mac", color: "--mac", title: "Mac", noun: "The Mac",
+         what: "The Mac node: it runs chat, picture reading and video." },
+};
+
+function hostCard(role) {
+  const card = $(`${role}-card`), H = HOSTS[role];
+  if (!card.firstChild) {
+    card.innerHTML = `<div class="card-head"><span class="machine-tag ${H.cls}">${H.tag}</span>
+        <h2 id="${role}-title">${H.title}</h2><span class="sub" id="${role}-hw">--</span></div>
+      <div class="rings"><div class="ring" id="r-${role}-cpu"></div><div class="ring" id="r-${role}-mem"></div><div class="ring" id="r-${role}-third"></div></div>
+      <div class="chart"><div class="chart-head"><span class="label">Last 2 minutes</span>
+        <span class="legend"><i style="background:var(${H.color})"></i>CPU</span>
+        <span class="legend"><i style="background:var(--mem)"></i>Memory</span></div>
+        <canvas id="${role}-chart" aria-label="${H.noun}'s CPU and memory load over the last two minutes"></canvas></div>
+      <div class="facts" id="${role}-facts"></div>
+      <div class="stale"><div><div class="label">${H.title}</div><b id="${role}-stale-title">Waiting for PixelBro…</b>
+        <p id="${role}-stale-text">${H.what} Its CPU and memory load arrive every few seconds while PixelBro is running.</p></div></div>`;
+  }
+  return card;
+}
+
+function renderHost(role, m) {
+  const card = hostCard(role), H = HOSTS[role];
+  const fresh = !!m && m.online && num(m.age_sec) !== null && m.age_sec <= 15;
+  card.classList.toggle("waiting", !fresh);
+  if (!m) return;
+  $(`${role}-title`).textContent = m.name || H.title;
+  $(`${role}-hw`).textContent = [m.chip, m.cores ? `${m.cores} cores` : "", m.ram_total_gb ? `${m.ram_total_gb} GB memory` : "", m.os]
+    .filter(Boolean).join(" · ") || "--";
+  if (!m.online) {
+    $(`${role}-stale-title`).textContent = `${H.noun} is offline`;
+    $(`${role}-stale-text`).textContent = `PixelBro can't reach it right now (asleep, restarting, or off the network). ${H.what}`;
+    return;
+  }
+  if (!fresh) {
+    $(`${role}-stale-title`).textContent = "PixelBro has gone quiet";
+    $(`${role}-stale-text`).textContent = `Last heard ${fmtDur(m.age_sec)} ago. The server may be restarting, or the network dropped.`;
+    return;
+  }
+  const s = series[role];
+  const cpu = num(m.cpu_percent), mt = num(m.ram_total_gb), mu = num(m.ram_used_gb);
+  const memPct = mt && mu !== null ? (mu / mt) * 100 : null;
+  push(s.cpu, cpu); push(s.mem, memPct);
+  ring(`r-${role}-cpu`, cpu, hex(H.color), cpu === null ? "--" : Math.round(cpu), "%", "CPU", m.cores ? `${m.cores} cores` : "");
+  ring(`r-${role}-mem`, memPct, hex("--mem"), mu === null ? "--" : mu, "GB", "Memory", mt ? `of ${mt} GB` : "");
+  const models = num(m.models_gb), load = num(m.load1);
+  if (models !== null && role === "mac") {
+    ring(`r-${role}-third`, mt ? (models / mt) * 100 : null, hex("--gpu"), models.toFixed(1), "GB", "AI models", "loaded in memory");
+  } else {
+    ring(`r-${role}-third`, load !== null && m.cores ? (load / m.cores) * 100 : null, hex("--warn"), load === null ? "--" : load.toFixed(1),
+      "load", "Load average", "last minute");
+  }
+  chart($(`${role}-chart`), [[s.mem, hex("--mem")], [s.cpu, hex(H.color)]]);
+  const facts = role === "server" ? [`Runs <b>PixelBro's brain</b>`] : [`Doing <b>${esc(m.activity || "nothing heavy")}</b>`];
+  if ((m.slots || []).length) facts.push(`Active <b>${esc(m.slots.join(", "))}</b>`);
+  $(`${role}-facts`).innerHTML = facts.map((f) => `<span>${f}</span>`).join("");
+}
+
+function renderMachines(st) {
+  const list = st.machines || [];
+  const by = { server: list.find((m) => m.role === "server"), mac: list.find((m) => m.role === "mac") };
+  const age = list.length ? num(list[0].age_sec) : null, fresh = age !== null && age <= 15;
+  $("link").className = `pill link${fresh ? " on" : ""}`;
+  $("link-text").textContent = !list.length ? "PixelBro: not yet" : fresh ? `PixelBro linked · ${age} s ago` : `PixelBro quiet · ${fmtDur(age)}`;
+  // A Mac running PixelBro by itself (no server) sends only the Mac
+  const noServer = list.length > 0 && !by.server;
+  $("server-card").hidden = noServer;
+  $("machines").classList.toggle("one", noServer);
+  renderHost("server", by.server);
+  renderHost("mac", by.mac);
+}
+
+function renderNow(st) {
+  const h = st.health;
+  const state = h.paused ? "paused" : h.busy ? "working" : "ready";
+  $("state").className = `pill ${state}`;
+  $("state-text").textContent = { paused: "PAUSED", working: "WORKING", ready: "READY" }[state];
+  $("pause").textContent = h.paused ? "Resume" : "Pause";
+  $("pause").title = h.paused ? "Take jobs from PixelBro again" : "Stop taking jobs and free the GPU (for gaming)";
+  $("now-card").classList.toggle("busy", !!h.busy);
+  const running = (st.history || []).find((j) => j.status === "running");
+  $("now").textContent = h.paused ? "Paused: PixelBro's other machines do every job" : h.busy
+    ? `${h.busy.label}${running ? ` · ${KIND[running.kind] || running.kind}, ${fmtDur(st.now - running.started_at)}` : ""}${h.waiting ? ` · ${h.waiting} waiting` : ""}`
+    : "Idle, waiting for jobs from PixelBro";
+  $("uptime").textContent = fmtDur(h.uptime_sec);
+  const chips = [];
+  const img = h.image || {}, mus = h.music || {}, ol = h.ollama || {};
+  if (img.model) chips.push(`<span class="chip gpu">${esc(img.model.split("/").pop())} · ${img.cpu_offload ? "offloaded" : "in VRAM"}</span>`);
+  if (mus.running) chips.push(`<span class="chip gpu">ACE-Step music engine</span>`);
+  (ol.loaded || []).forEach((m) => chips.push(`<span class="chip gpu">${esc(m)} · Ollama</span>`));
+  const dl = (h.update || {}).models || {};
+  if (dl.state === "downloading") chips.push(`<span class="chip warn">Downloading ${esc(dl.current)}</span>`);
+  $("holding").innerHTML = chips.length ? chips.join("") : `<span class="chip">Nothing loaded: the GPU is free</span>`;
+}
+
+function renderEngines(st) {
+  const h = st.health, img = h.image || {}, mus = h.music || {}, ol = h.ollama || {}, up = h.update || {}, dl = up.models || {};
+  const e = (state, name, text) => `<div class="engine"><span class="dot ${state}"></span><span><b>${esc(name)}</b> ${esc(text)}</span></div>`;
+  $("engines").innerHTML = [
+    e(img.ready ? "on" : "off", "Images", img.ready ? (img.models || []).map((m) => m.split("/").pop()).join(", ") || "ready" : "not installed"),
+    e(img.controlnet ? "on" : "mid", "Edits", img.controlnet ? "ControlNet ready" : "basic (no ControlNet)"),
+    e(mus.ready ? "on" : "off", "Songs", mus.ready ? `ACE-Step${mus.lm ? ` · ${mus.lm}` : ""}` : "not installed"),
+    e(ol.ready ? "on" : "off", "Text", ol.ready ? `${(ol.models || []).length} Ollama models` : "Ollama not running"),
+    e(up.key ? "on" : "mid", "Updates", up.key ? `signed · build ${up.build || "manual"}` : "no key yet"),
+    e(dl.state === "failed" ? "off" : dl.state === "downloading" ? "mid" : "on", "Models",
+      dl.state === "downloading" ? `getting ${dl.current}` : dl.state === "failed" ? "a download failed" : "all present"),
+  ].join("");
+  const t = st.totals || {}, bk = t.by_kind || {};
+  $("totals").innerHTML = [["Images", bk.image || 0], ["Songs", (bk.song || 0) + (bk.music || 0)], ["Text", bk.text || 0],
+    ["GPU time", fmtShort(t.busy_sec)], ["Failed", t.failed || 0]]
+    .map(([k, v]) => `<div class="total"><b>${esc(v)}</b><span>${esc(k)}</span></div>`).join("");
+}
+
+function renderHistory(st) {
+  const rows = (st.history || []).map((j) => {
+    const waited = j.started_at ? j.started_at - j.queued_at : st.now - j.queued_at;
+    const took = j.started_at ? (j.finished_at || st.now) - j.started_at : null;
+    return `<tr>
+      <td class="num">${esc(fmtWhen(j.queued_at))}</td>
+      <td class="kind">${esc(KIND[j.kind] || j.kind)}</td>
+      <td class="hide-sm">${esc(j.detail)}${j.error ? `<div class="err">${esc(j.error)}</div>` : ""}</td>
+      <td class="hide-sm num">${esc(j.source)}</td>
+      <td class="num">${esc(fmtDur(waited))}</td>
+      <td class="num">${took === null ? "--" : esc(fmtDur(took))}</td>
+      <td><span class="st ${esc(j.status)}">${esc(STATUS[j.status] || j.status)}</span></td>
+    </tr>`;
+  });
+  $("history").innerHTML = rows.length ? rows.join("") : `<tr><td colspan="7" class="empty">No jobs yet. They appear here as PixelBro sends them.</td></tr>`;
+}
+
+function render(st) {
+  renderPc(st); renderMachines(st); renderNow(st); renderEngines(st); renderHistory(st);
+}
+
+async function poll() {
+  try {
+    const r = await fetch("/api/state", { cache: "no-store" });
+    if (!r.ok) throw new Error(r.status);
+    lastState = await r.json();
+    failures = 0;
+    const code = (lastState.health.update || {}).code_hash || null;
+    if (pageCode === null) pageCode = code;
+    else if (code && code !== pageCode) {
+      $("subline").textContent = "Updated: loading the new version…";
+      location.reload();
+      return;
+    }
+    render(lastState);
+  } catch (_) {
+    failures += 1;
+    if (stopping || failures >= 3) {
+      $("state").className = "pill offline"; $("state-text").textContent = "STOPPED";
+      if (stopping) $("stopped").classList.add("show");
+      else $("subline").textContent = "Not answering: the worker may be stopped.";
+    }
+  }
+  setTimeout(poll, 2000);
+}
+
+async function act(path) {
+  const r = await fetch(path, { method: "POST", headers: { "X-PixelBro-UI": "1" } });
+  if (!r.ok) throw new Error((await r.json().catch(() => ({}))).detail || r.status);
+}
+
+$("pause").addEventListener("click", async (e) => {
+  const paused = lastState && lastState.health.paused;
+  e.target.disabled = true;
+  try { await act(paused ? "/api/resume" : "/api/pause"); } catch (err) { alert(`Couldn't: ${err.message}`); }
+  e.target.disabled = false;
+});
+$("stop").addEventListener("click", async (e) => {
+  const busy = lastState && lastState.health.busy;
+  if (!confirm(busy ? "A job is running. Stop the worker anyway? That job is lost (PixelBro usually redoes it elsewhere)." : "Stop the PixelBro Worker? PixelBro's other machines do every job itself until it's started again.")) return;
+  e.target.disabled = true;
+  stopping = true;
+  try { await act("/api/stop"); e.target.textContent = "Stopping…"; } catch (err) { stopping = false; e.target.disabled = false; alert(`Couldn't stop: ${err.message}`); }
+});
+$("clear-history").addEventListener("click", async () => {
+  if (!confirm("Clear the job history?")) return;
+  try { await act("/api/history/clear"); } catch (err) { alert(err.message); }
+});
+addEventListener("resize", () => { if (!lastState) return; sampling = false; render(lastState); sampling = true; });
+poll();
+</script>
+</body>
+</html>

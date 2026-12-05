@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>com.pixelbro.server</string>
+  <!-- PixelBro server: runs whether or not a browser window or Terminal is open, starts at login, and comes back
+       if it crashes. Power off in the app stops it until the next login (or ./pixelbro.sh start).
+       To remove: launchctl bootout gui/$(id -u)/com.pixelbro.server and delete this file. -->
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/zsh</string>
+    <string>/Users/discotots/.gemini/antigravity/scratch/jarvis/start_pixelbro.sh</string>
+  </array>
+  <key>WorkingDirectory</key><string>/Users/discotots/.gemini/antigravity/scratch/jarvis</string>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>PATH</key><string>/Library/Frameworks/Python.framework/Versions/3.15/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+    <key>HOMEBREW_PREFIX</key><string>/opt/homebrew</string>
+    <key>LANG</key><string>en_US.UTF-8</string>
+    <key>OLLAMA_NUM_PARALLEL</key><string>2</string>
+  </dict>
+  <key>RunAtLoad</key><true/>
+  <key>KeepAlive</key>
+  <dict><key>SuccessfulExit</key><false/></dict>
+  <key>ThrottleInterval</key><integer>10</integer>
+  <key>ProcessType</key><string>Interactive</string>
+  <key>StandardOutPath</key><string>/Users/discotots/.gemini/antigravity/scratch/jarvis/logs/server.log</string>
+  <key>StandardErrorPath</key><string>/Users/discotots/.gemini/antigravity/scratch/jarvis/logs/server.log</string>
+</dict>
+</plist>

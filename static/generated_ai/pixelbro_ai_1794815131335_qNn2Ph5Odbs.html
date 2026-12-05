@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <style>body{margin:0;overflow:hidden;background:#1a1a2e;color:#d4d4f0;font-family:sans-serif}.instructions{text-align:center;margin-top:30px}</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script>
+const c=document.getElementById('c'),ctx=c.getContext('2d');
+let w,h,gameState='start',score=0,startTime,player={x:w/2,y:50,r:12,v:3},obstacles=[],particles=[],geothermal=[];
+function init(){
+  w=window.innerWidth;h=window.innerHeight;
+  c.width=w;c.height=h;
+  gameState='start';score=0;
+  player.x=w/2;player.y=50;
+  obstacles=[];particles=[];geothermal=[];
+}
+function drawText(text,x,y,maxWidth){
+  const size=Math.min(w,h)/18,lines=[],words=text.split(' ');
+  ctx.font=`${size}px Arial`;ctx.textAlign='center';
+  let line='';
+  for(const word of words){
+    const test=ctx.measureText(line+word).width;
+    if(test>maxWidth&&line) lines.push(line),line=word;
+    else line+=`${line?' ':''}${word}`;
+  }
+  lines.push(line);
+  lines.forEach((l,i)=>ctx.fillText(l,x,y+i*size*1.2));
+}
+function drawBackground(){
+  const bgGradient=ctx.createLinearGradient(0,0,0,h);
+  bgGradient.addColorStop(0,'#2a2a3b');
+  bgGradient.addColorStop(1,'#5a5a6d');
+  ctx.fillStyle=bgGradient;
+  ctx.fillRect(0,0,w,h);
+}
+function drawPlayer(){
+  ctx.beginPath();
+  ctx.arc(player.x,player.y,player.r,0,Math.PI*2);
+  ctx.fillStyle='#FFD700';
+  ctx.fill();
+  ctx.strokeStyle='white';
+  ctx.lineWidth=1.5;
+  ctx.stroke();
+}
+function drawObstacle(x,y,r){
+  ctx.beginPath();
+  for(let i=0;i<6;i++){
+    const angle=Math.PI/3*i;
+    const px=x+r*Math.cos(angle);
+    const py=y+r*Math.sin(angle);
+    if(i===0)ctx.moveTo(px,py);
+    else ctx.lineTo(px,py);
+  }
+  ctx.closePath();
+  ctx.fillStyle='#4a4a5a';
+  ctx.fill();
+  ctx.strokeStyle='#3a3a4a';
+  ctx.lineWidth=1;
+  ctx.stroke();
+}
+function drawParticles(){
+  for(let i=particles.length-1;i>=0;i--){
+    const p=particles[i];
+    if(p.size<=0){particles.splice(i,1);continue;}
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,p.size,0,Math.PI*2);
+    ctx.fillStyle=`rgba(255,165,0,${p.alpha})`;
+    ctx.fill();
+    p.x+=p.dx;p.y+=p.dy;
+    p.size-=0.1;p.alpha-=0.03;
+  }
+}
+function createParticles(x,y){
+  for(let i=0;i<20;i++){
+    particles.push({
+      x,y,dx:(Math.random()-0.5)*4,
+      dy:(Math.random()-0.5)*4,size:Math.random()*3+1,alpha:1
+    });
+  }
+}
+function drawGeothermal(){
+  for(let i=geothermal.length-1;i>=0;i--){
+    const g=geothermal[i];
+    ctx.beginPath();
+    ctx.arc(g.x,g.y,g.size,0,Math.PI*2);
+    ctx.fillStyle=`rgba(255,165,0,${g.alpha})`;
+    ctx.fill();
+    g.alpha-=0.04;
+    if(g.alpha<=0)geothermal.splice(i,1);
+  }
+}
+function spawnObstacle(){
+  obstacles.push({
+    x:Math.random()*w,
+    y:-20,
+    r:Math.random()*8+5
+  });
+}
+function update(){
+  if(gameState==='playing'){
+    player.y+=2;
+    for(const obs of obstacles)obs.y+=3.5;
+    
+    if(player.x<player.r)player.x=player.r;
+    else if(player.x>w-player.r)player.x=w-player.r;
+    
+    if(player.y>h+10)gameOver();
+    
+    const now=Date.now()-startTime;
+    score=Math.floor(now/100);
+    
+    for(let i=obstacles.length-1;i>=0;i--){
+      const obs=obstacles[i];
+      const dx=player.x-obs.x,dy=player.y-obs.y;
+      if(Math.sqrt(dx*dx+dy*dy)<player.r+obs.r){
+        createParticles(player.x,player.y);
+        gameOver();
+        return;
+      }
+    }
+    
+    obstacles=obstacles.filter(obs=>obs.y<h+50);
+    
+    // Add geothermal flashes (1 per second max)
+    if(Math.random()<0.002 && gameState==='playing'){
+      const x=Math.random()*w;
+      const y=h*0.7 + Math.random()*h*0.3;
+      geothermal.push({x,y,size:Math.random()*8+5,alpha:1});
+    }
+    
+    // Spawn obstacles (slightly less frequent)
+    if(Math.random()<0.01)spawnObstacle();
+  }
+}
+function gameOver(){
+  gameState='gameOver';
+  player={x:w/2,y:50,r:12,v:3};
+}
+c.addEventListener('touchstart',e=>{
+  e.preventDefault();
+  const x=e.touches[0].clientX;
+  if(x<w/2)player.x-=player.v*2;
+  else player.x+=player.v*2;
+});
+window.addEventListener('keydown',e=>{
+  if(gameState==='start'||gameState==='gameOver'){
+    gameState='playing';
+    startTime=Date.now();
+  }else{
+    switch(e.key.toLowerCase()){
+      case 'a':case 'arrowleft':player.x-=player.v; break;
+      case 'd':case 'arrowright':player.x+=player.v; break;
+    }
+  }
+});
+window.addEventListener('keyup',e=>{
+  if(['a','d','arrowleft','arrowright'].includes(e.key.toLowerCase()))player.x=player.x;
+});
+function gameLoop(){
+  update();
+  drawBackground();
+  
+  // Draw obstacles (hexagons)
+  for(const obs of obstacles)drawObstacle(obs.x,obs.y,obs.r);
+  
+  // Draw geothermal flashes
+  drawGeothermal();
+  
+  // Draw player and particles
+  drawPlayer();
+  drawParticles();
+  
+  if(gameState==='start'){
+    const titleSize=Math.min(w,h)/10;
+    ctx.font=`bold ${titleSize}px Arial`;
+    ctx.textAlign='center';
+    ctx.fillText('EBAL DESCENT',w/2, h*0.3);
+    
+    const instructions=[
+      'Guide the glowing orb down Mount Ebal',
+      'Avoid basalt rock formations',
+      'Geothermal flashes indicate activity'
+    ];
+    for(let i=0;i<instructions.length;i++){
+      ctx.font=`${Math.min(w,h)/18}px Arial`;
+      ctx.fillText(instructions[i],w/2, h*0.4 + i*30);
+    }
+    
+    drawText('Use arrows or WASD to move left/right',w/2,h*0.65,Math.min(w,h)*0.8);
+    drawText('Tap sides of screen on mobile',w/2,h*0.75,Math.min(w,h)*0.8);
+    drawText('Press any key to start',w/2,h*0.9,Math.min(w,h)*0.8);
+  }else if(gameState==='gameOver'){
+    ctx.font=`bold ${Math.min(w,h)/10}px Arial`;
+    ctx.fillText('GAME OVER',w/2,h*0.35);
+    
+    ctx.font=`${Math.min(w,h)/14}px Arial`;
+    ctx.fillText(`SCORE: ${score}`,w/2, h*0.48);
+    drawText('Press any key to restart',w/2,h*0.7,Math.min(w,h)*0.8);
+  }else{
+    ctx.font=`${Math.min(w,h)/18}px Arial`;
+    ctx.textAlign='center';
+    ctx.fillText(`SCORE: ${score}`,w/2,35);
+  }
+  
+  requestAnimationFrame(gameLoop);
+}
+window.addEventListener('resize',init);
+init();
+gameLoop();
+</script>
+</body>
+</html>

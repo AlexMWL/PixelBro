@@ -1,0 +1,384 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Echo Bloom</title>
+    <style>body{margin:0;overflow:hidden;background:#0a0e17;color:#c4d9ff;font-family:sans-serif}</style>
+</head>
+<body>
+<canvas id="game"></canvas>
+<script>
+const canvas = document.getElementById('game');
+const ctx = canvas.getContext('2d');
+let w, h, gameActive = false;
+const state = { start: 0, play: 1, over: 2 };
+let gameState = state.start;
+let score = 0;
+let player = { x: 0, y: 0, size: 25, speed: 4 };
+let fragments = [];
+let obstacles = [];
+let particles = [];
+
+function init() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    w = canvas.width;
+    h = canvas.height;
+    
+    player.x = w / 2;
+    player.y = h - 50;
+    
+    document.body.addEventListener('keydown', e => {
+        if (e.code === 'Space' && gameState !== state.play) startGame();
+        else if (gameState === state.play) handleMovement(e.key);
+    });
+    
+    canvas.addEventListener('touchstart', e => {
+        const rect = canvas.getBoundingClientRect();
+        player.x = e.touches[0].clientX - rect.left;
+        player.y = e.touches[0].clientY - rect.top;
+        if (gameState !== state.play) startGame();
+    }, { passive: false });
+    
+    window.addEventListener('resize', () => {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        w = canvas.width;
+        h = canvas.height;
+        player.x = w / 2;
+        player.y = h - 50;
+    });
+}
+
+function handleMovement(key) {
+    if (key === 'ArrowLeft' || key === 'a' || key === 'A') player.x -= player.speed;
+    else if (key === 'ArrowRight' || key === 'd' || key === 'D') player.x += player.speed;
+    player.x = Math.max(player.size, Math.min(w - player.size, player.x));
+}
+
+function startGame() {
+    if (gameState !== state.play) {
+        gameState = state.play;
+        score = 0;
+        fragments = [];
+        obstacles = [];
+        particles = [];
+        setTimeout(() => spawnFragment(), 1500);
+    }
+}
+
+function drawBackground() {
+    const bg = ctx.createLinearGradient(0, 0, 0, h);
+    bg.addColorStop(0, '#0a0e17');
+    bg.addColorStop(1, '#1c2335');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, w, h);
+    
+    for (let i = 0; i < 25; i++) {
+        const x = Math.random() * w;
+        const y = Math.random() * h;
+        const size = Math.random() * 3 + 1;
+        ctx.beginPath();
+        ctx.arc(x, y, size, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(204, 237, 255, ${Math.random() * 0.3})`;
+        ctx.fill();
+    }
+}
+
+function drawPlayer() {
+    const rad = player.size * 0.6;
+    
+    // Glow effect
+    for (let i = 1; i <= 4; i++) {
+        ctx.beginPath();
+        ctx.arc(player.x, player.y, rad + i*2, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(76, 201, 240, ${0.3 - i*0.05})`;
+        ctx.fill();
+    }
+    
+    // Seed body
+    ctx.beginPath();
+    ctx.arc(player.x, player.y, rad, 0, Math.PI * 2);
+    ctx.fillStyle = '#3a5f8c';
+    ctx.fill();
+    ctx.strokeStyle = '#1e4b76';
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+    
+    // Petals
+    for (let i = 0; i < 3; i++) {
+        const angle = Math.PI * 2 / 3 * i - Math.PI/2;
+        const x1 = player.x + Math.cos(angle) * rad * 0.7;
+        const y1 = player.y + Math.sin(angle) * rad * 0.7;
+        
+        ctx.beginPath();
+        ctx.moveTo(player.x, player.y);
+        ctx.quadraticCurveTo(x1, y1, 
+                           player.x + Math.cos(angle) * rad * 1.3,
+                           player.y + Math.sin(angle) * rad * 1.3);
+        ctx.lineTo(player.x, player.y);
+        ctx.closePath();
+        
+        ctx.fillStyle = '#5cbea9';
+        ctx.fill();
+        ctx.strokeStyle = '#2d8e7f';
+        ctx.lineWidth = 0.8;
+        ctx.stroke();
+    }
+}
+
+function drawFragment(x, y) {
+    const size = player.size * 1.5;
+    
+    // Bloom shape
+    ctx.beginPath();
+    ctx.moveTo(x, y - size);
+    for (let i = 0; i < 6; i++) {
+        const angle = Math.PI / 3 * i + Math.random() * 0.2;
+        ctx.lineTo(x + Math.cos(angle) * size * 1.8,
+                   y + Math.sin(angle) * size * 1.8);
+    }
+    ctx.closePath();
+    
+    // Vibrant cyan gradient
+    const grad = ctx.createRadialGradient(
+        x, y - size/2, 0,
+        x, y - size/2, size * 1.4
+    );
+    grad.addColorStop(0, '#00FFFF');
+    grad.addColorStop(1, '#00CCFF');
+    ctx.fillStyle = grad;
+    ctx.fill();
+    
+    // Outline with glow
+    ctx.strokeStyle = 'rgba(0, 255, 255, 0.6)';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+}
+
+function drawObstacle(x, y, width) {
+    const height = 30 + Math.random() * 40;
+    ctx.fillStyle = 'rgba(76, 96, 140, 0.85)';
+    ctx.fillRect(x - width/2, y, width, height);
+    
+    // Decay effect
+    ctx.beginPath();
+    ctx.moveTo(x - width/2 + 3, y);
+    ctx.lineTo(x - width/2 + 3, y + height * 0.4);
+    ctx.strokeStyle = '#9a6e8c';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+}
+
+function drawParticles() {
+    for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        if (p.life <= 0) {
+            particles.splice(i, 1);
+            continue;
+        }
+        
+        // Draw particle
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(0, 255, 255, ${p.life / 30})`;
+        ctx.fill();
+        
+        // Update
+        p.x += p.vx;
+        p.y += p.vy;
+        p.size *= 0.97;
+        p.life--;
+    }
+}
+
+function spawnFragment() {
+    if (fragments.length < 4) {
+        fragments.push({
+            x: Math.random() * w,
+            y: -30,
+            speed: 1.5 + Math.random(),
+            size: player.size * 1.5
+        });
+    }
+    setTimeout(spawnFragment, 2500);
+}
+
+function spawnObstacle() {
+    if (obstacles.length < 2) {
+        obstacles.push({
+            x: Math.random() * w,
+            y: -60,
+            width: 45 + Math.random() * 70,
+            speed: 2.5 + Math.random()
+        });
+    }
+}
+
+function updateGame() {
+    if (gameState !== state.play) return;
+    
+    // Update fragments
+    for (let i = fragments.length - 1; i >= 0; i--) {
+        const f = fragments[i];
+        f.y += f.speed;
+        
+        if (f.y > h + f.size * 2) {
+            fragments.splice(i, 1);
+        }
+    }
+    
+    // Update obstacles
+    for (let i = obstacles.length - 1; i >= 0; i--) {
+        const o = obstacles[i];
+        o.y += o.speed;
+        
+        if (o.y > h + 50) {
+            obstacles.splice(i, 1);
+        }
+    }
+    
+    // Check collisions
+    for (let i = fragments.length - 1; i >= 0; i--) {
+        const f = fragments[i];
+        const dx = player.x - f.x;
+        const dy = player.y - f.y;
+        if (dx * dx + dy * dy < (player.size * 1.2) ** 2) {
+            score += 25;
+            fragments.splice(i, 1);
+            
+            // Create vibrant bloom particles
+            for (let j = 0; j < 12; j++) {
+                const angle = Math.random() * Math.PI * 2;
+                particles.push({
+                    x: player.x,
+                    y: player.y,
+                    vx: Math.cos(angle) * 4.5,
+                    vy: Math.sin(angle) * 4.5,
+                    size: 3 + Math.random() * 4,
+                    life: 30
+                });
+            }
+        }
+    }
+    
+    for (let i = obstacles.length - 1; i >= 0; i--) {
+        const o = obstacles[i];
+        if (
+            player.x > o.x - o.width/2 &&
+            player.x < o.x + o.width/2 &&
+            player.y > o.y && 
+            player.y < o.y + height * 0.8
+        ) {
+            gameState = state.over;
+        }
+    }
+}
+
+function drawText(text, x, y, size) {
+    ctx.font = `${size}px Arial`;
+    const textWidth = ctx.measureText(text).width;
+    
+    if (textWidth > w * 0.85) {
+        let lines = [];
+        let currentLine = '';
+        
+        for (const word of text.split(' ')) {
+            if (ctx.measureText(currentLine + word).width < w * 0.85) {
+                currentLine += (currentLine ? ' ' : '') + word;
+            } else {
+                lines.push(currentLine);
+                currentLine = word;
+            }
+        }
+        lines.push(currentLine);
+        
+        for (let i = 0; i < lines.length; i++) {
+            ctx.fillText(lines[i], x, y + size * i);
+        }
+    } else {
+        ctx.fillText(text, x, y);
+    }
+}
+
+function drawUI() {
+    const fontSize = Math.min(w, h) / 18;
+    
+    // Score display with pixelated style
+    ctx.font = `bold ${fontSize}px 'Courier New', monospace`;
+    ctx.fillStyle = '#c4d9ff';
+    ctx.textAlign = 'left';
+    
+    // Draw score background
+    const textWidth = ctx.measureText(`SCORE: ${score}`).width;
+    ctx.beginPath();
+    ctx.rect(15, fontSize * 0.7, textWidth + 12, fontSize * 1.4);
+    ctx.strokeStyle = '#3a5f8c';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+    
+    // Draw score
+    drawText(`SCORE: ${score}`, 21, fontSize * 1.3);
+    
+    if (gameState === state.start) {
+        const titleSize = Math.min(w, h) / 7;
+        ctx.font = `bold ${titleSize}px 'Courier New', monospace`;
+        ctx.textAlign = 'center';
+        drawText('ECHO BLOOM', w/2, h/3);
+        
+        ctx.font = `${fontSize * 0.85}px Arial`;
+        ctx.textAlign = 'center';
+        const instructions = [
+            "Guide the seed through decaying structures",
+            "Collect memory fragments (vibrant cyan blooms)",
+            "Avoid collapsing blocks to survive"
+        ];
+        for (let i = 0; i < instructions.length; i++) {
+            drawText(instructions[i], w/2, h/2 + fontSize * i);
+        }
+        
+        ctx.font = `${fontSize * 0.75}px Arial`;
+        drawText("Press SPACE or tap to start", w/2, h - fontSize * 1.8);
+    } else if (gameState === state.over) {
+        const titleSize = Math.min(w, h) / 6;
+        ctx.font = `bold ${titleSize}px 'Courier New', monospace`;
+        ctx.textAlign = 'center';
+        drawText('GAME OVER', w/2, h/3);
+        
+        ctx.font = `${fontSize * 1.4}px 'Courier New', monospace`;
+        drawText(`SCORE: ${score}`, w/2, h/2);
+        
+        ctx.font = `${fontSize * 0.75}px Arial`;
+        drawText("Press SPACE or tap to restart", w/2, h - fontSize * 1.8);
+    }
+}
+
+function gameLoop() {
+    // Clear
+    ctx.clearRect(0, 0, w, h);
+    
+    // Draw background and elements
+    drawBackground();
+    fragments.forEach(f => drawFragment(f.x, f.y));
+    obstacles.forEach(o => drawObstacle(o.x, o.y, o.width));
+    drawParticles();
+    
+    if (gameState === state.play) {
+        drawPlayer();
+        updateGame();
+    }
+    
+    // Draw UI
+    drawUI();
+    
+    requestAnimationFrame(gameLoop);
+}
+
+// Initialize and start
+init();
+spawnFragment();
+setInterval(spawnObstacle, 5000);
+gameLoop();
+</script>
+</body>
+</html>

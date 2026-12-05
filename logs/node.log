@@ -1,0 +1,1849 @@
+==== PixelBro Mac node starting 2026-11-17 18:23 ====
+========================================================
+  PixelBro Mac node 1.0.0
+  Job API for the server:  https://100.120.196.14:6972
+  Pairing code:            XUSC-Y6WL-WVY7-FKRG-RFJV-4X4A-5R6H-66P2
+  Certificate:             DF:12:56:34:E5:35:81:CE:5A:25:67:4C:7D:E6:5D:3E:B5:F4:E6:41:6B:2E:90:62:12:61:9D:D5:B6:F1:10:EA
+  Host proxy:              http://127.0.0.1:6969 -> (not linked yet)
+========================================================
+[node] PixelBro Mac node 1.0.0 ready
+[node] pairing handshake from 100.92.218.47
+[node] locked to the brain's certificate (from 100.92.218.47)
+[node] host link set: this Mac's browser now reaches the server at http://100.92.218.47:6969
+==== PixelBro Mac node starting 2026-11-17 18:29 ====
+========================================================
+  PixelBro Mac node 1.0.0
+  Job API for the server:  https://100.120.196.14:6972
+  Linked to a server (make a new code with init --new-code to re-pair)
+  Certificate:             DF:12:56:34:E5:35:81:CE:5A:25:67:4C:7D:E6:5D:3E:B5:F4:E6:41:6B:2E:90:62:12:61:9D:D5:B6:F1:10:EA
+  Host proxy:              http://127.0.0.1:6969 -> http://100.92.218.47:6969
+========================================================
+[node] PixelBro Mac node 1.0.0 ready
+==== PixelBro Mac node starting 2026-11-17 18:48 ====
+========================================================
+  PixelBro Mac node 1.0.0
+  Job API for the server:  https://100.120.196.14:6972
+  Linked to a server (make a new code with init --new-code to re-pair)
+  Certificate:             DF:12:56:34:E5:35:81:CE:5A:25:67:4C:7D:E6:5D:3E:B5:F4:E6:41:6B:2E:90:62:12:61:9D:D5:B6:F1:10:EA
+  Host proxy:              http://127.0.0.1:6969 -> http://100.92.218.47:6969
+========================================================
+[node] PixelBro Mac node 1.0.0 ready
+==== PixelBro Mac node starting 2026-11-17 18:49 ====
+========================================================
+  PixelBro Mac node 1.0.0
+  Job API for the server:  https://100.120.196.14:6972
+  Linked to a server (make a new code with init --new-code to re-pair)
+  Certificate:             DF:12:56:34:E5:35:81:CE:5A:25:67:4C:7D:E6:5D:3E:B5:F4:E6:41:6B:2E:90:62:12:61:9D:D5:B6:F1:10:EA
+  Host proxy:              http://127.0.0.1:6969 -> http://100.92.218.47:6969
+========================================================
+[node] PixelBro Mac node 1.0.0 ready
+[node] WebSocket to the server failed: ConnectionRefusedError(61, "Connect call failed ('100.92.218.47', 6969)")
+==== PixelBro Mac node starting 2026-11-17 19:04 ====
+========================================================
+  PixelBro Mac node 1.0.0
+  Job API for the server:  https://100.120.196.14:6972
+  Linked to a server (make a new code with init --new-code to re-pair)
+  Certificate:             DF:12:56:34:E5:35:81:CE:5A:25:67:4C:7D:E6:5D:3E:B5:F4:E6:41:6B:2E:90:62:12:61:9D:D5:B6:F1:10:EA
+  Host proxy:              http://127.0.0.1:6969 -> http://100.92.218.47:6969
+========================================================
+[node] PixelBro Mac node 1.0.0 ready
+[node] WebSocket to the server failed: TimeoutError('timed out during opening handshake')
+[node] WebSocket to the server failed: TimeoutError('timed out during opening handshake')
+[node] WebSocket to the server failed: TimeoutError('timed out during opening handshake')
+[node] WebSocket to the server failed: TimeoutError('timed out during opening handshake')
+[node] WebSocket to the server failed: TimeoutError('timed out during opening handshake')
+[node] WebSocket to the server failed: TimeoutError('timed out during opening handshake')
+[node] WebSocket to the server failed: TimeoutError('timed out during opening handshake')
+[node] WebSocket to the server failed: TimeoutError('timed out during opening handshake')
+[node] WebSocket to the server failed: TimeoutError('timed out during opening handshake')
+[node] WebSocket to the server failed: TimeoutError('timed out during opening handshake')
+[node] WebSocket to the server failed: TimeoutError('timed out during opening handshake')
+[node] WebSocket to the server failed: TimeoutError('timed out during opening handshake')
+[node] WebSocket to the server failed: TimeoutError('timed out during opening handshake')
+[node] WebSocket to the server failed: TimeoutError('timed out during opening handshake')
+[node] WebSocket to the server failed: TimeoutError('timed out during opening handshake')
+[node] WebSocket to the server failed: TimeoutError('timed out during opening handshake')
+[node] WebSocket to the server failed: TimeoutError('timed out during opening handshake')
+[node] WebSocket to the server failed: TimeoutError('timed out during opening handshake')
+[node] WebSocket to the server failed: TimeoutError('timed out during opening handshake')
+[node] WebSocket to the server failed: TimeoutError('timed out during opening handshake')
+[node] WebSocket to the server failed: TimeoutError('timed out during opening handshake')
+[node] WebSocket to the server failed: TimeoutError('timed out during opening handshake')
+[node] WebSocket to the server failed: TimeoutError('timed out during opening handshake')
+[node] WebSocket to the server failed: TimeoutError('timed out during opening handshake')
+[node] WebSocket to the server failed: TimeoutError('timed out during opening handshake')
+[node] WebSocket to the server failed: TimeoutError('timed out during opening handshake')
+[node] WebSocket to the server failed: TimeoutError('timed out during opening handshake')
+[node] WebSocket to the server failed: TimeoutError('timed out during opening handshake')
+[node] WebSocket to the server failed: TimeoutError('timed out during opening handshake')
+[node] WebSocket to the server failed: TimeoutError('timed out during opening handshake')
+[node] WebSocket to the server failed: TimeoutError('timed out during opening handshake')
+[node] WebSocket to the server failed: TimeoutError('timed out during opening handshake')
+[node] WebSocket to the server failed: TimeoutError('timed out during opening handshake')
+[node] WebSocket to the server failed: TimeoutError('timed out during opening handshake')
+[node] WebSocket to the server failed: TimeoutError('timed out during opening handshake')
+[node] WebSocket to the server failed: TimeoutError('timed out during opening handshake')
+[node] WebSocket to the server failed: TimeoutError('timed out during opening handshake')
+[node] WebSocket to the server failed: TimeoutError('timed out during opening handshake')
+[node] WebSocket to the server failed: TimeoutError('timed out during opening handshake')
+[node] WebSocket to the server failed: TimeoutError('timed out during opening handshake')
+[node] WebSocket to the server failed: TimeoutError('timed out during opening handshake')
+[node] WebSocket to the server failed: TimeoutError('timed out during opening handshake')
+[node] WebSocket to the server failed: TimeoutError('timed out during opening handshake')
+[node] WebSocket to the server failed: TimeoutError('timed out during opening handshake')
+[node] WebSocket to the server failed: TimeoutError('timed out during opening handshake')
+[node] WebSocket to the server failed: TimeoutError('timed out during opening handshake')
+[node] WebSocket to the server failed: TimeoutError('timed out during opening handshake')
+[node] WebSocket to the server failed: TimeoutError('timed out during opening handshake')
+[node] WebSocket to the server failed: TimeoutError('timed out during opening handshake')
+[node] WebSocket to the server failed: TimeoutError('timed out during opening handshake')
+[node] WebSocket to the server failed: TimeoutError('timed out during opening handshake')
+[node] WebSocket to the server failed: TimeoutError('timed out during opening handshake')
+[node] WebSocket to the server failed: TimeoutError('timed out during opening handshake')
+[node] WebSocket to the server failed: TimeoutError('timed out during opening handshake')
+[node] WebSocket to the server failed: TimeoutError('timed out during opening handshake')
+[node] WebSocket to the server failed: TimeoutError('timed out during opening handshake')
+[node] WebSocket to the server failed: TimeoutError('timed out during opening handshake')
+[node] WebSocket to the server failed: TimeoutError('timed out during opening handshake')
+==== PixelBro Mac node starting 2026-11-17 19:43 ====
+========================================================
+  PixelBro Mac node 1.0.0
+  Job API for the server:  https://100.120.196.14:6972
+  Linked to a server (make a new code with init --new-code to re-pair)
+  Certificate:             DF:12:56:34:E5:35:81:CE:5A:25:67:4C:7D:E6:5D:3E:B5:F4:E6:41:6B:2E:90:62:12:61:9D:D5:B6:F1:10:EA
+  Host proxy:              http://127.0.0.1:6969 -> http://100.92.218.47:6969
+========================================================
+[node] PixelBro Mac node 1.0.0 ready
+[node] WebSocket to the server failed: ConnectionRefusedError(61, "Connect call failed ('100.92.218.47', 6969)")
+==== PixelBro Mac node starting 2026-11-18 08:03 ====
+========================================================
+  PixelBro Mac node 1.0.0
+  Job API for the server:  https://100.120.196.14:6972
+  Linked to a server (make a new code with init --new-code to re-pair)
+  Certificate:             DF:12:56:34:E5:35:81:CE:5A:25:67:4C:7D:E6:5D:3E:B5:F4:E6:41:6B:2E:90:62:12:61:9D:D5:B6:F1:10:EA
+  Host proxy:              http://127.0.0.1:6969 -> http://100.92.218.47:6969
+========================================================
+[node] PixelBro Mac node 1.0.0 ready
+==== PixelBro Mac node starting 2026-11-18 08:15 ====
+========================================================
+  PixelBro Mac node 1.0.0
+  Job API for the server:  https://100.120.196.14:6972
+  Linked to a server (make a new code with init --new-code to re-pair)
+  Certificate:             DF:12:56:34:E5:35:81:CE:5A:25:67:4C:7D:E6:5D:3E:B5:F4:E6:41:6B:2E:90:62:12:61:9D:D5:B6:F1:10:EA
+  Host proxy:              http://127.0.0.1:6969 -> http://100.92.218.47:6969
+========================================================
+[node] PixelBro Mac node 1.0.0 ready
+==== PixelBro Mac node starting 2026-11-18 10:25 ====
+========================================================
+  PixelBro Mac node 1.0.0
+  Job API for the server:  https://100.120.196.14:6972
+  Linked to a server (make a new code with init --new-code to re-pair)
+  Certificate:             DF:12:56:34:E5:35:81:CE:5A:25:67:4C:7D:E6:5D:3E:B5:F4:E6:41:6B:2E:90:62:12:61:9D:D5:B6:F1:10:EA
+  Host proxy:              http://127.0.0.1:6969 -> http://100.92.218.47:6969
+========================================================
+[node] PixelBro Mac node 1.0.0 ready
+==== PixelBro Mac node starting 2026-11-18 11:44 ====
+========================================================
+  PixelBro Mac node 1.0.0
+  Job API for the server:  https://100.120.196.14:6972
+  Linked to a server (make a new code with init --new-code to re-pair)
+  Certificate:             DF:12:56:34:E5:35:81:CE:5A:25:67:4C:7D:E6:5D:3E:B5:F4:E6:41:6B:2E:90:62:12:61:9D:D5:B6:F1:10:EA
+  Host proxy:              http://127.0.0.1:6969 -> http://100.92.218.47:6969
+========================================================
+[node] PixelBro Mac node 1.0.0 ready
+[node] WebSocket to the server failed: ConnectionRefusedError(61, "Connect call failed ('100.92.218.47', 6969)")
+[node] WebSocket to the server failed: ConnectionRefusedError(61, "Connect call failed ('100.92.218.47', 6969)")
+[node] WebSocket to the server failed: ConnectionRefusedError(61, "Connect call failed ('100.92.218.47', 6969)")
+[node] WebSocket to the server failed: ConnectionRefusedError(61, "Connect call failed ('100.92.218.47', 6969)")
+[node] WebSocket to the server failed: ConnectionRefusedError(61, "Connect call failed ('100.92.218.47', 6969)")
+[node] WebSocket to the server failed: ConnectionRefusedError(61, "Connect call failed ('100.92.218.47', 6969)")
+[node] WebSocket to the server failed: ConnectionRefusedError(61, "Connect call failed ('100.92.218.47', 6969)")
+[node] WebSocket to the server failed: ConnectionRefusedError(61, "Connect call failed ('100.92.218.47', 6969)")
+[node] WebSocket to the server failed: ConnectionRefusedError(61, "Connect call failed ('100.92.218.47', 6969)")
+[node] WebSocket to the server failed: ConnectionRefusedError(61, "Connect call failed ('100.92.218.47', 6969)")
+[node] WebSocket to the server failed: ConnectionRefusedError(61, "Connect call failed ('100.92.218.47', 6969)")
+==== PixelBro Mac node starting 2026-11-19 13:09 ====
+========================================================
+  PixelBro Mac node 1.1.0
+  Job API for the server:  https://100.120.196.14:6972
+  Linked to a server (make a new code with init --new-code to re-pair)
+  Certificate:             DF:12:56:34:E5:35:81:CE:5A:25:67:4C:7D:E6:5D:3E:B5:F4:E6:41:6B:2E:90:62:12:61:9D:D5:B6:F1:10:EA
+  Host proxy:              http://127.0.0.1:6969 -> http://100.92.218.47:6969
+========================================================
+[node] PixelBro Mac node 1.1.0 ready
+[mastering] pixelbro_song_1795123221866_XVlB0bhVV0ra.wav.tmp: bands ['-3.9', '-8.5', '-4.9', '-10.9', '-13.4', '-24.0'] corr 0.75 -> eq [-0.35, 1.2, -1.54, 0.52, -0.38, 1.49] side 1.0
+[mastering] pixelbro_song_1795129324925_uhM4URKwFugA.wav.tmp: bands ['-4.7', '-6.6', '-6.4', '-8.2', '-12.1', '-26.9'] corr 0.83 -> eq [0.12, 0.08, -0.65, -1.08, -1.16, 3.0] side 1.0
+[mastering] pixelbro_song_1795134117513_Ht35REeaHEcv.wav.tmp: bands ['-3.0', '-9.6', '-5.4', '-11.2', '-17.2', '-27.9'] corr 0.92 -> eq [-0.91, 1.84, -1.28, 0.71, 1.91, 3.0] side 1.0
+[node] WebSocket to the server failed: ConnectionRefusedError(61, "Connect call failed ('100.92.218.47', 6969)")
+[node] WebSocket to the server failed: ConnectionRefusedError(61, "Connect call failed ('100.92.218.47', 6969)")
+==== PixelBro Mac node starting 2026-11-19 18:46 ====
+========================================================
+  PixelBro Mac node 1.1.0
+  Job API for the server:  https://100.120.196.14:6972
+  Linked to a server (make a new code with init --new-code to re-pair)
+  Certificate:             DF:12:56:34:E5:35:81:CE:5A:25:67:4C:7D:E6:5D:3E:B5:F4:E6:41:6B:2E:90:62:12:61:9D:D5:B6:F1:10:EA
+  Host proxy:              http://127.0.0.1:6969 -> http://100.92.218.47:6969
+========================================================
+[node] PixelBro Mac node 1.1.0 ready
+[node] WebSocket to the server failed: ConnectionRefusedError(61, "Connect call failed ('100.92.218.47', 6969)")
+[node] WebSocket to the server failed: ConnectionRefusedError(61, "Connect call failed ('100.92.218.47', 6969)")
+==== PixelBro Mac node starting 2026-11-19 18:59 ====
+========================================================
+  PixelBro Mac node 1.1.0
+  Job API for the server:  https://100.120.196.14:6972
+  Linked to a server (make a new code with init --new-code to re-pair)
+  Certificate:             DF:12:56:34:E5:35:81:CE:5A:25:67:4C:7D:E6:5D:3E:B5:F4:E6:41:6B:2E:90:62:12:61:9D:D5:B6:F1:10:EA
+  Host proxy:              http://127.0.0.1:6969 -> http://100.92.218.47:6969
+========================================================
+[node] PixelBro Mac node 1.1.0 ready
+[node] WebSocket to the server failed: ConnectionRefusedError(61, "Connect call failed ('100.92.218.47', 6969)")
+[node] WebSocket to the server failed: ConnectionRefusedError(61, "Connect call failed ('100.92.218.47', 6969)")
+[node] WebSocket to the server failed: ConnectionRefusedError(61, "Connect call failed ('100.92.218.47', 6969)")
+[node] WebSocket to the server failed: ConnectionRefusedError(61, "Connect call failed ('100.92.218.47', 6969)")
+[node] WebSocket to the server failed: ConnectionRefusedError(61, "Connect call failed ('100.92.218.47', 6969)")
+[node] WebSocket to the server failed: ConnectionRefusedError(61, "Connect call failed ('100.92.218.47', 6969)")
+[node] WebSocket to the server failed: ConnectionRefusedError(61, "Connect call failed ('100.92.218.47', 6969)")
+[node] WebSocket to the server failed: ConnectionRefusedError(61, "Connect call failed ('100.92.218.47', 6969)")
+==== PixelBro Mac node starting 2026-11-22 11:10 ====
+========================================================
+  PixelBro Mac node 1.1.0
+  Job API for the server:  https://100.120.196.14:6972
+  Linked to a server (make a new code with init --new-code to re-pair)
+  Certificate:             DF:12:56:34:E5:35:81:CE:5A:25:67:4C:7D:E6:5D:3E:B5:F4:E6:41:6B:2E:90:62:12:61:9D:D5:B6:F1:10:EA
+  Host proxy:              http://127.0.0.1:6969 -> http://100.92.218.47:6969
+========================================================
+[node] PixelBro Mac node 1.1.0 ready
+[node] Composing a song: the brain went away, dropping the result
+==== PixelBro Mac node starting 2026-11-22 11:32 ====
+========================================================
+  PixelBro Mac node 1.1.0
+  Job API for the server:  https://100.120.196.14:6972
+  Linked to a server (make a new code with init --new-code to re-pair)
+  Certificate:             DF:12:56:34:E5:35:81:CE:5A:25:67:4C:7D:E6:5D:3E:B5:F4:E6:41:6B:2E:90:62:12:61:9D:D5:B6:F1:10:EA
+  Host proxy:              http://127.0.0.1:6969 -> http://100.92.218.47:6969
+========================================================
+[node] PixelBro Mac node 1.1.0 ready
+[node] WebSocket to the server failed: TimeoutError('timed out during opening handshake')
+[node] WebSocket to the server failed: TimeoutError('timed out during opening handshake')
+[node] WebSocket to the server failed: TimeoutError('timed out during opening handshake')
+[node] WebSocket to the server failed: TimeoutError('timed out during opening handshake')
+[node] WebSocket to the server failed: TimeoutError('timed out during opening handshake')
+[node] Composing a song: the brain went away, dropping the result
+[node] WebSocket to the server failed: TimeoutError('timed out during opening handshake')
+[node] WebSocket to the server failed: TimeoutError('timed out during opening handshake')
+[node] WebSocket to the server failed: TimeoutError('timed out during opening handshake')
+[node] WebSocket to the server failed: TimeoutError('timed out during opening handshake')
+[node] WebSocket to the server failed: TimeoutError('timed out during opening handshake')
+[node] WebSocket to the server failed: TimeoutError('timed out during opening handshake')
+Python(13895) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+[node] WebSocket to the server failed: TimeoutError('timed out during opening handshake')
+[node] WebSocket to the server failed: TimeoutError('timed out during opening handshake')
+[node] WebSocket to the server failed: TimeoutError('timed out during opening handshake')
+[node] WebSocket to the server failed: TimeoutError('timed out during opening handshake')
+[node] WebSocket to the server failed: TimeoutError('timed out during opening handshake')
+[node] WebSocket to the server failed: TimeoutError('timed out during opening handshake')
+[node] WebSocket to the server failed: TimeoutError('timed out during opening handshake')
+Python(14080) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(14184) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(14398) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(14620) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(14821) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(15026) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(15207) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(15420) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(15572) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(15809) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(15910) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(16032) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(16083) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(16111) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(16147) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(16184) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(16213) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(16248) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(16376) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(16413) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(16450) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(16487) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(16519) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(16546) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(16579) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(16628) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(16704) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(16839) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(16903) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(16968) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(17011) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(17075) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(17136) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(17195) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(17249) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(17331) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(17391) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(17451) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(17555) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(17610) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(17785) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(17989) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(18154) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(18347) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(18506) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(18590) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(18634) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(18709) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(18803) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(18900) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(19043) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(19214) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(19327) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(19427) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(19485) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(19518) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(19533) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(19534) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(19566) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(19583) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(19607) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(19624) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(19650) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(19670) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(19684) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(19702) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(19721) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(19763) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(19814) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(19828) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(19854) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(19871) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(19894) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(19909) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(19931) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(19953) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(19996) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(20037) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(20076) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(20115) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(20158) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(20197) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(20241) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(20281) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(20355) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(20356) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(20358) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(20364) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+[mastering] pixelbro_song_1795379806978_pRwHPEyCmkkz.wav.tmp: bands ['-5.0', '-4.5', '-5.6', '-13.8', '-18.9', '-28.1'] corr 0.61 rms -16.4 dB -> eq [0.32, -1.2, -1.14, 2.29, 2.91, 3.0] side 1.0 glue -11.4 dB exciter True gain +3.2 dB
+Python(20366) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(20372) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(20406) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(20407) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(20467) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(20533) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(20592) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+==== PixelBro Mac node starting 2026-11-22 12:40 ====
+========================================================
+  PixelBro Mac node 1.1.0
+  Job API for the server:  https://100.120.196.14:6972
+  Linked to a server (make a new code with init --new-code to re-pair)
+  Certificate:             DF:12:56:34:E5:35:81:CE:5A:25:67:4C:7D:E6:5D:3E:B5:F4:E6:41:6B:2E:90:62:12:61:9D:D5:B6:F1:10:EA
+  Host proxy:              http://127.0.0.1:6969 -> http://100.92.218.47:6969
+========================================================
+[node] PixelBro Mac node 1.1.0 ready
+[node] WebSocket to the server failed: ConnectionRefusedError(61, "Connect call failed ('100.92.218.47', 6969)")
+[node] WebSocket to the server failed: ConnectionRefusedError(61, "Connect call failed ('100.92.218.47', 6969)")
+[mastering] pixelbro_song_1795384122871_xfyTjat8HB6y.wav.tmp: bands ['-7.1', '-2.0', '-8.8', '-17.0', '-17.8', '-28.2'] corr 0.59 rms -16.0 dB -> eq [1.5, -2.72, 0.76, 4.0, 2.31, 3.0] side 1.0 glue -11.0 dB exciter True gain +3.4 dB
+[mastering] pixelbro_song_1795406714281_RpELy4iVbLw2.wav.tmp: bands ['-3.2', '-6.1', '-7.8', '-11.2', '-16.2', '-25.6'] corr 0.36 rms -17.8 dB -> eq [-0.8, -0.26, 0.17, 0.71, 1.3, 2.46] side 0.7 glue -12.8 dB exciter False gain +4.0 dB
+Python(40474) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(40497) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(40515) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(40534) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(40559) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(40609) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(40628) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(40642) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(40659) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(40671) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(40690) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(40701) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(40715) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(40727) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(40762) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(40792) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(40844) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(40876) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(40907) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(40940) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(40971) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(41004) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(41036) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(41066) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(41097) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(41135) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(41166) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(41204) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(41240) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(41276) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(41308) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(41339) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(41370) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(41416) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(41448) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(41479) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(41515) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(41545) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(41576) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(41608) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(41642) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(41673) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(41706) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(41737) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(41774) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(41804) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(41836) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(41875) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(41908) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(41941) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(41971) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(42007) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(42042) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(42072) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(42104) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(42134) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(42167) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(42198) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(42231) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(42266) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(42296) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(42327) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(42359) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(42389) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(42443) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(42477) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(42508) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(42539) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(42569) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(42606) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(42638) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(42669) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(42702) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(42733) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(42767) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(42796) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(42828) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(42857) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(42890) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(42922) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(42954) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(42985) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(43018) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(43047) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(43081) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(43112) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(43144) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(43174) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(43208) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(43242) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(43273) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(43305) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(43336) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(43365) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(43397) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(43429) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(43464) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(43495) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(43526) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(43556) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(43597) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(43628) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(43661) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(43694) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(43727) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(43756) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(43788) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(43819) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(43851) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(43884) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(43917) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(43948) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(43980) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(44014) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(44045) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(44076) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(44109) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(44139) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(44171) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(44211) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(44243) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(44273) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(44305) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(44334) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(44386) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(44419) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(44452) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(44484) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(44514) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(44548) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(44580) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(44611) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(44644) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(44676) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(44708) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(44737) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(44768) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(44799) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(44831) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(44862) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(44894) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(44924) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(44958) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(44988) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(45021) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(45058) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(45090) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(45120) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(45153) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(45187) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(45219) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(45248) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(45280) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(45311) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(45342) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(45373) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(45408) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(45439) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(45469) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(45501) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(45534) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(45564) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(45597) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(45628) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(45664) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(45695) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(45726) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(45757) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(45811) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(45844) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(45877) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(45907) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(45938) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(45967) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(45999) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(46031) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(46063) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(46092) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(46124) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(46155) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(46188) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(46218) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(46249) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(46283) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(46331) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(46367) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(46399) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(46431) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(46461) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(46495) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(46551) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(46583) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(46614) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(46645) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(46678) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(46710) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(46739) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(46771) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(46803) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(46834) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(46866) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(46897) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(46928) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(46957) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(46990) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(47027) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(47060) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(47091) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(47122) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(47158) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(47190) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(47220) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(47253) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(47285) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(47316) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(47347) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(47383) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(47417) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(47447) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(47478) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(47511) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(47542) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(47575) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(47607) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(47643) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(47675) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(47705) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(47737) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(47770) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(47803) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(47833) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(47865) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(47896) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(47927) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(47958) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(47989) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(48021) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(48052) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(48082) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(48114) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(48146) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(48175) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(48208) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(48240) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(48272) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(48326) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(48358) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(48389) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(48420) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(48453) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(48484) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(48516) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(48557) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(48587) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(48620) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(48652) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(48681) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(48712) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(48744) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(48784) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(48818) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(48848) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(48878) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(48909) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(48940) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(48971) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(49005) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(49036) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(49067) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(49103) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(49135) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(49164) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(49196) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(49227) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(49260) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(49294) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(49327) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(49357) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(49390) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(49419) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(49451) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(49482) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(49514) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(49543) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(49578) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(49611) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(49641) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(49672) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(49705) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(49738) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(49770) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(49801) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(49833) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(49863) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(49895) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(49927) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(49960) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(49992) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(50023) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(50054) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(50086) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(50115) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(50147) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(50179) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(50210) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(50263) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(50296) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(50327) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(50360) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(50391) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(50423) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(50456) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(50489) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(50520) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(50552) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(50583) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(50612) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(50644) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(50676) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(50709) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(50741) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(50772) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(50803) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(50834) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(50865) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(50897) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(50930) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(50962) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(50997) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(51028) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(51059) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(51088) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(51121) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(51152) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(51185) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(51216) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(51254) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(51284) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(51317) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(51346) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(51381) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(51412) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(51445) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(51477) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(51512) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(51544) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(51573) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(51604) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(51636) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(51672) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(51705) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(51739) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(51769) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(51804) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(51859) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(51893) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(51927) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(51957) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(51989) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(52019) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(52051) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(52084) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(52115) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(52149) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(52182) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(52234) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(52266) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(52296) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(52328) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(52359) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(52394) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(52427) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(52459) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(52490) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(52522) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(52554) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(52585) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(52616) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(52648) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(52681) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(52713) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(52745) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(52777) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(52805) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(52837) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(52870) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(52902) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(52933) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(52966) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(52999) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(53031) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(53060) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(53092) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(53124) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(53156) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(53187) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(53223) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(53255) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(53286) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(53315) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(53349) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(53380) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(53412) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(53444) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(53478) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(53549) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(53587) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(53617) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(53650) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(53684) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(53715) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(53746) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(53780) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(53810) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(53840) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(53871) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(53903) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(53934) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(53967) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(53997) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(54030) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(54061) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(54094) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(54126) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(54159) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(54210) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(54244) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(54275) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(54307) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(54337) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(54370) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(54400) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(54433) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(54464) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(54497) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(54529) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(54560) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(54588) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(54622) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(54654) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(54686) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(54717) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(54748) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(54778) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(54808) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(54840) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(54872) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(54904) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(54936) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(54970) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(55003) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(55034) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(55064) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(55096) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(55129) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(55160) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(55195) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(55226) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(55259) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(55287) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(55331) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(55362) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(55394) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(55426) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(55462) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(55495) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(55527) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(55554) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(55585) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(55618) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(55650) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(55681) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(55713) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(55745) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(55773) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(55804) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(55836) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(55868) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(55899) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(55938) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(55974) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(56005) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(56034) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(56065) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(56097) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(56151) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(56184) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(56215) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(56248) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(56278) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(56311) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(56343) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(56375) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(56407) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(56438) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(56469) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(56501) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(56529) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(56562) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(56592) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(56624) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(56655) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(56688) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(56719) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(56747) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(56778) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(56810) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(56842) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(56875) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(56908) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(56939) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(56970) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(57000) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(57031) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(57064) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(57094) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(57128) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(57159) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(57192) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(57221) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(57255) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(57285) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(57317) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(57349) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(57384) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(57417) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(57449) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(57477) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(57509) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(57545) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(57578) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(57608) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(57640) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(57671) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(57701) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(57731) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(57762) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(57793) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(57826) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(57869) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(57900) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(57932) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(57960) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(57991) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(58049) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(58103) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(58135) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(58167) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(58199) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(58231) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(58261) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(58294) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(58325) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(58356) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(58388) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(58420) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(58452) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(58479) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(58511) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(58542) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(58575) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(58606) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(58642) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(58672) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(58704) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(58734) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(58767) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(58799) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(58831) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(58865) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(58897) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(58929) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(58960) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(58991) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(59023) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(59055) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(59090) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(59122) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(59155) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(59184) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(59217) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(59250) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(59282) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(59313) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(59348) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(59381) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(59413) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(59441) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(59472) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(59505) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(59538) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(59570) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(59602) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(59638) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(59669) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(59698) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(59730) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(59761) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(59793) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(59824) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(59855) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(59886) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(59916) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(59947) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(59981) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(60036) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(60068) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(60099) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(60131) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(60180) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(60210) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(60242) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(60273) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(60304) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(60337) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(60367) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(60399) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(60428) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(60459) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(60493) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(60526) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(60557) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(60589) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(60620) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(60656) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(60690) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(60722) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(60753) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(60786) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(60821) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(60853) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(60885) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(60915) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(60946) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(60979) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(61015) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(61045) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(61077) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(61109) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(61141) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(61172) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(61204) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(61233) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(61265) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(61301) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(61339) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(61372) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(61400) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(61430) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(61467) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(61499) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(61531) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(61562) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(61594) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(61625) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(61655) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(61686) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(61719) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(61749) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(61781) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(61811) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(61844) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(61873) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(61905) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(61937) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(61996) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(62026) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(62060) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(62090) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(62126) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(62155) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(62189) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(62220) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(62251) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(62283) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(62316) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(62347) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(62379) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(62407) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(62439) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(62470) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(62503) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(62536) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(62568) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(62597) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(62633) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(62665) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(62699) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(62732) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(62767) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(62798) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(62831) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(62869) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(62899) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(62930) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(62965) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(62997) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(63031) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(63063) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(63094) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(63107) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(63138) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(63176) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(63209) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(63241) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(63278) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(63315) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(63354) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(63388) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(63419) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(63455) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(63488) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(63524) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(63555) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(63592) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(63628) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(63664) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(63708) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(63741) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(63772) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(63807) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(63837) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(63868) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(63899) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(63931) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(63963) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(64020) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(64052) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(64082) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(64114) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(64148) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(64173) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(64183) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(64207) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(64218) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(64234) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(64250) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(64283) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(64312) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(64344) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(64374) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(64407) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(64438) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(64470) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(64501) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(64532) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(64561) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(64592) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(64623) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(64661) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(64692) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(64725) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(64757) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(64788) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(64819) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(64850) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(64882) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(64915) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(64948) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(64981) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(65014) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(65044) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(65076) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(65110) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(65144) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(65174) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(65206) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(65241) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(65273) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(65308) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(65339) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(65369) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(65401) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(65437) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(65468) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(65501) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(65528) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(65560) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(65613) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(65647) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(65681) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(65716) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(65747) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(65778) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(65807) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(65839) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(65871) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(65892) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(65905) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(65931) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(65943) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(65958) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(66003) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(66038) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(66067) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(66089) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(66100) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(66112) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(66127) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(66140) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(66153) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(66170) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(66190) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(66191) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(66204) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(66216) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(66231) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(66243) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(66257) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(66271) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(66283) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(66295) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(66306) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(66319) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(66335) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(66346) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(66358) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(66373) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(66401) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(66413) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(66424) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(66428) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(66466) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(66497) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(66530) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(66571) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(66601) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(66631) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(66674) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(66721) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(66753) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(66794) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(66824) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(66826) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(66874) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(66906) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(66938) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(66970) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(67000) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(67034) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(67072) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(67104) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(67135) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(67167) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(67199) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(67234) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(67265) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(67298) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(67330) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(67368) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(67399) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(67431) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(67462) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(67495) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(67526) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(67558) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(67587) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(67625) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(67657) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(67688) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(67721) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(67753) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(67783) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(67818) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(67858) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(67890) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(67920) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(67952) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(67982) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(68020) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(68072) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(68103) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(68135) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(68171) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(68200) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(68233) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(68264) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(68298) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(68328) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(68360) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(68397) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(68430) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(68461) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(68493) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(68524) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(68556) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(68585) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(68617) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(68649) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(68685) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(68716) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(68751) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(68782) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(68814) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(68847) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(68879) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(68910) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(68940) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(68971) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(69003) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(69035) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(69067) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(69099) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(69131) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(69163) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(69196) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(69227) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(69258) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(69293) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(69329) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(69362) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(69393) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(69424) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(69461) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(69490) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(69522) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(69553) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(69585) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(69617) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(69649) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(69678) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(69710) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(69740) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(69786) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(69828) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(69861) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(69892) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(69924) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(69957) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(69994) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(70045) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(70078) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(70110) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(70146) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(70176) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(70209) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(70241) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(70258) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(70288) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(70300) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(70311) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(70330) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(70356) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(70392) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(70422) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(70453) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(70486) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(70517) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(70548) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(70578) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(70610) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(70639) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(70676) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(70708) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(70739) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(70770) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(70805) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(70835) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(70865) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(70894) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(70926) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(70968) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(71000) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(71034) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(71063) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(71092) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(71126) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(71158) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(71190) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(71222) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(71257) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(71287) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(71324) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(71354) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(71387) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(71418) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(71452) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(71482) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(71530) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(71559) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(71590) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(71621) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(71654) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(71684) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(71716) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(71747) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(71779) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(71810) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(71842) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(71873) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(71906) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(71935) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(71974) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(72024) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(72054) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(72086) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(72120) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(72148) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(72181) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(72212) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(72245) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(72275) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(72304) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(72336) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(72367) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(72410) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(72444) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(72473) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(72505) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(72540) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(72572) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(72602) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(72646) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(72676) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(72708) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(72738) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(72773) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(72802) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(72834) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(72866) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(72898) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(72938) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(72970) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(73006) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(73035) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(73066) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(73098) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(73129) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(73162) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(73197) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(73227) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(73258) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(73294) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(73326) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(73358) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(73389) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(73423) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(73432) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(73443) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(73456) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(73485) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(73515) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(73547) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(73580) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(73612) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(73643) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(73675) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(73705) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(73736) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(73766) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(73803) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(73839) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(73871) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(73903) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(73938) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(73988) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(74019) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(74052) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(74086) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(74117) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(74150) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(74179) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(74211) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(74242) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(74274) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(74306) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(74337) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(74368) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(74399) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(74430) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(74462) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(74493) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(74524) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(74554) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(74593) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(74623) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(74655) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(74685) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(74718) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(74749) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(74781) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(74812) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(74844) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(74872) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(74905) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(74939) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(74970) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(75004) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(75035) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(75065) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(75096) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(75129) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(75161) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(75194) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(75232) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(75265) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(75297) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(75328) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(75364) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(75395) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(75428) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(75457) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(75569) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(75617) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(75706) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(75743) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(75786) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(75816) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(75848) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(75877) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(75919) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(75954) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(75981) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(76014) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(76057) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(76064) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(76099) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(76112) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(76115) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(76145) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(76175) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(76210) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(76251) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(76282) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(76313) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(76346) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(76388) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(76416) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(76449) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(76482) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(76546) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(76578) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(76608) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(76639) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(76670) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(76711) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(76740) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(76780) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(76812) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(76845) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(76873) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(76908) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(76938) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(76970) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(77002) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(77033) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(77064) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(77095) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(77129) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(77161) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(77191) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(77222) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(77255) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(77287) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(77317) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(77352) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(77386) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(77425) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(77456) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(77487) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(77516) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(77550) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(77581) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(77622) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(77653) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(77684) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(77714) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(77747) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(77777) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(77809) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(77838) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(77876) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(77907) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(77940) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(77970) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(78003) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(78037) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(78076) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(78127) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(78160) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(78190) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(78225) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(78253) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(78286) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(78302) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(78313) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(78351) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(78382) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(78413) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(78444) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(78475) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(78505) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(78537) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(78569) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(78600) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(78631) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(78662) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(78691) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(78730) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(78760) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(78793) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(78824) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(78861) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(78892) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(78924) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(78952) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(78984) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(79015) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(79048) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(79082) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(79115) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(79144) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(79176) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(79207) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(79239) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(79271) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(79303) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(79337) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(79374) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(79405) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(79436) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(79466) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(79501) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(79531) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(79563) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(79594) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(79627) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(79657) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(79691) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(79721) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(79753) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(79783) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(79824) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(79860) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(79899) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(79932) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(79972) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(80011) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(80055) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(80116) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(80153) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(80190) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(80228) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(80264) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(80302) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(80339) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(80375) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(80412) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(80450) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(80488) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(80526) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(80562) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(80596) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(80633) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(80671) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(80707) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(80746) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(80783) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(80826) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(80862) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(80900) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(80936) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(80976) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(81012) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(81049) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(81085) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(81120) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(81162) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(81198) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(81239) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(81275) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(81313) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(81349) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(81385) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(81421) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(81458) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(81495) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(81536) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(81577) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(81614) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(81651) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(81685) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(81728) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(81764) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(81802) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(81849) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(81906) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(81960) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(81998) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(82028) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+Python(82062) MallocStackLogging: can't turn off malloc stack logging because it was not enabled.
+[node] WebSocket to the server failed: ConnectionRefusedError(61, "Connect call failed ('100.92.218.47', 6969)")
+[node] WebSocket to the server failed: ConnectionRefusedError(61, "Connect call failed ('100.92.218.47', 6969)")
+[node] WebSocket to the server failed: ConnectionRefusedError(61, "Connect call failed ('100.92.218.47', 6969)")
+==== PixelBro Mac node starting 2026-11-23 17:44 ====
+========================================================
+  PixelBro Mac node 1.1.0
+  Job API for the server:  https://100.120.196.14:6972
+  Linked to a server (make a new code with init --new-code to re-pair)
+  Certificate:             DF:12:56:34:E5:35:81:CE:5A:25:67:4C:7D:E6:5D:3E:B5:F4:E6:41:6B:2E:90:62:12:61:9D:D5:B6:F1:10:EA
+  Host proxy:              http://127.0.0.1:6969 -> http://100.92.218.47:6969
+========================================================
+[node] PixelBro Mac node 1.1.0 ready
+[node] WebSocket to the server failed: ConnectionRefusedError(61, "Connect call failed ('100.92.218.47', 6969)")
+[node] WebSocket to the server failed: ConnectionRefusedError(61, "Connect call failed ('100.92.218.47', 6969)")
+[node] WebSocket to the server failed: ConnectionRefusedError(61, "Connect call failed ('100.92.218.47', 6969)")
+[node] WebSocket to the server failed: ConnectionRefusedError(61, "Connect call failed ('100.92.218.47', 6969)")
+==== PixelBro Mac node starting 2026-11-23 18:53 ====
+========================================================
+  PixelBro Mac node 1.1.0
+  Job API for the server:  https://100.120.196.14:6972
+  Linked to a server (make a new code with init --new-code to re-pair)
+  Certificate:             DF:12:56:34:E5:35:81:CE:5A:25:67:4C:7D:E6:5D:3E:B5:F4:E6:41:6B:2E:90:62:12:61:9D:D5:B6:F1:10:EA
+  Host proxy:              http://127.0.0.1:6969 -> http://100.92.218.47:6969
+========================================================
+[node] PixelBro Mac node 1.1.0 ready
+[node] WebSocket to the server failed: ConnectionRefusedError(61, "Connect call failed ('100.92.218.47', 6969)")
+[node] WebSocket to the server failed: ConnectionRefusedError(61, "Connect call failed ('100.92.218.47', 6969)")
+==== PixelBro Mac node starting 2026-11-23 18:59 ====
+========================================================
+  PixelBro Mac node 1.1.0
+  Job API for the server:  https://100.120.196.14:6972
+  Linked to a server (make a new code with init --new-code to re-pair)
+  Certificate:             DF:12:56:34:E5:35:81:CE:5A:25:67:4C:7D:E6:5D:3E:B5:F4:E6:41:6B:2E:90:62:12:61:9D:D5:B6:F1:10:EA
+  Host proxy:              http://127.0.0.1:6969 -> http://100.92.218.47:6969
+========================================================
+[node] PixelBro Mac node 1.1.0 ready
+[node] WebSocket to the server failed: ConnectionRefusedError(61, "Connect call failed ('100.92.218.47', 6969)")
+[node] WebSocket to the server failed: ConnectionRefusedError(61, "Connect call failed ('100.92.218.47', 6969)")
+[node] WebSocket to the server failed: ConnectionRefusedError(61, "Connect call failed ('100.92.218.47', 6969)")
+[node] WebSocket to the server failed: ConnectionRefusedError(61, "Connect call failed ('100.92.218.47', 6969)")
+[mastering] pixelbro_song_1795555745045_aRAYF7t9WdmT.wav.tmp: bands ['-4.4', '-4.4', '-6.5', '-14.7', '-17.5', '-35.3'] corr 0.74 rms -17.1 dB -> eq [-0.07, -1.24, -0.59, 2.82, 2.11, 3.0] side 1.0 glue -12.1 dB exciter True gain +4.4 dB
+[node] WebSocket to the server failed: TimeoutError('timed out during opening handshake')
+[node] Rendering a video: the brain went away, dropping the result
+[node] WebSocket to the server failed: TimeoutError('timed out during opening handshake')
+[node] WebSocket to the server failed: TimeoutError('timed out during opening handshake')
+[node] WebSocket to the server failed: TimeoutError('timed out during opening handshake')
+[node] WebSocket to the server failed: TimeoutError('timed out during opening handshake')
+[node] WebSocket to the server failed: TimeoutError('timed out during opening handshake')
+[node] WebSocket to the server failed: TimeoutError('timed out during opening handshake')
+[node] WebSocket to the server failed: TimeoutError('timed out during opening handshake')
+[node] WebSocket to the server failed: TimeoutError('timed out during opening handshake')
+[node] WebSocket to the server failed: TimeoutError('timed out during opening handshake')
+[node] WebSocket to the server failed: TimeoutError('timed out during opening handshake')
+[node] WebSocket to the server failed: TimeoutError('timed out during opening handshake')
+[node] WebSocket to the server failed: ConnectionRefusedError(61, "Connect call failed ('100.92.218.47', 6969)")
+[node] WebSocket to the server failed: ConnectionRefusedError(61, "Connect call failed ('100.92.218.47', 6969)")
+[node] WebSocket to the server failed: ConnectionRefusedError(61, "Connect call failed ('100.92.218.47', 6969)")
+[node] WebSocket to the server failed: ConnectionRefusedError(61, "Connect call failed ('100.92.218.47', 6969)")
+[node] WebSocket to the server failed: ConnectionRefusedError(61, "Connect call failed ('100.92.218.47', 6969)")
+==== PixelBro Mac node starting 2026-11-25 11:46 ====
+========================================================
+  PixelBro Mac node 1.1.0
+  Job API for the server:  https://100.120.196.14:6972
+  Linked to a server (make a new code with init --new-code to re-pair)
+  Certificate:             DF:12:56:34:E5:35:81:CE:5A:25:67:4C:7D:E6:5D:3E:B5:F4:E6:41:6B:2E:90:62:12:61:9D:D5:B6:F1:10:EA
+  Host proxy:              http://127.0.0.1:6969 -> http://100.92.218.47:6969
+========================================================
+[node] PixelBro Mac node 1.1.0 ready
+[node] Drawing an image: the brain went away, dropping the result
+[node] Drawing an image: the brain went away, dropping the result
+==== PixelBro Mac node starting 2026-11-25 13:48 ====
+========================================================
+  PixelBro Mac node 1.1.0
+  Job API for the server:  https://100.120.196.14:6972
+  Linked to a server (make a new code with init --new-code to re-pair)
+  Certificate:             DF:12:56:34:E5:35:81:CE:5A:25:67:4C:7D:E6:5D:3E:B5:F4:E6:41:6B:2E:90:62:12:61:9D:D5:B6:F1:10:EA
+  Host proxy:              http://127.0.0.1:6969 -> http://100.92.218.47:6969
+========================================================
+[node] PixelBro Mac node 1.1.0 ready
+==== PixelBro Mac node starting 2026-11-25 14:32 ====
+========================================================
+  PixelBro Mac node 1.1.0
+  Job API for the server:  https://100.120.196.14:6972
+  Linked to a server (make a new code with init --new-code to re-pair)
+  Certificate:             DF:12:56:34:E5:35:81:CE:5A:25:67:4C:7D:E6:5D:3E:B5:F4:E6:41:6B:2E:90:62:12:61:9D:D5:B6:F1:10:EA
+  Host proxy:              http://127.0.0.1:6969 -> http://100.92.218.47:6969
+========================================================
+[node] PixelBro Mac node 1.1.0 ready
+==== PixelBro Mac node starting 2026-11-25 14:39 ====
+========================================================
+  PixelBro Mac node 1.1.0
+  Job API for the server:  https://100.120.196.14:6972
+  Linked to a server (make a new code with init --new-code to re-pair)
+  Certificate:             DF:12:56:34:E5:35:81:CE:5A:25:67:4C:7D:E6:5D:3E:B5:F4:E6:41:6B:2E:90:62:12:61:9D:D5:B6:F1:10:EA
+  Host proxy:              http://127.0.0.1:6969 -> http://100.92.218.47:6969
+========================================================
+[node] PixelBro Mac node 1.1.0 ready
+[node] WebSocket to the server failed: ConnectionRefusedError(61, "Connect call failed ('100.92.218.47', 6969)")
+[node] WebSocket to the server failed: ConnectionRefusedError(61, "Connect call failed ('100.92.218.47', 6969)")
+[node] WebSocket to the server failed: ConnectionRefusedError(61, "Connect call failed ('100.92.218.47', 6969)")
+[node] WebSocket to the server failed: ConnectionRefusedError(61, "Connect call failed ('100.92.218.47', 6969)")
+[node] WebSocket to the server failed: ConnectionRefusedError(61, "Connect call failed ('100.92.218.47', 6969)")
+==== PixelBro Mac node starting 2026-11-25 18:56 ====
+========================================================
+  PixelBro Mac node 1.1.0
+  Job API for the server:  https://100.120.196.14:6972
+  Linked to a server (make a new code with init --new-code to re-pair)
+  Certificate:             DF:12:56:34:E5:35:81:CE:5A:25:67:4C:7D:E6:5D:3E:B5:F4:E6:41:6B:2E:90:62:12:61:9D:D5:B6:F1:10:EA
+  Host proxy:              http://127.0.0.1:6969 -> http://100.92.218.47:6969
+========================================================
+[node] PixelBro Mac node 1.1.0 ready
+[node] Drawing an image: the brain went away (stopped or disconnected), stopping the job
+==== PixelBro Mac node starting 2026-11-25 19:06 ====
+========================================================
+  PixelBro Mac node 1.1.0
+  Job API for the server:  https://100.120.196.14:6972
+  Linked to a server (make a new code with init --new-code to re-pair)
+  Certificate:             DF:12:56:34:E5:35:81:CE:5A:25:67:4C:7D:E6:5D:3E:B5:F4:E6:41:6B:2E:90:62:12:61:9D:D5:B6:F1:10:EA
+  Host proxy:              http://127.0.0.1:6969 -> http://100.92.218.47:6969
+========================================================
+[node] PixelBro Mac node 1.1.0 ready
+[node] Drawing an image: the brain went away (stopped or disconnected), stopping the job
+==== PixelBro Mac node starting 2026-11-25 19:12 ====
+========================================================
+  PixelBro Mac node 1.1.0
+  Job API for the server:  https://100.120.196.14:6972
+  Linked to a server (make a new code with init --new-code to re-pair)
+  Certificate:             DF:12:56:34:E5:35:81:CE:5A:25:67:4C:7D:E6:5D:3E:B5:F4:E6:41:6B:2E:90:62:12:61:9D:D5:B6:F1:10:EA
+  Host proxy:              http://127.0.0.1:6969 -> http://100.92.218.47:6969
+========================================================
+[node] PixelBro Mac node 1.1.0 ready
+==== PixelBro Mac node starting 2026-11-25 19:25 ====
+========================================================
+  PixelBro Mac node 1.1.0
+  Job API for the server:  https://100.120.196.14:6972
+  Linked to a server (make a new code with init --new-code to re-pair)
+  Certificate:             DF:12:56:34:E5:35:81:CE:5A:25:67:4C:7D:E6:5D:3E:B5:F4:E6:41:6B:2E:90:62:12:61:9D:D5:B6:F1:10:EA
+  Host proxy:              http://127.0.0.1:6969 -> http://100.92.218.47:6969
+========================================================
+[node] PixelBro Mac node 1.1.0 ready
+[node] Drawing an image: the brain went away (stopped or disconnected), stopping the job
+[node] WebSocket to the server failed: ConnectionRefusedError(61, "Connect call failed ('100.92.218.47', 6969)")
+[node] WebSocket to the server failed: ConnectionRefusedError(61, "Connect call failed ('100.92.218.47', 6969)")
+[node] WebSocket to the server failed: ConnectionRefusedError(61, "Connect call failed ('100.92.218.47', 6969)")
+[node] WebSocket to the server failed: ConnectionRefusedError(61, "Connect call failed ('100.92.218.47', 6969)")
+[node] WebSocket to the server failed: TimeoutError('timed out during opening handshake')
+[node] WebSocket to the server failed: TimeoutError('timed out during opening handshake')
+[node] WebSocket to the server failed: TimeoutError('timed out during opening handshake')
+[node] WebSocket to the server failed: TimeoutError('timed out during opening handshake')
+[node] WebSocket to the server failed: TimeoutError('timed out during opening handshake')
+[node] WebSocket to the server failed: TimeoutError('timed out during opening handshake')
+[node] WebSocket to the server failed: TimeoutError('timed out during opening handshake')
+[node] WebSocket to the server failed: TimeoutError('timed out during opening handshake')
+[node] WebSocket to the server failed: TimeoutError('timed out during opening handshake')
+[node] WebSocket to the server failed: TimeoutError('timed out during opening handshake')
+[node] WebSocket to the server failed: TimeoutError('timed out during opening handshake')
+[node] WebSocket to the server failed: TimeoutError('timed out during opening handshake')
+[node] WebSocket to the server failed: ConnectionRefusedError(61, "Connect call failed ('100.92.218.47', 6969)")
+[node] WebSocket to the server failed: ConnectionRefusedError(61, "Connect call failed ('100.92.218.47', 6969)")
+[node] WebSocket to the server failed: TimeoutError('timed out during opening handshake')
+[node] WebSocket to the server failed: TimeoutError('timed out during opening handshake')
+[node] WebSocket to the server failed: TimeoutError('timed out during opening handshake')
+[node] WebSocket to the server failed: TimeoutError('timed out during opening handshake')
+[node] WebSocket to the server failed: TimeoutError('timed out during opening handshake')
+[node] WebSocket to the server failed: TimeoutError('timed out during opening handshake')
+[node] WebSocket to the server failed: TimeoutError('timed out during opening handshake')
+[node] WebSocket to the server failed: TimeoutError('timed out during opening handshake')
+==== PixelBro Mac node starting 2026-11-28 08:17 ====
+========================================================
+  PixelBro Mac node 1.1.0
+  Job API for the server:  https://100.120.196.14:6972
+  Linked to a server (make a new code with init --new-code to re-pair)
+  Certificate:             DF:12:56:34:E5:35:81:CE:5A:25:67:4C:7D:E6:5D:3E:B5:F4:E6:41:6B:2E:90:62:12:61:9D:D5:B6:F1:10:EA
+  Host proxy:              http://127.0.0.1:6969 -> http://100.92.218.47:6969
+========================================================
+[node] PixelBro Mac node 1.1.0 ready
+==== PixelBro Mac node starting 2026-11-28 08:20 ====
+========================================================
+  PixelBro Mac node 1.1.0
+  Job API for the server:  https://100.120.196.14:6972
+  Linked to a server (make a new code with init --new-code to re-pair)
+  Certificate:             DF:12:56:34:E5:35:81:CE:5A:25:67:4C:7D:E6:5D:3E:B5:F4:E6:41:6B:2E:90:62:12:61:9D:D5:B6:F1:10:EA
+  Host proxy:              http://127.0.0.1:6969 -> http://100.92.218.47:6969
+========================================================
+[node] PixelBro Mac node 1.1.0 ready
+==== PixelBro Mac node starting 2026-11-28 09:05 ====
+========================================================
+  PixelBro Mac node 1.1.0
+  Job API for the server:  https://100.120.196.14:6972
+  Linked to a server (make a new code with init --new-code to re-pair)
+  Certificate:             DF:12:56:34:E5:35:81:CE:5A:25:67:4C:7D:E6:5D:3E:B5:F4:E6:41:6B:2E:90:62:12:61:9D:D5:B6:F1:10:EA
+  Host proxy:              http://127.0.0.1:6969 -> http://100.92.218.47:6969
+========================================================
+[node] PixelBro Mac node 1.1.0 ready
+==== PixelBro Mac node starting 2026-11-28 09:06 ====
+========================================================
+  PixelBro Mac node 1.1.0
+  Job API for the server:  https://100.120.196.14:6972
+  Linked to a server (make a new code with init --new-code to re-pair)
+  Certificate:             DF:12:56:34:E5:35:81:CE:5A:25:67:4C:7D:E6:5D:3E:B5:F4:E6:41:6B:2E:90:62:12:61:9D:D5:B6:F1:10:EA
+  Host proxy:              http://127.0.0.1:6969 -> http://100.92.218.47:6969
+========================================================
+[node] PixelBro Mac node 1.1.0 ready
+[node] refused GET /v1/health from 100.92.218.47: Wrong or missing pairing code.

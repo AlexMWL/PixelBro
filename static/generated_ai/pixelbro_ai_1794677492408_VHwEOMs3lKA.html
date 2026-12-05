@@ -1,0 +1,379 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Comet Bloom</title>
+<style>
+body { margin: 0; overflow: hidden; background: #0a0e17; color: rgba(255, 255, 255, 0.9); font-family: Arial, sans-serif; }
+canvas { display: block; width: 100vw; height: 100vh; touch-action: none; }
+</style>
+</head>
+<body>
+<canvas id="gameCanvas"></canvas>
+<script>
+const canvas = document.getElementById('gameCanvas');
+const ctx = canvas.getContext('2d');
+
+let w, h;
+function resize() {
+    w = canvas.width = window.innerWidth;
+    h = canvas.height = window.innerHeight;
+}
+resize();
+window.addEventListener('resize', resize);
+
+// Game state
+const states = { START: 0, PLAYING: 1, GAME_OVER: 2 };
+let gameState = states.START;
+let score = 0;
+
+// Comet and probe
+const cometCenter = { x: w/2, y: h/2 };
+let orbitRadius = 150;
+let angle = 0;
+const angularVelocity = 0.01;
+let cometColor = [128, 165, 240]; // Base blue
+
+// Dust particles (pastel colors)
+const dustColors = [
+    [173, 216, 230], // light blue
+    [255, 182, 193], // light pink
+    [255, 255, 224]  // pale yellow
+];
+let dustParticles = [];
+const maxDust = 15;
+
+// Bloom effect particles (shimmering trails)
+let bloomParticles = [];
+
+// Controls
+let leftPressed = false;
+let rightPressed = false;
+let touchStartX = null;
+let touchAdjustLeft = false;
+let touchAdjustRight = false;
+
+function initGame() {
+    score = 0;
+    orbitRadius = 150;
+    angle = 0;
+    cometColor = [128, 165, 240];
+    dustParticles = [];
+    bloomParticles = [];
+    
+    // Spawn initial dust
+    for (let i = 0; i < maxDust; i++) {
+        spawnDust();
+    }
+}
+
+function spawnDust() {
+    const radius = Math.random() * 160 + 70;
+    const angle = Math.random() * Math.PI * 2;
+    const x = cometCenter.x + radius * Math.cos(angle);
+    const y = cometCenter.y + radius * Math.sin(angle);
+    
+    dustParticles.push({
+        x, y,
+        color: [...dustColors[Math.floor(Math.random() * dustColors.length)]]
+    });
+}
+
+function createBloomParticle(x, y, color) {
+    bloomParticles.push({
+        x, y,
+        size: 5 + Math.random() * 10,
+        alpha: 1.0,
+        color
+    });
+    
+    // Update comet color (subtle shift)
+    const [r, g, b] = color;
+    cometColor[0] = cometColor[0] * 0.95 + r * 0.05;
+    cometColor[1] = cometColor[1] * 0.95 + g * 0.05;
+    cometColor[2] = cometColor[2] * 0.95 + b * 0.05;
+}
+
+function updateGame() {
+    if (gameState !== states.PLAYING) return;
+    
+    // Update orbit radius based on controls
+    if (leftPressed || touchAdjustLeft) {
+        orbitRadius = Math.max(50, orbitRadius - 0.5);
+    }
+    if (rightPressed || touchAdjustRight) {
+        orbitRadius = Math.min(300, orbitRadius + 0.5);
+    }
+    
+    // Update angle for orbital motion
+    angle += angularVelocity;
+    
+    // Check dust collection
+    const probeX = cometCenter.x + orbitRadius * Math.cos(angle);
+    const probeY = cometCenter.y + orbitRadius * Math.sin(angle);
+    
+    for (let i = dustParticles.length - 1; i >= 0; i--) {
+        const d = dustParticles[i];
+        const dx = probeX - d.x;
+        const dy = probeY - d.y;
+        if (dx*dx + dy*dy < 121) { // 11px radius
+            score++;
+            createBloomParticle(probeX, probeY, d.color);
+            dustParticles.splice(i, 1);
+            spawnDust();
+        }
+    }
+    
+    // Update bloom particles
+    for (let i = bloomParticles.length - 1; i >= 0; i--) {
+        const p = bloomParticles[i];
+        p.size *= 0.95;
+        p.alpha -= 0.03;
+        if (p.alpha <= 0 || p.size < 0.5) {
+            bloomParticles.splice(i, 1);
+        }
+    }
+}
+
+function drawBackground() {
+    // Nebula background
+    const bgGradient = ctx.createRadialGradient(
+        w/4, h/4, 10,
+        w/2, h/2, Math.max(w, h)/2
+    );
+    bgGradient.addColorStop(0, 'rgba(15, 30, 60, 0.8)');
+    bgGradient.addColorStop(1, 'rgba(5, 10, 25, 0.9)');
+    ctx.fillStyle = bgGradient;
+    ctx.fillRect(0, 0, w, h);
+    
+    // Stars
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.3)';
+    for (let i = 0; i < 80; i++) {
+        const x = Math.random() * w;
+        const y = Math.random() * h;
+        const size = Math.random() * 1.5 + 0.5;
+        ctx.beginPath();
+        ctx.arc(x, y, size, 0, Math.PI * 2);
+        ctx.fill();
+    }
+}
+
+function drawComet() {
+    // Comet nucleus with dynamic gradient
+    const cometRadius = 30;
+    const gradient = ctx.createRadialGradient(
+        cometCenter.x, cometCenter.y, 0,
+        cometCenter.x, cometCenter.y, cometRadius
+    );
+    
+    // Use accumulated color for the center
+    gradient.addColorStop(0, `rgba(${cometColor[0]}, ${cometColor[1]}, ${cometColor[2]}, 0.8)`);
+    gradient.addColorStop(1, `rgba(${Math.floor(cometColor[0]*0.9)}, ${Math.floor(cometColor[1]*0.9)}, ${Math.floor(cometColor[2]*0.9)}, 0.4)`);
+    
+    ctx.fillStyle = gradient;
+    ctx.beginPath();
+    ctx.arc(cometCenter.x, cometCenter.y, cometRadius, 0, Math.PI * 2);
+    ctx.fill();
+    
+    // Surface texture (subtle dots)
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.1)';
+    for (let i = 0; i < 30; i++) {
+        const r = cometRadius * Math.random() * 0.8;
+        const angle = Math.random() * Math.PI * 2;
+        const x = cometCenter.x + r * Math.cos(angle);
+        const y = cometCenter.y + r * Math.sin(angle);
+        ctx.beginPath();
+        ctx.arc(x, y, 1, 0, Math.PI * 2);
+        ctx.fill();
+    }
+}
+
+function drawProbe() {
+    // Probe orbit
+    const probeX = cometCenter.x + orbitRadius * Math.cos(angle);
+    const probeY = cometCenter.y + orbitRadius * Math.sin(angle);
+    
+    // Draw probe as a small circle with trail effect
+    ctx.beginPath();
+    ctx.arc(probeX, probeY, 4, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.7)';
+    ctx.fill();
+    
+    // Draw orbit line (subtle)
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.1)';
+    ctx.lineWidth = 0.8;
+    ctx.beginPath();
+    ctx.arc(cometCenter.x, cometCenter.y, orbitRadius, 0, Math.PI * 2);
+    ctx.stroke();
+}
+
+function drawDust() {
+    // Draw dust particles (with slight variation)
+    for (const d of dustParticles) {
+        const size = 4 + Math.random() * 3;
+        ctx.beginPath();
+        ctx.arc(d.x, d.y, size, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${d.color[0]}, ${d.color[1]}, ${d.color[2]}, 0.9)`;
+        ctx.fill();
+        
+        // Add subtle glow
+        const gradient = ctx.createRadialGradient(
+            d.x, d.y, size*0.3,
+            d.x, d.y, size*1.5
+        );
+        gradient.addColorStop(0, `rgba(${d.color[0]}, ${d.color[1]}, ${d.color[2]}, 0.6)`);
+        gradient.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        ctx.fillStyle = gradient;
+        ctx.beginPath();
+        ctx.arc(d.x, d.y, size*1.5, 0, Math.PI * 2);
+        ctx.fill();
+    }
+}
+
+function drawBloom() {
+    // Draw bloom particles (shimmering trails)
+    for (const p of bloomParticles) {
+        const gradient = ctx.createRadialGradient(
+            p.x, p.y, 0,
+            p.x, p.y, p.size
+        );
+        gradient.addColorStop(0, `rgba(${p.color[0]}, ${p.color[1]}, ${p.color[2]}, ${p.alpha})`);
+        gradient.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        
+        ctx.fillStyle = gradient;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+    }
+}
+
+function drawUI() {
+    const fontSize = Math.min(w, h) / 18;
+    
+    // Score
+    ctx.font = `${fontSize}px Arial`;
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
+    ctx.textAlign = 'left';
+    ctx.fillText(`Score: ${score}`, 20, fontSize + 10);
+    
+    // Title (only in start/game over)
+    if (gameState === states.START || gameState === states.GAME_OVER) {
+        const titleSize = Math.min(w, h) / 8;
+        ctx.font = `${titleSize}px Arial`;
+        ctx.textAlign = 'center';
+        ctx.fillText('Comet Bloom', w/2, h/4);
+        
+        // Instructions
+        ctx.font = `${fontSize * 0.9}px Arial`;
+        const instructions = [
+            "Guide the probe around the comet",
+            "Collect dust particles to create blooms",
+            "Use arrow keys or drag left/right"
+        ];
+        
+        const lineHeight = fontSize * 1.2;
+        for (let i = 0; i < instructions.length; i++) {
+            ctx.fillText(instructions[i], w/2, h*3/4 - lineHeight + i * lineHeight);
+        }
+        
+        // Start prompt
+        if (gameState === states.START) {
+            ctx.font = `${fontSize * 1.2}px Arial`;
+            ctx.fillText('Press any key to start', w/2, h*7/8);
+        } else {
+            ctx.font = `${fontSize * 1.2}px Arial`;
+            ctx.fillText(`Score: ${score}`, w/2, h*3/4 + lineHeight * 2);
+            ctx.fillText('Press space or tap to restart', w/2, h*7/8);
+        }
+    }
+}
+
+function draw() {
+    // Clear canvas
+    ctx.fillStyle = '#0a0e17';
+    ctx.fillRect(0, 0, w, h);
+    
+    // Draw background and comet first (so they're behind everything)
+    drawBackground();
+    drawComet();
+    
+    if (gameState === states.PLAYING) {
+        // Draw game elements
+        drawDust();
+        drawBloom();
+        drawProbe();
+        drawUI();
+    } else {
+        // Draw start/game over screen
+        drawUI();
+    }
+}
+
+// Event listeners for controls
+window.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft' || e.key === 'a') leftPressed = true;
+    if (e.key === 'ArrowRight' || e.key === 'd') rightPressed = true;
+    if (gameState === states.START && !leftPressed && !rightPressed) {
+        gameState = states.PLAYING;
+    }
+    if (gameState === states.GAME_OVER && e.key === ' ') {
+        initGame();
+        gameState = states.PLAYING;
+    }
+});
+
+window.addEventListener('keyup', e => {
+    if (e.key === 'ArrowLeft' || e.key === 'a') leftPressed = false;
+    if (e.key === 'ArrowRight' || e.key === 'd') rightPressed = false;
+});
+
+canvas.addEventListener('touchstart', e => {
+    const touch = e.touches[0];
+    touchStartX = touch.clientX;
+    e.preventDefault();
+});
+
+canvas.addEventListener('touchmove', e => {
+    if (!touchStartX) return;
+    
+    const touch = e.touches[0];
+    const diff = touch.clientX - touchStartX;
+    
+    if (diff > 20) {
+        rightPressed = true;
+        leftPressed = false;
+        touchAdjustRight = true;
+        touchAdjustLeft = false;
+    } else if (diff < -20) {
+        leftPressed = true;
+        rightPressed = false;
+        touchAdjustLeft = true;
+        touchAdjustRight = false;
+    }
+    
+    e.preventDefault();
+});
+
+canvas.addEventListener('touchend', () => {
+    touchStartX = null;
+    leftPressed = false;
+    rightPressed = false;
+    touchAdjustLeft = false;
+    touchAdjustRight = false;
+});
+
+// Main game loop
+function gameLoop() {
+    updateGame();
+    draw();
+    requestAnimationFrame(gameLoop);
+}
+
+// Start the game
+initGame();
+gameLoop();
+
+// Initial UI display
+</script>
+</body>
+</html>

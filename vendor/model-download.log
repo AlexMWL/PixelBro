@@ -1,0 +1,17 @@
+2026-10-31 16:48:26.218 | INFO     | acestep.model_downloader:_smart_download:249 - [Model Download] Auto-detected: HuggingFace Hub
+2026-10-31 16:48:26.218 | INFO     | acestep.model_downloader:_smart_download:252 - [Model Download] Using HuggingFace Hub...
+2026-10-31 16:48:26.535 | INFO     | acestep.model_downloader:_download_from_huggingface_internal:180 - [Model Download] Downloading from HuggingFace: ACE-Step/Ace-Step1.5 -> /Users/discotots/.gemini/antigravity/scratch/jarvis/vendor/ACE-Step-1.5/checkpoints
+Checkpoints directory: /Users/discotots/.gemini/antigravity/scratch/jarvis/vendor/ACE-Step-1.5/checkpoints
+Downloading main model (includes vae, text encoder, DiT, and LM 1.7B)...
+Downloading main model from ACE-Step/Ace-Step1.5...
+Destination: /Users/discotots/.gemini/antigravity/scratch/jarvis/vendor/ACE-Step-1.5/checkpoints
+This may take a while depending on your internet connection...
+Fetching 28 files:   0%|          | 0/28 [00:00<?, ?it/s]Fetching 28 files:   4%|▎         | 1/28 [00:00<00:11,  2.31it/s]Fetching 28 files:  21%|██▏       | 6/28 [02:09<08:19, 22.72s/it]Fetching 28 files:  82%|████████▏ | 23/28 [02:11<00:22,  4.40s/it]Fetching 28 files: 100%|██████████| 28/28 [02:11<00:00,  4.69s/it]
+2026-10-31 16:50:38.094 | DEBUG    | acestep.model_downloader:_sync_model_code_files:131 - [Model Sync] Synced modeling_acestep_v15_turbo.py -> /Users/discotots/.gemini/antigravity/scratch/jarvis/vendor/ACE-Step-1.5/checkpoints/acestep-v15-turbo/modeling_acestep_v15_turbo.py
+2026-10-31 16:50:38.094 | DEBUG    | acestep.model_downloader:_sync_model_code_files:131 - [Model Sync] Synced configuration_acestep_v15.py -> /Users/discotots/.gemini/antigravity/scratch/jarvis/vendor/ACE-Step-1.5/checkpoints/acestep-v15-turbo/configuration_acestep_v15.py
+2026-10-31 16:50:38.094 | INFO     | acestep.model_downloader:download_main_model:489 - [Model Download] Synced code files for acestep-v15-turbo: ['modeling_acestep_v15_turbo.py', 'configuration_acestep_v15.py']
+Successfully downloaded from HuggingFace: ACE-Step/Ace-Step1.5
+
+Download complete!
+Models are available at: /Users/discotots/.gemini/antigravity/scratch/jarvis/vendor/ACE-Step-1.5/checkpoints
+download exit: 0

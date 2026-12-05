@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animated Beach Ball - Physics Simulation</title>
+    <style>
+        /* Modern viewport styling with clear boundaries */
+        body {
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f9ff; /* Soft sky blue for beach theme */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        
+        #viewport {
+            width: 80vw; /* Responsive viewport */
+            max-width: 600px;
+            height: 400px;
+            background-color: #e6f7ff; /* Light blue for beach sand */
+            border-radius: 12px;
+            box-shadow: 0 8px 32px rgba(31, 38, 135, 0.1);
+            position: relative;
+            overflow: hidden;
+            border: 2px solid #4a90e2; /* Accent color */
+        }
+        
+        .instructions {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 0.9em;
+            color: #333;
+            background-color: rgba(255, 255, 255, 0.7);
+            padding: 8px;
+            border-radius: 6px;
+        }
+        
+        /* Centered title for better UX */
+        h1 {
+            text-align: center;
+            color: #4a90e2;
+            margin-top: 10px;
+            font-size: 1.8em;
+        }
+    </style>
+</head>
+<body>
+    <div id="viewport">
+        <!-- Canvas for rendering the beach ball -->
+        <canvas id="beachBallCanvas" width="600" height="400"></canvas>
+    </div>
+
+    <div class="instructions">
+        Beach Ball Bouncing Simulation (Physics-Based)
+    </div>
+
+    <script>
+        /**
+         * Animated Beach Ball (ABB) - Physics-Based Bouncing Simulation
+         * 
+         * This implementation uses basic physics principles to simulate a realistic beach ball bounce:
+         * 1. Gravity: Constant downward acceleration
+         * 2. Elasticity: Coefficient of restitution for energy loss on collision
+         * 3. Collision detection with bottom boundary only (top is open)
+         *
+         * Configuration variables (adjustable in code):
+         *   - ballRadius: Size of the beach ball (px)
+         *   - elasticity: Energy retention during bounce (0-1, where 1 = perfect bounce)
+         *   - gravity: Acceleration due to gravity (pixels/frame²)
+         *   - initialVelocityY: Starting vertical velocity (- for upward, + for downward)
+         *   - viewportWidth/Height: Dimensions of animation area
+         *
+         * Physics Implementation Notes:
+         *  - Coordinate system: Top-left = (0,0), y increases downward
+         *  - Ball starts at bottom boundary with initial upward velocity
+         *  - Collision detected when ball's bottom edge hits viewport bottom
+         *  - Velocity reversed and scaled by elasticity on collision
+         */
+        
+        // ======================
+        // CONFIGURATION VARIABLES
+        // ======================
+        const config = {
+            ballRadius: 25,          // Radius of beach ball (px)
+            elasticity: 0.75,        // Bounce energy retention (0-1)
+            gravity: 0.4,            // Gravity acceleration (pixels/frame²)
+            initialVelocityY: -12,   // Initial vertical velocity (- = upward)
+            viewportWidth: 600,      // Canvas width
+            viewportHeight: 400      // Canvas height
+        };
+
+        // ======================
+        // VALIDATION & DEFAULTS
+        // ======================
+        const validateConfig = () => {
+            if (config.ballRadius <= 0) {
+                console.warn('Invalid ballRadius. Using default value of 25.');
+                config.ballRadius = 25;
+            }
+            
+            if (config.elasticity < 0 || config.elasticity > 1) {
+                console.warn('Elasticity must be between 0 and 1. Clamping to [0,1].');
+                config.elasticity = Math.max(0, Math.min(1, config.elasticity));
+            }
+            
+            if (config.gravity <= 0) {
+                console.warn('Gravity must be positive. Using default value of 0.4.');
+                config.gravity = 0.4;
+            }
+        };
+
+        // ======================
+        // INITIALIZE CANVAS
+        // ======================
+        const canvas = document.getElementById('beachBallCanvas');
+        const ctx = canvas.getContext('2d');
+
+        // Set canvas to match viewport dimensions (for responsive design)
+        canvas.width = config.viewportWidth;
+        canvas.height = config.viewportHeight;
+
+        // ======================
+        // PHYSICS VARIABLES
+        // ======================
+        let yPosition = config.viewportHeight - config.ballRadius;  // Start at bottom boundary
+        let velocityY = config.initialVelocityY;                   // Initial vertical velocity
+
+        /**
+         * Validates and applies configuration settings.
+         * Should be called before animation starts.
+         */
+        const initializeConfig = () => {
+            validateConfig();
+            
+            // Ensure viewport dimensions are valid
+            if (config.viewportWidth <= 0) config.viewportWidth = 600;
+            if (config.viewportHeight <= 0) config.viewportHeight = 400;
+            
+            // Reset canvas size to configuration
+            canvas.width = config.viewportWidth;
+            canvas.height = config.viewportHeight;
+        };
+
+        /**
+         * Draws the beach ball as a circle with visual texture.
+         * Uses simple circle for performance and clarity (matches specification).
+         */
+        const drawBeachBall = () => {
+            ctx.clearRect(0, 0, config.viewportWidth, config.viewportHeight);
+            
+            // Draw beach ball (circle with subtle gradient)
+            const gradient = ctx.createRadialGradient(
+                config.viewportWidth / 2,
+                yPosition,
+                config.ballRadius * 0.3,
+                config.viewportWidth / 2,
+                yPosition,
+                config.ballRadius
+            );
+            gradient.addColorStop(0, '#ffcccb');    // Light red (beach ball color)
+            gradient.addColorStop(1, '#ff9999');    // Slightly darker for texture
+            
+            ctx.beginPath();
+            ctx.arc(
+                config.viewportWidth / 2,
+                yPosition,
+                config.ballRadius,
+                0,
+                Math.PI * 2
+            );
+            ctx.fillStyle = gradient;
+            ctx.fill();
+            
+            // Add subtle pattern (beach ball stripes)
+            ctx.strokeStyle = '#ffffff';
+            ctx.lineWidth = 1.5;
+            for (let i = 0; i < 3; i++) {
+                const angle = Math.PI * 2 / 3 * i;
+                ctx.beginPath();
+                ctx.arc(
+                    config.viewportWidth / 2,
+                    yPosition,
+                    config.ballRadius * 0.7,
+                    angle - 0.15,
+                    angle + 0.15
+                );
+                ctx.stroke();
+            }
+        };
+
+        /**
+         * Updates physics state for one animation frame.
+         * Implements gravity and collision detection.
+         */
+        const updatePhysics = () => {
+            // Apply gravity (acceleration downward)
+            velocityY += config.gravity;
+            
+            // Update vertical position
+            yPosition += velocityY;
+            
+            // Collision detection with bottom boundary
+            if (yPosition + config.ballRadius > config.viewportHeight) {
+                // Reset to boundary position
+                yPosition = config.viewportHeight - config.ballRadius;
+                
+                // Reverse direction and apply elasticity
+                velocityY = -velocityY * config.elasticity;
+                
+                // Prevent infinite bounces at very low energy
+                if (Math.abs(velocityY) < 0.1) {
+                    velocityY = 0; // Stop completely when too small
+                }
+            }
+            
+            // Optional: Add top boundary collision for completeness
+            if (yPosition - config.ballRadius < 0) {
+                yPosition = config.ballRadius;
+                velocityY = Math.abs(velocityY) * config.elasticity; // Only bounce off top
+            }
+        };
+
+        /**
+         * Main animation loop using requestAnimationFrame.
+         */
+        const animate = () => {
+            updatePhysics();
+            drawBeachBall();
+            requestAnimationFrame(animate);
+        };
+
+        // ======================
+        // START ANIMATION
+        // ======================
+        initializeConfig();
+        drawBeachBall();  // Initial render
+        animate();        // Start animation loop
+
+        /**
+         * Performance Note:
+         * - Using requestAnimationFrame ensures smooth rendering (60fps)
+         * - Canvas is cleared and redrawn only once per frame
+         * - Physics calculations are minimal (O(1) per frame)
+         * For low-end devices: 
+         *   - Reduce gravity value for slower motion
+         *   - Decrease ballRadius to reduce draw complexity
+         */
+    </script>
+</body>
+</html>

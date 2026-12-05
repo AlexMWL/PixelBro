@@ -1,0 +1,4 @@
+Image prompt:
+ancient stone tablet etched with glyphs, overlaid with faint static distortion, mountain ruin setting, pixel art style, volumetric lighting, earthy palette of browns, greys, mossy green, accents of cyan and electric blue, symmetrical composition, centered perspective, highly detailed, sharp focus, masterpiece, ['Increase contrast significantly - the muted tones are washing out the detail.', "Introduce more variation in the 'static' – right now it’s too uniform and doesn't feel like flickering digital noise. Make some areas denser, others sparser.", 'Add subtle imperfections to the stone texture beyond just cracks; think small chips, mineral deposits, uneven wear patterns.', 'The glyphs need sharper definition and more visual hierarchy. Some should appear clearer than others, suggesting layers of erosion or different carving techniques.']
+
+Model: stabilityai/sdxl-turbo, redrawn at 1024px

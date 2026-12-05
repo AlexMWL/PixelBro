@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Glyph Glide</title>
+    <style>body{margin:0;overflow:hidden;background:#0a0f25;color:#e0f7fa;font-family:sans-serif}.instructions{text-align:center;padding-top:40vh;font-size:1.2em;line-height:1.5}</style>
+</head>
+<body>
+<canvas id="gameCanvas"></canvas>
+<script>
+const canvas = document.getElementById('gameCanvas');
+const ctx = canvas.getContext('2d');
+let w, h;
+function resize() {
+    w = canvas.width = window.innerWidth;
+    h = canvas.height = window.innerHeight;
+}
+resize();
+window.addEventListener('resize', resize);
+
+// Game state
+const states = { START: 0, PLAYING: 1, GAME_OVER: 2 };
+let gameState = states.START;
+let score = 0;
+
+// Player
+const player = {
+    x: w/2,
+    y: h - 80,
+    radius: 15,
+    speed: 4,
+    vx: 0,
+    vy: 0,
+    glow: 0.9
+};
+
+// Game objects
+let fragments = [];
+let voids = [];
+const fragmentCount = 3;
+const voidCount = 2;
+
+// Input handling
+const keys = {};
+window.addEventListener('keydown', e => keys[e.key] = true);
+window.addEventListener('keyup', e => keys[e.key] = false);
+let touchTargetX = w/2, touchTargetY = h/2;
+let isTouching = false;
+canvas.addEventListener('touchstart', e => {
+    const rect = canvas.getBoundingClientRect();
+    touchTargetX = e.touches[0].clientX - rect.left;
+    touchTargetY = e.touches[0].clientY - rect.top;
+    isTouching = true;
+});
+canvas.addEventListener('touchmove', e => {
+    if (isTouching) {
+        const rect = canvas.getBoundingClientRect();
+        touchTargetX = e.touches[0].clientX - rect.left;
+        touchTargetY = e.touches[0].clientY - rect.top;
+    }
+});
+canvas.addEventListener('touchend', () => isTouching = false);
+canvas.addEventListener('mousedown', e => {
+    touchTargetX = e.clientX;
+    touchTargetY = e.clientY;
+    isTouching = true;
+});
+canvas.addEventListener('mousemove', e => {
+    if (isTouching) {
+        touchTargetX = e.clientX;
+        touchTargetY = e.clientY;
+    }
+});
+canvas.addEventListener('mouseup', () => isTouching = false);
+
+// Generate stars
+function drawStars() {
+    ctx.fillStyle = '#fff';
+    for (let i = 0; i < 150; i++) {
+        const x = Math.random() * w;
+        const y = Math.random() * h;
+        const size = Math.random() * 2;
+        ctx.beginPath();
+        ctx.arc(x, y, size, 0, Math.PI * 2);
+        ctx.fill();
+    }
+}
+
+// Draw gradient background
+function drawBackground() {
+    const grad = ctx.createLinearGradient(0, 0, w, h);
+    grad.addColorStop(0, '#0a0f25');
+    grad.addColorStop(1, '#030819');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, w, h);
+}
+
+// Draw player
+function drawPlayer() {
+    // Glow effect
+    const glowRadius = player.radius * 1.4;
+    const gradient = ctx.createRadialGradient(
+        player.x, player.y, 0,
+        player.x, player.y, glowRadius
+    );
+    gradient.addColorStop(0, 'rgba(0, 255, 100, 0.8)');
+    gradient.addColorStop(1, 'rgba(0, 255, 100, 0.3)');
+    
+    ctx.beginPath();
+    ctx.arc(player.x, player.y, player.radius, 0, Math.PI * 2);
+    ctx.fillStyle = gradient;
+    ctx.fill();
+
+    // Outline
+    ctx.shadowColor = 'rgba(0, 255, 100, 0.7)';
+    ctx.shadowBlur = 12;
+    ctx.strokeStyle = '#00ff00';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+}
+
+// Draw fragments
+function drawFragments() {
+    for (const frag of fragments) {
+        ctx.beginPath();
+        ctx.arc(frag.x, frag.y, frag.radius, 0, Math.PI * 2);
+        ctx.fillStyle = '#00ff80';
+        ctx.fill();
+        
+        // Inner glow
+        const innerGrad = ctx.createRadialGradient(
+            frag.x, frag.y, 0,
+            frag.x, frag.y, frag.radius * 0.6
+        );
+        innerGrad.addColorStop(0, 'rgba(0, 255, 100, 0.7)');
+        innerGrad.addColorStop(1, 'rgba(0, 255, 100, 0.3)');
+        ctx.fillStyle = innerGrad;
+        ctx.fill();
+    }
+}
+
+// Draw voids
+function drawVoids() {
+    for (const v of voids) {
+        // Swirling effect with rotation
+        ctx.save();
+        ctx.translate(v.x, v.y);
+        ctx.rotate(v.rotation);
+        
+        const grad = ctx.createRadialGradient(
+            0, 0, 0,
+            0, 0, v.radius * 1.2
+        );
+        grad.addColorStop(0, 'rgba(0, 0, 30, 0.9)');
+        grad.addColorStop(1, 'rgba(0, 0, 50, 0.6)');
+        
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(0, 0, v.radius * 1.2, 0, Math.PI * 2);
+        ctx.fill();
+        
+        // Inner swirl
+        const innerGrad = ctx.createRadialGradient(
+            0, 0, 0,
+            0, 0, v.radius * 0.8
+        );
+        innerGrad.addColorStop(0, 'rgba(0, 0, 20, 0.7)');
+        innerGrad.addColorStop(1, 'rgba(0, 0, 40, 0.3)');
+        ctx.fillStyle = innerGrad;
+        ctx.beginPath();
+        ctx.arc(0, 0, v.radius * 0.8, 0, Math.PI * 2);
+        ctx.fill();
+        
+        ctx.restore();
+    }
+}
+
+// Draw start screen
+function drawStartScreen() {
+    drawBackground();
+    drawStars();
+    
+    ctx.font = '4rem "Arial", sans-serif';
+    ctx.fillStyle = '#00ff80';
+    ctx.textAlign = 'center';
+    ctx.fillText('GLYPH GLIDE', w/2, h/3);
+    
+    ctx.font = '1.5rem';
+    ctx.fillStyle = '#e0f7fa';
+    ctx.fillText('Collect fragments while avoiding voids', w/2, h/2);
+    ctx.fillText('Arrow keys or tap to move | Avoid dark swirls', w/2, h/2 + 40);
+    
+    ctx.font = '1rem';
+    ctx.fillStyle = '#80d8ff';
+    ctx.fillText('Press any key to start', w/2, h - 50);
+}
+
+// Draw game over screen
+function drawGameOver() {
+    drawBackground();
+    drawStars();
+    
+    ctx.font = '4rem "Arial", sans-serif';
+    ctx.fillStyle = '#ff3d7f';
+    ctx.textAlign = 'center';
+    ctx.fillText('GAME OVER', w/2, h/3);
+    
+    ctx.font = '2.5rem';
+    ctx.fillStyle = '#e0f7fa';
+    ctx.fillText(`Score: ${score}`, w/2, h/2);
+    
+    ctx.font = '1.5rem';
+    ctx.fillStyle = '#80d8ff';
+    ctx.fillText('Press any key to restart', w/2, h - 50);
+}
+
+// Update game objects
+function update() {
+    // Player movement (keyboard)
+    player.vx = player.vy = 0;
+    if (keys['ArrowUp'] || keys['w']) player.vy -= player.speed;
+    if (keys['ArrowDown'] || keys['s']) player.vy += player.speed;
+    if (keys['ArrowLeft'] || keys['a']) player.vx -= player.speed;
+    if (keys['ArrowRight'] || keys['d']) player.vx += player.speed;
+
+    // Player movement (touch)
+    if (!player.vx && !player.vy && isTouching) {
+        const dx = touchTargetX - player.x;
+        const dy = touchTargetY - player.y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist > 5) {
+            player.vx = (dx / dist) * player.speed;
+            player.vy = (dy / dist) * player.speed;
+        }
+    }
+
+    // Apply movement
+    player.x += player.vx;
+    player.y += player.vy;
+
+    // Boundary checks
+    if (player.x < 0) player.x = 0;
+    else if (player.x > w) player.x = w;
+    if (player.y < 0) player.y = 0;
+    else if (player.y > h) player.y = h;
+
+    // Update fragments
+    for (let i = fragments.length - 1; i >= 0; i--) {
+        const frag = fragments[i];
+        frag.y += 2.5;
+        
+        // Check collision with player
+        const dx = player.x - frag.x;
+        const dy = player.y - frag.y;
+        if (Math.sqrt(dx * dx + dy * dy) < player.radius + frag.radius) {
+            score++;
+            fragments.splice(i, 1);
+            continue;
+        }
+        
+        // Remove off-screen
+        if (frag.y > h) fragments.splice(i, 1);
+    }
+
+    // Update voids
+    for (const v of voids) {
+        v.x += Math.sin(v.rotation * 0.2) * 0.8;
+        v.y += Math.cos(v.rotation * 0.3) * 0.6;
+        v.rotation += 0.01;
+        
+        // Boundary checks
+        if (v.x < 0 || v.x > w) v.vx *= -1;
+        if (v.y < 0 || v.y > h) v.vy *= -1;
+    }
+
+    // Spawn fragments
+    if (fragments.length < fragmentCount && Math.random() < 0.02) {
+        const radius = 8 + Math.random() * 4;
+        fragments.push({
+            x: Math.random() * w,
+            y: -radius,
+            radius: radius
+        });
+    }
+
+    // Spawn voids (only in playing state)
+    if (gameState === states.PLAYING && voids.length < voidCount) {
+        const radius = 15 + Math.random() * 10;
+        voids.push({
+            x: Math.random() * w,
+            y: -radius,
+            radius: radius,
+            rotation: Math.random() * Math.PI * 2
+        });
+    }
+
+    // Check collisions with voids
+    if (gameState === states.PLAYING) {
+        for (const v of voids) {
+            const dx = player.x - v.x;
+            const dy = player.y - v.y;
+            if (Math.sqrt(dx * dx + dy * dy) < player.radius + v.radius) {
+                gameState = states.GAME_OVER;
+                score = 0;
+                fragments = [];
+                voids = [];
+            }
+        }
+    }
+}
+
+// Main game loop
+function gameLoop() {
+    ctx.clearRect(0, 0, w, h);
+    
+    if (gameState === states.START) {
+        drawStartScreen();
+    } else if (gameState === states.PLAYING) {
+        drawBackground();
+        drawStars();
+        drawFragments();
+        drawVoids();
+        drawPlayer();
+        
+        // Draw score
+        ctx.font = '1.5rem';
+        ctx.fillStyle = '#e0f7fa';
+        ctx.fillText(`Score: ${score}`, 20, 30);
+    } else if (gameState === states.GAME_OVER) {
+        drawGameOver();
+    }
+
+    update();
+    
+    // Handle restart
+    const keysPressed = Object.values(keys).some(v => v);
+    if ((gameState === states.START && keysPressed) || 
+        (gameState === states.GAME_OVER && keysPressed)) {
+        gameState = states.PLAYING;
+        score = 0;
+        player.x = w/2;
+        player.y = h - 80;
+        fragments = [];
+        voids = [];
+    }
+
+    requestAnimationFrame(gameLoop);
+}
+
+// Start game
+gameLoop();
+</script>
+</body>
+</html>

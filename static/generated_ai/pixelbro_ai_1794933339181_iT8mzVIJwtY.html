@@ -1,0 +1,286 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Shifting Sands</title>
+<style>
+body { margin:0; overflow:hidden; background:#1a150d; }
+canvas { display:block; touch-action:none; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script>
+const c = document.getElementById('c');
+const ctx = c.getContext('2d');
+let w, h;
+function resize() {
+  w = c.width = window.innerWidth;
+  h = c.height = window.innerHeight;
+}
+resize();
+window.addEventListener('resize', resize);
+
+// Constants
+const ROWS = 10;
+const COLS = 5;
+const SHIFT_SPEED = 0.03;
+const PLAYER_SIZE = Math.min(w, h) * 0.04;
+const FONT_SCALE = Math.min(w, h) / 18;
+const TEXT_WIDTH = w * 0.8;
+
+// Game state
+let gameState = 'start';
+let score = 0;
+let playerRow = 0;
+let playerCol = Math.floor(COLS/2);
+let terrain = [];
+let shiftIndicator = null;
+let starOffset = 0;
+let sandTextureOffset = 0;
+let lastShiftTime = 0;
+
+function init() {
+  // Generate initial terrain
+  terrain = Array(ROWS).fill().map(() => 
+    Array(COLS).fill(false).map(() => Math.random() < 0.7 ? true : false)
+  );
+  
+  playerRow = 0;
+  playerCol = Math.floor(COLS/2);
+  score = 0;
+  lastShiftTime = Date.now();
+}
+
+function generateTerrain() {
+  terrain = Array(ROWS).fill().map(() => 
+    Array(COLS).fill(false).map(() => Math.random() < 0.7 ? true : false)
+  );
+}
+
+function drawStars() {
+  ctx.fillStyle = '#fff';
+  for (let i=0; i<50; i++) {
+    const x = (Math.random() * w + starOffset) % w;
+    const y = Math.random() * h;
+    const size = 0.5 + Math.random() * 1.5;
+    ctx.fillRect(x, y, size, size);
+  }
+}
+
+function drawBackground() {
+  // Desert gradient background
+  const grd = ctx.createLinearGradient(0, 0, 0, h);
+  grd.addColorStop(0, '#2c1e0a');
+  grd.addColorStop(0.5, '#4d371b');
+  grd.addColorStop(1, '#6d583d');
+  ctx.fillStyle = grd;
+  ctx.fillRect(0, 0, w, h);
+  
+  // Sand texture with parallax
+  ctx.globalAlpha = 0.2;
+  for (let i=0; i<100; i++) {
+    const x = (Math.random() * w + sandTextureOffset) % w;
+    const y = Math.random() * h;
+    const size = Math.random() * 5 + 1;
+    ctx.beginPath();
+    ctx.arc(x, y, size, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.globalAlpha = 1.0;
+}
+
+function drawTerrain() {
+  const blockW = w / COLS;
+  const blockH = h / ROWS;
+  
+  for (let row=0; row<ROWS; row++) {
+    for (let col=0; col<COLS; col++) {
+      if (!terrain[row][col]) continue;
+      
+      // Draw sand block with gradient
+      const grd = ctx.createLinearGradient(
+        col * blockW, row * blockH,
+        col * blockW + blockW, row * blockH + blockH
+      );
+      grd.addColorStop(0, '#e6c892');
+      grd.addColorStop(1, '#b37f4a');
+      ctx.fillStyle = grd;
+      ctx.fillRect(col * blockW, row * blockH, blockW, blockH);
+      
+      // Subtle outline
+      ctx.strokeStyle = '#d4b37a';
+      ctx.lineWidth = 0.5;
+      ctx.strokeRect(col * blockW + 0.25, row * blockH + 0.25, blockW - 0.5, blockH - 0.5);
+    }
+  }
+}
+
+function drawPlayer() {
+  const blockW = w / COLS;
+  const blockH = h / ROWS;
+  
+  // Player position
+  const x = playerCol * blockW + blockW/2;
+  const y = (playerRow) * blockH + blockH/2;
+  
+  // Draw pixel with glow effect
+  ctx.beginPath();
+  ctx.arc(x, y, PLAYER_SIZE/1.5, 0, Math.PI * 2);
+  const grad = ctx.createRadialGradient(
+    x, y, 0,
+    x, y, PLAYER_SIZE/3
+  );
+  grad.addColorStop(0, '#fff');
+  grad.addColorStop(1, '#ffcc66');
+  ctx.fillStyle = grad;
+  ctx.fill();
+  
+  // Faint outline to hint at shifting mechanic
+  if (shiftIndicator) {
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.3)';
+    ctx.lineWidth = 1;
+    ctx.strokeRect(x - blockW/2 + 1, y - blockH/2 + 1, blockW - 2, blockH - 2);
+  }
+}
+
+function drawShiftIndicator() {
+  if (!shiftIndicator) return;
+  
+  // Draw pulsing circle
+  ctx.beginPath();
+  const radius = shiftIndicator.radius * (0.8 + Math.sin(Date.now() / 500) * 0.2);
+  ctx.arc(shiftIndicator.x, shiftIndicator.y, radius, 0, Math.PI * 2);
+  ctx.strokeStyle = 'rgba(255, 255, 255, ' + (shiftIndicator.alpha * 0.8) + ')';
+  ctx.lineWidth = 1;
+  ctx.stroke();
+  
+  // Fade out
+  shiftIndicator.alpha -= 0.03;
+  if (shiftIndicator.alpha <= 0) {
+    shiftIndicator = null;
+  }
+}
+
+function drawScore() {
+  const fontSize = FONT_SCALE * 0.9;
+  ctx.font = `${fontSize}px Arial`;
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#e6c892';
+  
+  // Draw score
+  ctx.fillText(`SCORE: ${score}`, w/2, h - 30);
+}
+
+function drawText(text, x, y, align='left', maxLineWidth=TEXT_WIDTH) {
+  const fontSize = FONT_SCALE * 1.2;
+  ctx.font = `${fontSize}px Arial`;
+  ctx.textAlign = align;
+  ctx.fillStyle = '#e6c892';
+  
+  let words = text.split(' ');
+  let line = '';
+  for (let i=0; i<words.length; i++) {
+    const testLine = line + words[i] + ' ';
+    const width = ctx.measureText(testLine).width;
+    if (width > maxLineWidth && line !== '') {
+      ctx.fillText(line, x, y);
+      line = words[i] + ' ';
+      y += fontSize * 1.2;
+    } else {
+      line = testLine;
+    }
+  }
+  if (line) {
+    ctx.fillText(line, x, y);
+  }
+}
+
+function drawStartScreen() {
+  const titleSize = FONT_SCALE * 3;
+  ctx.font = `${titleSize}px Arial`;
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#e6c892';
+  
+  // Draw title with subtle glow
+  ctx.shadowColor = '#ffcc66';
+  ctx.shadowBlur = titleSize / 4;
+  ctx.fillText('SHIFTING SANDS', w/2, h/3);
+  ctx.shadowBlur = 0;
+  
+  // Instructions
+  const instructions = [
+    'Guide the pixel through shifting terrain',
+    'Press any key or tap to rearrange blocks',
+    'Avoid falling below!'
+  ];
+  
+  let y = h * 0.5;
+  for (const line of instructions) {
+    drawText(line, w/2, y);
+    y += FONT_SCALE * 1.8;
+  }
+}
+
+function drawGameOver() {
+  const fontSize = FONT_SCALE * 2;
+  ctx.font = `${fontSize}px Arial`;
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#e6c892';
+  
+  // Draw "GAME OVER"
+  ctx.fillText('GAME OVER', w/2, h/3);
+  
+  // Show score
+  drawText(`SCORE: ${score}`, w/2, h * 0.5);
+  
+  // Restart instruction
+  drawText('PRESS ANY KEY TO RESTART', w/2, h * 0.7);
+}
+
+function update() {
+  const now = Date.now();
+  
+  if (gameState === 'playing') {
+    // Update parallax effects
+    starOffset += 0.1;
+    sandTextureOffset += 0.3;
+    
+    // Shift terrain on input
+    if ((now - lastShiftTime) > 500 && 
+        (shiftIndicator || window.event)) {
+      generateTerrain();
+      
+      // Move player down one row
+      if (playerRow < ROWS - 1) {
+        playerRow++;
+      } else {
+        gameState = 'gameover';
+        return;
+      }
+      
+      // Check if block exists at new position
+      if (!terrain[playerRow][playerCol]) {
+        gameState = 'gameover';
+        return;
+      }
+      
+      score += 10;
+      lastShiftTime = now;
+      shiftIndicator = { x: w/2, y: h/2, radius: Math.min(w,h)*0.15, alpha: 1 };
+    }
+  }
+}
+
+function draw() {
+  ctx.clearRect(0, 0, w, h);
+  
+  // Draw background
+  drawBackground();
+  
+  if (gameState === 'start' || gameState === 'gameover') {
+    // Draw stars as background layer
+    drawStars();
+    
+    // Draw terrain grid for visual context
+    drawTerrain();
