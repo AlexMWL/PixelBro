@@ -1,0 +1,15 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- PixelOS offline host: an app saved on this phone runs here when PixelBro's server can't be reached. The PixelOS
+     window loads this page into a sandboxed frame (its own blank origin: no access to the PixelBro app, its storage or
+     login) and posts the app's saved page; nothing here can reach the network. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' blob:; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; font-src data:; connect-src 'none'; frame-src 'none'; worker-src blob:; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>html,body{margin:0;height:100%;background:#000;color:#aaa;font:14px system-ui,sans-serif;display:grid;place-items:center}</style>
+</head><body>Starting…
+<script>
+(function(){var P=window.parent;if(!P||P===window)return;
+window.addEventListener("message",function f(e){if(e.source!==P)return;var d=e.data;if(!d||d.pxhost!==1||typeof d.html!=="string")return;
+window.removeEventListener("message",f);document.open();document.write(d.html);document.close();});
+P.postMessage({pixelos:1,t:"pxhost-ready"},"*");})();
+</script></body></html>

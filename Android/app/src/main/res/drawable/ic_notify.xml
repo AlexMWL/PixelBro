@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- PixelBro's chip face, as a one-colour status bar icon -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+    <path android:fillColor="#FFFFFFFF"
+        android:pathData="M8,2h1v3h2V2h2v3h2V2h1v3h1a2,2 0 0,1 2,2v1h3v1h-3v2h3v2h-3v2h3v1h-3v1a2,2 0 0,1 -2,2h-1v3h-1v-3h-2v3h-2v-3H9v3H8v-3H7a2,2 0 0,1 -2,-2v-1H2v-1h3v-2H2v-2h3V9H2V8h3V7a2,2 0 0,1 2,-2h1V2zM9.5,9.5a1.5,1.5 0 1,0 0.01,0zM14.5,9.5a1.5,1.5 0 1,0 0.01,0zM9,14c0.8,1.2 1.8,1.8 3,1.8s2.2,-0.6 3,-1.8h-1.5c-0.4,0.5 -0.9,0.8 -1.5,0.8s-1.1,-0.3 -1.5,-0.8z" />
+</vector>

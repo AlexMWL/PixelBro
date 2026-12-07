@@ -1,0 +1,1550 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Legion Vision Module · PixelBro</title>
+<style>
+  :root {
+    --bg: #050814; --bg-2: #0a0f22; --panel: #0d142b; --panel-2: #131c3a; --panel-3: #1b274d;
+    --line: rgba(56,232,255,0.12); --line-2: rgba(56,232,255,0.24); --line-soft: rgba(255,255,255,0.07);
+    --text: #edf4ff; --text-2: #b4c2e0; --muted: #6f80a8;
+    --cyan: #38e8ff; --cyan-dim: rgba(56,232,255,0.14);
+    --brand: #ff4d5e; --gpu: #76b900; --cpu: #4a8dff; --mem: #a78bfa; --mac: #5eead4; --srv: #f0abfc;
+    --warn: #ffc93c; --bad: #ff5c72; --ok: #34d399;
+    --mono: ui-monospace, "Cascadia Mono", "SF Mono", Consolas, monospace;
+    --shadow: 0 18px 44px rgba(0,0,0,0.48);
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--bg); color-scheme: dark; }
+  body {
+    margin: 0; min-height: 100vh; color: var(--text);
+    font: 13.5px/1.45 "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
+    background:
+      radial-gradient(900px 460px at 50% -12%, rgba(56,232,255,0.12), transparent 62%),
+      radial-gradient(700px 420px at 5% 15%, rgba(94,234,212,0.06), transparent 60%),
+      radial-gradient(700px 420px at 95% 10%, rgba(255,77,94,0.07), transparent 60%),
+      linear-gradient(180deg, rgba(56,232,255,0.025) 1px, transparent 1px) 0 0 / 100% 36px,
+      linear-gradient(90deg, rgba(56,232,255,0.02) 1px, transparent 1px) 0 0 / 36px 100%,
+      var(--bg);
+  }
+  .wrap { max-width: 1440px; margin: 0 auto; padding: 16px 20px 42px; }
+  .mono { font-family: var(--mono); }
+  .label { font: 700 10.5px/1.2 var(--mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+  [hidden] { display: none !important; }
+
+  /* Top Header & Section Switcher */
+  header {
+    display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+    margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid var(--line);
+  }
+  .logo {
+    width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; flex: none;
+    background: linear-gradient(145deg, #0f2544, #1b1846);
+    border: 1px solid rgba(56,232,255,0.45);
+    box-shadow: 0 0 22px rgba(56,232,255,0.22);
+  }
+  .logo svg { width: 26px; height: 26px; image-rendering: pixelated; }
+  .brand-title { display: flex; flex-direction: column; }
+  h1 { margin: 0; font-size: 17px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
+  h1 span.accent { color: var(--cyan); }
+  .sub { color: var(--muted); font-size: 12px; }
+
+  .nav-tabs {
+    display: inline-flex; padding: 3px; border-radius: 999px;
+    background: rgba(10,16,36,0.9); border: 1px solid var(--line-2); margin-left: 8px;
+  }
+  .nav-tab {
+    border: 0; background: transparent; color: var(--text-2); border-radius: 999px;
+    padding: 6px 14px; font: 700 11.5px/1 var(--mono); letter-spacing: 0.1em; text-transform: uppercase;
+    cursor: pointer; transition: all .18s ease; display: inline-flex; align-items: center; gap: 7px;
+  }
+  .nav-tab:hover { color: var(--text); }
+  .nav-tab.active {
+    background: linear-gradient(135deg, rgba(56,232,255,0.22), rgba(94,234,212,0.16));
+    color: var(--cyan); box-shadow: inset 0 0 0 1px rgba(56,232,255,0.45), 0 0 16px rgba(56,232,255,0.18);
+  }
+
+  .pill {
+    display: inline-flex; align-items: center; gap: 7px; padding: 5px 11px; border-radius: 999px;
+    font: 700 11px/1 var(--mono); letter-spacing: 0.09em; border: 1px solid var(--line-2);
+    background: rgba(13,20,43,0.85); white-space: nowrap;
+  }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--muted); flex: none; }
+  .pill.ready { color: var(--ok); } .pill.ready .dot { background: var(--ok); box-shadow: 0 0 0 4px rgba(52,211,153,0.18); }
+  .pill.working { color: var(--warn); } .pill.working .dot { background: var(--warn); animation: pulse 1.4s ease-in-out infinite; }
+  .pill.paused, .pill.offline { color: var(--muted); }
+  .pill.link { color: var(--text-2); letter-spacing: 0.04em; font-weight: 600; }
+  .pill.link.on .dot { background: var(--mac); box-shadow: 0 0 0 4px rgba(94,234,212,0.18); }
+  @keyframes pulse { 50% { box-shadow: 0 0 0 6px rgba(255,201,60,0); opacity: .65; } 0%,100% { box-shadow: 0 0 0 0 rgba(255,201,60,0.5); } }
+
+  .spacer { flex: 1; }
+  button {
+    font: inherit; font-weight: 650; border-radius: 10px; padding: 7px 14px; cursor: pointer;
+    border: 1px solid var(--line-2); background: var(--panel-2); color: var(--text);
+    transition: filter .15s ease, background .15s ease, border-color .15s ease, transform .08s ease;
+  }
+  button:hover:not(:disabled) { filter: brightness(1.14); border-color: rgba(56,232,255,0.45); }
+  button:active:not(:disabled) { transform: translateY(1px); }
+  button:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+  button:disabled { opacity: 0.5; cursor: default; }
+  button.primary {
+    background: linear-gradient(135deg, rgba(56,232,255,0.24), rgba(74,141,255,0.22));
+    border-color: rgba(56,232,255,0.55); color: #e8fcff;
+    box-shadow: 0 0 18px rgba(56,232,255,0.16);
+  }
+  button.live-on {
+    background: linear-gradient(135deg, rgba(52,211,153,0.24), rgba(56,232,255,0.2));
+    border-color: rgba(52,211,153,0.65); color: #d6ffef;
+    box-shadow: 0 0 18px rgba(52,211,153,0.22);
+  }
+  button.danger { color: #fff; background: rgba(255,77,94,0.88); border-color: transparent; }
+  button.ghost { background: transparent; border-color: var(--line); color: var(--text-2); }
+  button.sm { padding: 5px 10px; font-size: 12px; border-radius: 8px; }
+
+  /* Cards & Jarvis HUD Panels */
+  .card {
+    position: relative;
+    background: linear-gradient(180deg, rgba(14,22,48,0.92), rgba(8,12,28,0.95));
+    border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px;
+    box-shadow: var(--shadow); min-width: 0;
+  }
+  .hud-panel {
+    position: relative;
+    background: linear-gradient(180deg, rgba(11,19,42,0.92), rgba(6,10,24,0.96));
+    border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px;
+    box-shadow: var(--shadow), inset 0 1px 0 rgba(56,232,255,0.08);
+    min-width: 0;
+  }
+  .hud-panel::before, .hud-panel::after {
+    content: ""; position: absolute; width: 12px; height: 12px; pointer-events: none;
+    border-color: rgba(56,232,255,0.55); border-style: solid;
+  }
+  .hud-panel::before { top: -1px; left: -1px; border-width: 2px 0 0 2px; border-radius: 4px 0 0 0; }
+  .hud-panel::after { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; border-radius: 0 0 4px 0; }
+
+  /* Telemetry Strip */
+  .tele-strip {
+    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px;
+  }
+  .tele-cell {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 9px 12px; border-radius: 11px;
+    background: rgba(11,18,40,0.85); border: 1px solid var(--line);
+  }
+  .tele-cell .k { font: 700 10px/1 var(--mono); letter-spacing: 0.14em; color: var(--muted); text-transform: uppercase; }
+  .tele-cell .v { font: 700 12.5px/1.1 var(--mono); color: var(--text); text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tele-cell .v.cyan { color: var(--cyan); }
+  .tele-cell .v.ok { color: var(--ok); }
+  .tele-cell .v.warn { color: var(--warn); }
+
+  /* Pair / Notice Banner */
+  .banner {
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    padding: 10px 14px; border-radius: 12px; margin-bottom: 14px;
+    background: rgba(255,201,60,0.08); border: 1px solid rgba(255,201,60,0.35); color: #ffe7a0;
+  }
+  .banner.err { background: rgba(255,92,114,0.1); border-color: rgba(255,92,114,0.4); color: #ffc2cb; }
+  .banner input {
+    background: rgba(5,8,20,0.8); border: 1px solid var(--line-2); border-radius: 8px;
+    padding: 6px 10px; color: var(--text); font: 600 12.5px var(--mono);
+  }
+
+  /* 3-Column Jarvis Cockpit */
+  .cockpit {
+    display: grid; grid-template-columns: minmax(0, 1fr) 360px minmax(0, 1fr); gap: 14px; align-items: stretch;
+  }
+  .feed-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 9px;
+  }
+  .feed-title { display: flex; align-items: center; gap: 8px; font: 700 11.5px/1 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--cyan); }
+  .live-badge {
+    font: 700 10px/1 var(--mono); letter-spacing: 0.12em; padding: 3px 7px; border-radius: 4px;
+    background: rgba(111,128,168,0.18); color: var(--muted); border: 1px solid rgba(255,255,255,0.08);
+  }
+  .live-badge.on { background: rgba(52,211,153,0.16); color: var(--ok); border-color: rgba(52,211,153,0.45); }
+
+  .viewport {
+    position: relative; width: 100%; aspect-ratio: 16 / 10; border-radius: 10px; overflow: hidden;
+    background: radial-gradient(circle at 50% 50%, rgba(20,38,76,0.45), #030610 85%);
+    border: 1px solid rgba(56,232,255,0.22);
+  }
+  .viewport video {
+    width: 100%; height: 100%; object-fit: cover; display: block; background: #02040a;
+  }
+  .viewport.screen-vp video { object-fit: contain; }
+  .vp-standby {
+    position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 10px; text-align: center; padding: 18px; color: var(--muted);
+  }
+  .vp-standby svg { width: 46px; height: 46px; opacity: 0.55; stroke: var(--cyan); }
+  .vp-standby .st-title { font: 700 11px/1.2 var(--mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-2); }
+  .vp-standby p { margin: 0; font-size: 12px; max-width: 240px; }
+
+  /* Holographic HUD overlay inside live video viewports */
+  .vp-hud { position: absolute; inset: 0; pointer-events: none; }
+  .vp-hud .reticle {
+    position: absolute; top: 50%; left: 50%; width: 54px; height: 54px; transform: translate(-50%, -50%);
+    border: 1px solid rgba(56,232,255,0.28); border-radius: 50%; opacity: 0; transition: opacity .3s;
+  }
+  .vp-hud .reticle::before, .vp-hud .reticle::after {
+    content: ""; position: absolute; background: rgba(56,232,255,0.45);
+  }
+  .vp-hud .reticle::before { top: 50%; left: -8px; right: -8px; height: 1px; }
+  .vp-hud .reticle::after { left: 50%; top: -8px; bottom: -8px; width: 1px; }
+  .viewport.active .vp-hud .reticle { opacity: 0.7; }
+  .vp-hud .scanline {
+    position: absolute; left: 0; right: 0; height: 2px; top: 0; opacity: 0;
+    background: linear-gradient(90deg, transparent, rgba(56,232,255,0.45), transparent);
+  }
+  .viewport.active .vp-hud .scanline { opacity: 1; animation: scan 5.5s linear infinite; }
+  @keyframes scan { 0% { top: 0%; opacity: 0; } 10% { opacity: .65; } 90% { opacity: .65; } 100% { top: 100%; opacity: 0; } }
+  .vp-meta {
+    position: absolute; left: 9px; bottom: 8px; right: 9px; display: flex; justify-content: space-between;
+    font: 600 10.5px/1 var(--mono); color: rgba(232,252,255,0.82); text-shadow: 0 1px 4px rgba(0,0,0,0.9);
+  }
+  .vp-flash {
+    position: absolute; inset: 0; background: rgba(56,232,255,0.28); opacity: 0; pointer-events: none; transition: opacity .25s;
+  }
+  .vp-flash.on { opacity: 1; }
+
+  .feed-controls {
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 10px;
+  }
+  select {
+    background: var(--panel-2); color: var(--text); border: 1px solid var(--line-2); border-radius: 8px;
+    padding: 5px 8px; font: 600 12px/1.2 inherit; max-width: 185px;
+  }
+
+  /* Center Jarvis Core */
+  .core-panel {
+    display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 10px;
+    background: radial-gradient(280px 240px at 50% 34%, rgba(56,232,255,0.11), transparent 75%),
+                linear-gradient(180deg, rgba(11,19,44,0.96), rgba(6,10,24,0.98));
+  }
+  .core-stage {
+    position: relative; width: 230px; height: 230px; display: grid; place-items: center; margin: 2px auto 0;
+  }
+  #core-canvas { width: 230px; height: 230px; display: block; }
+  .core-center-text {
+    position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    pointer-events: none; text-align: center;
+  }
+  .core-center-text .core-brand { font: 800 11px/1 var(--mono); letter-spacing: 0.22em; color: rgba(232,252,255,0.75); }
+  .core-center-text .core-state { font: 800 14px/1.3 var(--mono); letter-spacing: 0.14em; color: var(--cyan); margin-top: 4px; text-transform: uppercase; }
+  .core-center-text .core-sub { font: 600 10px/1 var(--mono); color: var(--muted); margin-top: 4px; }
+
+  .mic-meter-wrap { width: 100%; display: flex; align-items: center; gap: 8px; }
+  .mic-meter { flex: 1; height: 5px; border-radius: 999px; background: rgba(255,255,255,0.08); overflow: hidden; }
+  .mic-meter > i { display: block; height: 100%; width: 0%; background: linear-gradient(90deg, var(--cyan), var(--ok)); transition: width 60ms linear; }
+
+  .core-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; }
+  .core-actions .full { grid-column: 1 / -1; }
+  .seg-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; padding-top: 6px; border-top: 1px solid var(--line-soft); }
+  .seg-pills { display: inline-flex; padding: 2px; border-radius: 8px; background: rgba(5,8,20,0.8); border: 1px solid var(--line); }
+  .seg-pills button {
+    border: 0; background: transparent; color: var(--muted); padding: 4px 9px; font: 700 10.5px/1 var(--mono);
+    letter-spacing: 0.08em; text-transform: uppercase; border-radius: 6px;
+  }
+  .seg-pills button.on { background: rgba(56,232,255,0.2); color: var(--cyan); }
+  .voice-row { display: flex; align-items: center; gap: 8px; width: 100%; flex-wrap: wrap; }
+  .voice-row select { flex: 1; max-width: none; }
+  .speed-wrap { display: inline-flex; align-items: center; gap: 6px; font: 600 11.5px var(--mono); color: var(--text-2); }
+  .speed-wrap input[type=range] { width: 78px; accent-color: var(--cyan); }
+
+  /* Conversation & Vision Log */
+  .log-panel { margin-top: 14px; }
+  .log-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+  .log-scroll {
+    max-height: 270px; min-height: 120px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px;
+    padding-right: 4px;
+  }
+  .turn-item {
+    padding: 9px 12px; border-radius: 10px; border: 1px solid var(--line-soft);
+    background: rgba(15,24,52,0.55);
+  }
+  .turn-item.user { border-left: 3px solid var(--mac); background: rgba(15,34,48,0.45); }
+  .turn-item.assistant { border-left: 3px solid var(--cyan); background: rgba(14,24,56,0.68); }
+  .turn-item.system { border-left: 3px solid var(--warn); background: rgba(255,201,60,0.07); padding: 6px 12px; }
+  .turn-item.system .turn-text { font: 600 12px/1.3 var(--mono); color: #ffe59c; }
+  .turn-item.streaming { border-left-color: var(--warn); }
+  .turn-meta {
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    font: 700 10.5px/1 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 5px;
+  }
+  .turn-meta .who { color: var(--cyan); }
+  .turn-item.user .turn-meta .who { color: var(--mac); }
+  .vbadge {
+    padding: 2px 6px; border-radius: 4px; font-size: 9.5px;
+    background: rgba(56,232,255,0.14); color: var(--cyan); border: 1px solid rgba(56,232,255,0.3);
+  }
+  .turn-text { font-size: 13.5px; color: var(--text); white-space: pre-wrap; word-break: break-word; }
+
+  .cmd-bar { display: flex; gap: 8px; margin-top: 10px; }
+  .cmd-bar input {
+    flex: 1; background: rgba(5,9,22,0.9); border: 1px solid var(--line-2); border-radius: 10px;
+    padding: 9px 12px; color: var(--text); font: 500 13.5px inherit;
+  }
+  .cmd-bar input:focus { outline: none; border-color: var(--cyan); box-shadow: 0 0 0 2px rgba(56,232,255,0.18); }
+
+  /* ==================== GPU HELPER SECTION (PRESERVED) ==================== */
+  .card-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+  .card-head h2 { margin: 0; font-size: 16px; font-weight: 700; }
+  .card-head .sub { flex: 1 1 200px; overflow-wrap: anywhere; }
+  .now { display: grid; grid-template-columns: 1fr auto; gap: 6px 18px; align-items: center; margin-bottom: 14px; overflow: hidden; }
+  .now-title { font-size: 18px; font-weight: 700; margin-top: 4px; }
+  .now-side { text-align: right; }
+  .now-side b { display: block; font: 700 22px/1.1 var(--mono); font-variant-numeric: tabular-nums; }
+  .chips { grid-column: 1 / -1; display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+  .chip { padding: 4px 10px; border-radius: 999px; background: var(--panel-2); border: 1px solid var(--line-soft); font-size: 12px; color: var(--text-2); }
+  .chip.gpu { border-color: rgba(118,185,0,0.45); } .chip.warn { border-color: rgba(255,201,60,0.5); color: var(--warn); }
+  .shimmer { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; opacity: 0; transition: opacity .3s;
+    background: linear-gradient(90deg, transparent, var(--warn), transparent); background-size: 40% 100%; background-repeat: no-repeat;
+    animation: slide 1.6s linear infinite; }
+  .now.busy .shimmer { opacity: 1; }
+  @keyframes slide { from { background-position: -40% 0; } to { background-position: 140% 0; } }
+
+  .machines { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .machine.pc { grid-column: 1 / -1; }
+  .machines.one .machine.host { grid-column: 1 / -1; }
+  .machine-tag { font: 700 10.5px/1 var(--mono); letter-spacing: 0.14em; padding: 4px 8px; border-radius: 6px; }
+  .tag-pc { color: var(--gpu); background: rgba(118,185,0,0.12); } .tag-mac { color: var(--mac); background: rgba(94,234,212,0.12); }
+  .tag-srv { color: var(--srv); background: rgba(240,171,252,0.12); }
+  .rings { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .machine.host .rings { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ring { text-align: center; min-width: 0; }
+  .ring svg { width: 100%; max-width: 116px; aspect-ratio: 1; display: block; margin: 0 auto; }
+  .ring .track { stroke: var(--panel-3); }
+  .ring .val { transition: stroke-dashoffset .7s ease; stroke-linecap: round; }
+  .ring text.n { font: 700 21px var(--mono); fill: var(--text); }
+  .ring text.u { font: 600 10px var(--mono); fill: var(--muted); letter-spacing: 0.06em; }
+  .ring .cap { margin-top: 4px; font-size: 12px; color: var(--text-2); }
+  .ring .cap small { display: block; color: var(--muted); font-size: 11.5px; font-variant-numeric: tabular-nums; }
+  .chart { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line-soft); }
+  .chart-head { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+  .legend { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-2); }
+  .legend i { width: 14px; height: 3px; border-radius: 2px; display: inline-block; }
+  .chart canvas { width: 100%; height: 78px; display: block; margin-top: 8px; }
+  .facts { display: flex; gap: 6px 18px; flex-wrap: wrap; margin-top: 10px; font-size: 12.5px; color: var(--text-2); }
+  .facts span b { color: var(--text); font-weight: 650; }
+  .stale { position: absolute; inset: 0; border-radius: 16px; display: none; place-items: center; text-align: center; padding: 24px;
+    background: color-mix(in srgb, var(--panel) 84%, transparent); backdrop-filter: blur(3px); }
+  .machine.waiting .stale { display: grid; }
+  .stale p { margin: 6px auto 0; max-width: 300px; color: var(--muted); font-size: 12.5px; }
+
+  .row3 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
+  .engines { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+  .engine { display: flex; align-items: center; gap: 8px; padding: 9px 11px; border-radius: 12px; background: var(--panel-2); border: 1px solid var(--line-soft);
+    font-size: 12.5px; color: var(--text-2); min-width: 0; }
+  .engine b { color: var(--text); font-weight: 650; }
+  .engine .dot.on { background: var(--ok); } .engine .dot.mid { background: var(--warn); } .engine .dot.off { background: var(--bad); }
+  .totals { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+  .total { padding: 9px 10px; border-radius: 12px; background: var(--panel-2); border: 1px solid var(--line-soft); min-width: 0; }
+  .total b { display: block; font: 700 22px/1.15 var(--mono); font-variant-numeric: tabular-nums; }
+  .total span { font-size: 11.5px; color: var(--muted); }
+  .note { margin-top: 10px; font-size: 12px; color: var(--muted); }
+
+  section.history { margin-top: 14px; }
+  .hist-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .hist-head .label { flex: 1; }
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { text-align: left; font: 700 10.5px var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); padding: 7px 8px;
+    border-bottom: 1px solid var(--line-2); white-space: nowrap; }
+  td { padding: 9px 8px; border-bottom: 1px solid var(--line-soft); color: var(--text-2); vertical-align: top; }
+  tbody tr:hover td { background: rgba(56,232,255,0.03); }
+  td.kind { color: var(--text); font-weight: 650; white-space: nowrap; }
+  td.num { font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .st { font: 700 11.5px var(--mono); letter-spacing: 0.04em; white-space: nowrap; }
+  .st.done { color: var(--ok); } .st.failed { color: var(--bad); } .st.running, .st.queued { color: var(--warn); }
+  .st.cancelled, .st.interrupted { color: var(--muted); }
+  .empty { color: var(--muted); padding: 20px 8px; text-align: center; }
+  .err { color: var(--bad); font-size: 12px; }
+
+  .overlay { position: fixed; inset: 0; display: none; place-items: center; background: rgba(4,7,18,0.86); z-index: 20; padding: 20px; }
+  .overlay.show { display: grid; }
+  .overlay .card { max-width: 460px; text-align: center; padding: 28px; }
+  .overlay h2 { margin: 0 0 8px; }
+  code { font-family: var(--mono); background: var(--panel-2); padding: 1px 6px; border-radius: 6px; }
+
+  @media (max-width: 1120px) {
+    .cockpit { grid-template-columns: 1fr 1fr; }
+    .core-panel { grid-column: 1 / -1; order: -1; }
+    .tele-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (max-width: 820px) {
+    .cockpit, .machines, .row3 { grid-template-columns: 1fr; }
+    .tele-strip { grid-template-columns: 1fr 1fr; }
+    .rings, .machine.host .rings { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .totals { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .hide-sm { display: none; }
+    .now { grid-template-columns: 1fr; } .now-side { text-align: left; }
+  }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo" aria-hidden="true">
+      <svg viewBox="0 0 16 16"><rect x="2" y="4" width="12" height="9" fill="#1b1f3b"/><rect x="3" y="5" width="10" height="7" fill="#ff4d4d"/><rect x="4" y="6" width="8" height="4" fill="#0d1838"/><rect x="5" y="7" width="2" height="2" fill="#38e8ff"/><rect x="9" y="7" width="2" height="2" fill="#38e8ff"/><rect x="7" y="1" width="2" height="2" fill="#ffd23f"/><rect x="7" y="3" width="2" height="1" fill="#1b1f3b"/><rect x="0" y="7" width="2" height="3" fill="#3a86ff"/><rect x="14" y="7" width="2" height="3" fill="#3a86ff"/></svg>
+    </div>
+    <div class="brand-title">
+      <h1><span id="name">Legion</span> <span class="accent">Vision Module</span></h1>
+      <div class="sub" id="subline">Initializing neural edge interface…</div>
+    </div>
+
+    <nav class="nav-tabs" role="tablist" aria-label="Legion sections">
+      <button class="nav-tab active" id="tab-vision" role="tab" aria-selected="true">◉ Vision HUD</button>
+      <button class="nav-tab" id="tab-gpu" role="tab" aria-selected="false">▦ GPU Helper</button>
+    </nav>
+
+    <span class="spacer"></span>
+    <span class="pill offline" id="state"><span class="dot"></span><span id="state-text">…</span></span>
+    <span class="pill link" id="link" title="When PixelBro last synced cluster telemetry"><span class="dot"></span><span id="link-text">Brain: syncing</span></span>
+    <button id="pause" class="sm">Pause GPU</button>
+    <button id="stop" class="danger sm">Stop</button>
+  </header>
+
+  <!-- ==================== SECTION 1: LEGION VISION MODULE (JARVIS HUD) ==================== -->
+  <main id="section-vision">
+    <div class="tele-strip">
+      <div class="tele-cell" id="t-gpu-cell" style="cursor:pointer;" title="GPU Helper runs continuously in the background until stopped — click to open GPU Helper"><span class="k">GPU Helper</span><span class="v ok" id="t-gpu">ACTIVE</span></div>
+      <div class="tele-cell"><span class="k">VRAM</span><span class="v" id="t-vram">--</span></div>
+      <div class="tele-cell"><span class="k">Voice Core</span><span class="v cyan" id="t-voice">am_michael · 1.15x</span></div>
+      <div class="tele-cell"><span class="k">Vision Link</span><span class="v" id="t-feeds">STANDBY</span></div>
+      <div class="tele-cell"><span class="k">Neural State</span><span class="v ok" id="t-state">STANDBY</span></div>
+    </div>
+
+    <div class="banner err" id="voice-error" hidden>
+      <span id="voice-error-text" style="flex:1"></span>
+      <button id="btn-restart-voice" class="sm">Restart Voice Core</button>
+      <button id="btn-dismiss-err" class="ghost sm" title="Dismiss">×</button>
+    </div>
+
+    <div class="banner" id="pair-banner" hidden>
+      <span><b>Pair Vision Module with PixelBro Brain:</b> enter an 8-char code from PixelBro</span>
+      <input id="pair-code" placeholder="XXXX-XXXX" maxlength="16" size="12">
+      <input id="pair-server" placeholder="https://<your-domain>:6969" value="" size="34">
+      <button id="pair-btn" class="primary sm">Pair</button>
+      <span id="pair-status" class="mono"></span>
+    </div>
+
+    <div class="cockpit">
+      <!-- LEFT: CAMERA FEED -->
+      <section class="hud-panel">
+        <div class="feed-head">
+          <div class="feed-title"><span>◎</span> Optical Feed // Camera</div>
+          <span class="live-badge" id="cam-badge">OFFLINE</span>
+        </div>
+        <div class="viewport" id="cam-vp">
+          <video id="cam-video" autoplay playsinline muted></video>
+          <div class="vp-standby" id="cam-standby">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg>
+            <div class="st-title">Optical Sensor Standby</div>
+            <p>Enable camera so PixelBro can see your desk, objects you hold up, or your room when you ask.</p>
+          </div>
+          <div class="vp-hud">
+            <div class="scanline"></div>
+            <div class="reticle"></div>
+            <div class="vp-meta"><span id="cam-res">--</span><span id="cam-sync">NO FRAME</span></div>
+          </div>
+          <div class="vp-flash" id="cam-flash"></div>
+        </div>
+        <div class="feed-controls">
+          <button id="cam-toggle" class="primary sm">Enable Camera</button>
+          <select id="cam-select" title="Camera device"><option value="">Default camera</option></select>
+          <span class="spacer"></span>
+          <button id="cam-inspect" class="sm" disabled title="Send this camera frame to PixelBro right now">Inspect Camera</button>
+        </div>
+      </section>
+
+      <!-- CENTER: JARVIS NEURAL VOICE CORE -->
+      <section class="hud-panel core-panel">
+        <div class="feed-head" style="width:100%; margin-bottom:0;">
+          <div class="feed-title"><span>◈</span> Jarvis Voice Core</div>
+          <span class="live-badge" id="mic-badge">MIC IDLE</span>
+        </div>
+
+        <div class="core-stage">
+          <canvas id="core-canvas"></canvas>
+          <div class="core-center-text">
+            <div class="core-brand">PIXELBRO</div>
+            <div class="core-state" id="core-state-lbl">STANDBY</div>
+            <div class="core-sub" id="core-sub-lbl">READY</div>
+          </div>
+        </div>
+
+        <div class="mic-meter-wrap" title="Live microphone level">
+          <span class="label" style="font-size:9.5px;">MIC</span>
+          <div class="mic-meter"><i id="mic-bar"></i></div>
+        </div>
+
+        <div class="core-actions">
+          <button id="btn-handsfree" class="primary full">● Start Hands-Free Voice</button>
+          <button id="btn-ptt" class="sm">🎙 Talk (Space)</button>
+          <button id="btn-mute-tts" class="danger sm">■ Stop Speaking</button>
+        </div>
+
+        <div class="seg-row">
+          <span class="label">Wake ("Hey bro")</span>
+          <div style="display:flex; gap:6px; align-items:center;">
+            <button id="btn-wake" class="sm primary" title="Say 'Hey bro' to start hands-free and 'see ya' to stop">Wake: ON</button>
+            <button id="btn-barge" class="sm ghost" title="Interrupt PixelBro mid-sentence (headphones/headset only — keep OFF on speakers to prevent echo)">Barge-In: OFF</button>
+          </div>
+        </div>
+
+        <div class="seg-row">
+          <span class="label">Vision Attach</span>
+          <div class="seg-pills" id="vision-mode-pills">
+            <button data-mode="smart" class="on" title="Auto-attach active feeds when you ask what he sees">Smart</button>
+            <button data-mode="always" title="Attach active feeds on every single turn">Always</button>
+            <button data-mode="off" title="Only attach on Inspect buttons">Off</button>
+          </div>
+        </div>
+
+        <div class="voice-row">
+          <select id="voice-select" title="Kokoro-82M voice">
+            <option value="am_michael">am_michael (US Male)</option>
+            <option value="am_fenrir">am_fenrir (Deep Male)</option>
+            <option value="am_onyx">am_onyx (Smooth Male)</option>
+            <option value="am_adam">am_adam (Crisp Male)</option>
+            <option value="am_echo">am_echo (Clear Male)</option>
+            <option value="am_eric">am_eric (Conversational Male)</option>
+            <option value="am_liam">am_liam (Friendly Male)</option>
+            <option value="bm_george">bm_george (UK Male · Jarvis)</option>
+            <option value="bm_daniel">bm_daniel (UK Male · Sharp)</option>
+            <option value="bm_lewis">bm_lewis (UK Male · Warm)</option>
+            <option value="bm_fable">bm_fable (UK Male · Expressive)</option>
+          </select>
+          <label class="speed-wrap" title="Speech speed">
+            <input type="range" id="speed-range" min="0.85" max="1.40" step="0.05" value="1.15">
+            <span id="speed-val">1.15x</span>
+          </label>
+        </div>
+      </section>
+
+      <!-- RIGHT: SCREEN VIEW -->
+      <section class="hud-panel">
+        <div class="feed-head">
+          <div class="feed-title"><span>▣</span> Display Feed // Screen View</div>
+          <span class="live-badge" id="scr-badge">OFFLINE</span>
+        </div>
+        <div class="viewport screen-vp" id="scr-vp">
+          <video id="scr-video" autoplay playsinline muted></video>
+          <div class="vp-standby" id="scr-standby">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 20h8M12 17v3"/></svg>
+            <div class="st-title">Screen Telemetry Standby</div>
+            <p>Share a monitor or window so PixelBro can read code, errors, or anything on your desktop.</p>
+          </div>
+          <div class="vp-hud">
+            <div class="scanline"></div>
+            <div class="vp-meta"><span id="scr-res">--</span><span id="scr-sync">NO FRAME</span></div>
+          </div>
+          <div class="vp-flash" id="scr-flash"></div>
+        </div>
+        <div class="feed-controls">
+          <button id="scr-toggle" class="primary sm">Share Screen</button>
+          <span class="spacer"></span>
+          <button id="scr-inspect" class="sm" disabled title="Send current screen view to PixelBro right now">Inspect Screen</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- BOTTOM: LIVE TRANSCRIPT & DIRECT COMMAND BAR -->
+    <section class="hud-panel log-panel">
+      <div class="log-head">
+        <div class="feed-title"><span>▤</span> Live Transcript &amp; Vision Log</div>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <select id="chat-ref-select" title="PixelBro chat thread">
+            <option value="voice">Thread: 🎙 Voice</option>
+            <option value="chat-main">Thread: Main Chat</option>
+          </select>
+          <button id="clear-log" class="ghost sm">Clear</button>
+        </div>
+      </div>
+      <div class="log-scroll" id="vision-log">
+        <div class="empty">Start Hands-Free Voice, press Space to speak, or type a message below.</div>
+      </div>
+      <form class="cmd-bar" id="cmd-form">
+        <input id="cmd-input" autocomplete="off" placeholder="Talk to PixelBro or type a command (active camera/screen attaches per Vision mode)…">
+        <button type="submit" class="primary">Send</button>
+      </form>
+    </section>
+  </main>
+
+  <!-- ==================== SECTION 2: GPU HELPER (MOVED & PRESERVED 100%) ==================== -->
+  <section id="section-gpu" hidden>
+    <div class="card now" id="now-card">
+      <div>
+        <div class="label">Right now</div>
+        <div class="now-title" id="now">--</div>
+      </div>
+      <div class="now-side">
+        <div class="label">Running for</div>
+        <b id="uptime">--</b>
+      </div>
+      <div class="chips" id="holding"></div>
+      <div class="shimmer" aria-hidden="true"></div>
+    </div>
+
+    <div class="machines" id="machines">
+      <section class="card machine pc" aria-labelledby="pc-title">
+        <div class="card-head">
+          <span class="machine-tag tag-pc">THIS PC</span>
+          <h2 id="pc-title">Legion</h2>
+          <span class="sub" id="pc-hw">--</span>
+        </div>
+        <div class="rings">
+          <div class="ring" id="r-gpu"></div>
+          <div class="ring" id="r-vram"></div>
+          <div class="ring" id="r-cpu"></div>
+          <div class="ring" id="r-ram"></div>
+        </div>
+        <div class="chart">
+          <div class="chart-head"><span class="label">Last 2 minutes</span>
+            <span class="legend"><i style="background:var(--gpu)"></i>GPU</span>
+            <span class="legend"><i style="background:var(--cpu)"></i>CPU</span>
+            <span class="legend"><i style="background:var(--mem)"></i>RAM</span></div>
+          <canvas id="pc-chart" aria-label="This PC's GPU, CPU and memory load over the last two minutes"></canvas>
+        </div>
+        <div class="facts" id="pc-facts"></div>
+      </section>
+
+      <section class="card machine host waiting" id="server-card" aria-labelledby="server-title"></section>
+      <section class="card machine host waiting" id="mac-card" aria-labelledby="mac-title"></section>
+    </div>
+
+    <div class="row3">
+      <section class="card">
+        <div class="card-head"><span class="label">Engines</span></div>
+        <div class="engines" id="engines"></div>
+      </section>
+      <section class="card">
+        <div class="card-head"><span class="label">Jobs done</span></div>
+        <div class="totals" id="totals"></div>
+        <div class="note">Prompts are never kept: only the kind of job, its model and size, and how it went.</div>
+      </section>
+    </div>
+
+    <section class="card history">
+      <div class="hist-head">
+        <span class="label">Job history</span>
+        <button id="clear-history" class="sm">Clear history</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>When</th><th>Job</th><th class="hide-sm">Details</th><th class="hide-sm">From</th><th>Waited</th><th>Took</th><th>Result</th></tr></thead>
+          <tbody id="history"><tr><td colspan="7" class="empty">No jobs yet.</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+  </section>
+</div>
+
+<div class="overlay" id="stopped">
+  <div class="card">
+    <h2>Legion Vision Module Stopped</h2>
+    <p class="sub">PixelBro's other machines do every job until it's started again. Start it from the Start menu
+      (<b>PixelBro Worker</b>), or run <code>pixelbro-worker start</code> in a terminal.</p>
+  </div>
+</div>
+
+<canvas id="cap-canvas" hidden></canvas>
+
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const num = (v) => (typeof v === "number" && isFinite(v) ? v : null);
+const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+const hex = (name) => { const v = css(name); return /^#[0-9a-f]{6}$/i.test(v) ? v : "#38e8ff"; };
+const fmtDur = (s) => {
+  if (s == null || !isFinite(s)) return "--";
+  s = Math.max(0, Math.round(s));
+  if (s < 60) return `${s} s`;
+  if (s < 3600) return `${Math.floor(s / 60)} min${s % 60 ? ` ${s % 60} s` : ""}`;
+  return `${Math.floor(s / 3600)} h ${Math.floor((s % 3600) / 60)} min`;
+};
+const fmtWhen = (t) => {
+  const d = new Date(t * 1000), now = new Date();
+  const time = d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+  return d.toDateString() === now.toDateString() ? time : `${d.toLocaleDateString([], { month: "short", day: "numeric" })} ${time}`;
+};
+const fmtShort = (s) => {
+  if (s == null || !isFinite(s)) return "--";
+  s = Math.max(0, Math.round(s));
+  return s < 60 ? `${s}s` : s < 3600 ? `${Math.floor(s / 60)}m` : `${Math.floor(s / 3600)}h ${Math.floor((s % 3600) / 60)}m`;
+};
+
+async function apiPost(path, body = null) {
+  const opts = { method: "POST", headers: { "X-PixelBro-UI": "1" } };
+  if (body !== null) {
+    opts.headers["Content-Type"] = "application/json";
+    opts.body = JSON.stringify(body);
+  }
+  const r = await fetch(path, opts);
+  if (!r.ok) {
+    const err = await r.json().catch(() => ({}));
+    throw new Error(err.detail || `HTTP ${r.status}`);
+  }
+  return r.json().catch(() => ({}));
+}
+
+/* ==================== SECTION NAVIGATION ==================== */
+let activeTab = "vision";
+function setTab(tab) {
+  activeTab = tab;
+  $("section-vision").hidden = tab !== "vision";
+  $("section-gpu").hidden = tab !== "gpu";
+  $("tab-vision").classList.toggle("active", tab === "vision");
+  $("tab-gpu").classList.toggle("active", tab === "gpu");
+  $("tab-vision").setAttribute("aria-selected", String(tab === "vision"));
+  $("tab-gpu").setAttribute("aria-selected", String(tab === "gpu"));
+  if (tab === "gpu" && lastState) { sampling = false; renderGpu(lastState); sampling = true; }
+  if (tab === "vision") scheduleCoreDraw();
+}
+$("tab-vision").addEventListener("click", () => setTab("vision"));
+$("tab-gpu").addEventListener("click", () => setTab("gpu"));
+$("t-gpu-cell").addEventListener("click", () => setTab("gpu"));
+
+/* ==================== JARVIS HOLOGRAPHIC ARC CORE ==================== */
+const coreCanvas = $("core-canvas");
+const coreCtx = coreCanvas.getContext("2d");
+let coreState = "standby";  // standby | wake_armed | listening | transcribing | thinking | speaking
+let handsfreeOn = false;
+let wakeArmedOn = true;
+let bargeInOn = false;
+let micLevel = 0;           // 0..1 live WebAudio level
+let smoothLevel = 0;
+let coreRafId = null;
+
+function scheduleCoreDraw() {
+  if (coreRafId !== null || document.hidden || activeTab !== "vision") return;
+  coreRafId = requestAnimationFrame(drawCore);
+}
+
+function drawCore(ts) {
+  coreRafId = null;
+  if (document.hidden || activeTab !== "vision") return;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const size = 230;
+  if (coreCanvas.width !== size * dpr) {
+    coreCanvas.width = size * dpr;
+    coreCanvas.height = size * dpr;
+  }
+  const ctx = coreCtx;
+  ctx.save();
+  ctx.scale(dpr, dpr);
+  ctx.clearRect(0, 0, size, size);
+
+  const cx = size / 2, cy = size / 2;
+  const t = ts * 0.001;
+  smoothLevel += (micLevel - smoothLevel) * 0.22;
+
+  const palette = {
+    standby:      { main: "#6f80a8", sec: "#4a8dff", speed: 0.22, pulse: 0.08 },
+    wake_armed:   { main: "#38e8ff", sec: "#4a8dff", speed: 0.50, pulse: 0.18 + smoothLevel * 0.35 },
+    listening:    { main: "#34d399", sec: "#38e8ff", speed: 1.05, pulse: 0.45 + smoothLevel * 0.9 },
+    transcribing: { main: "#ffc93c", sec: "#38e8ff", speed: 1.9,  pulse: 0.38 },
+    thinking:     { main: "#ffc93c", sec: "#a78bfa", speed: 2.3,  pulse: 0.45 },
+    speaking:     { main: "#38e8ff", sec: "#a78bfa", speed: 1.35, pulse: 0.4 + 0.35 * Math.abs(Math.sin(t * 7.2)) },
+  }[coreState] || { main: "#38e8ff", sec: "#4a8dff", speed: 0.35, pulse: 0.15 };
+
+  // Ambient inner glow
+  const glowR = 54 + palette.pulse * 22;
+  const grad = ctx.createRadialGradient(cx, cy, 8, cx, cy, glowR + 34);
+  grad.addColorStop(0, palette.main + "38");
+  grad.addColorStop(0.55, palette.sec + "16");
+  grad.addColorStop(1, "transparent");
+  ctx.fillStyle = grad;
+  ctx.beginPath(); ctx.arc(cx, cy, glowR + 34, 0, Math.PI * 2); ctx.fill();
+
+  // Outer dashed precision ring
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.rotate(t * 0.22 * palette.speed);
+  ctx.strokeStyle = palette.main + "44";
+  ctx.lineWidth = 1.5;
+  ctx.setLineDash([4, 6]);
+  ctx.beginPath(); ctx.arc(0, 0, 102, 0, Math.PI * 2); ctx.stroke();
+  ctx.restore();
+
+  // Counter-rotating segmented Jarvis arcs
+  const drawArcs = (r, segs, gap, lw, rot, color) => {
+    ctx.save(); ctx.translate(cx, cy); ctx.rotate(rot);
+    ctx.strokeStyle = color; ctx.lineWidth = lw; ctx.lineCap = "round";
+    const span = (Math.PI * 2) / segs;
+    for (let i = 0; i < segs; i++) {
+      ctx.beginPath();
+      ctx.arc(0, 0, r, i * span + gap, (i + 1) * span - gap);
+      ctx.stroke();
+    }
+    ctx.restore();
+  };
+  drawArcs(91, 4, 0.24, 3.0, t * 0.55 * palette.speed, palette.main + "cc");
+  drawArcs(80, 6, 0.18, 2.0, -t * 0.85 * palette.speed, palette.sec + "99");
+  drawArcs(66, 3, 0.35, 3.2, t * 1.15 * palette.speed, palette.main + "dd");
+
+  // 48-bar circular reactive audio equalizer
+  const bars = 48;
+  for (let i = 0; i < bars; i++) {
+    const ang = (i / bars) * Math.PI * 2 - Math.PI / 2;
+    let amp = 0.08 + 0.06 * Math.sin(t * 2.5 + i * 0.45);
+    if (coreState === "listening") {
+      amp = 0.14 + smoothLevel * (0.55 + 0.45 * Math.sin(t * 14 + i * 0.8));
+    } else if (coreState === "speaking") {
+      amp = 0.18 + 0.48 * Math.abs(Math.sin(t * 9.5 + i * 0.55) * Math.cos(t * 4.3 + i * 0.25));
+    } else if (coreState === "thinking" || coreState === "transcribing") {
+      amp = 0.12 + 0.36 * Math.max(0, Math.sin(t * 8 - i * 0.35));
+    }
+    const r0 = 52;
+    const r1 = r0 + Math.min(22, amp * 26);
+    ctx.strokeStyle = (i % 2 === 0 ? palette.main : palette.sec) + "b8";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(cx + Math.cos(ang) * r0, cy + Math.sin(ang) * r0);
+    ctx.lineTo(cx + Math.cos(ang) * r1, cy + Math.sin(ang) * r1);
+    ctx.stroke();
+  }
+
+  // Inner core ring
+  ctx.strokeStyle = palette.main + "aa";
+  ctx.lineWidth = 1.6;
+  ctx.beginPath(); ctx.arc(cx, cy, 48, 0, Math.PI * 2); ctx.stroke();
+
+  ctx.restore();
+  scheduleCoreDraw();
+}
+document.addEventListener("visibilitychange", () => { if (!document.hidden && activeTab === "vision") scheduleCoreDraw(); });
+scheduleCoreDraw();
+
+/* Optional browser WebAudio mic visualizer (purely for live HUD waveform reactivity) */
+let micAudioStream = null, micAudioCtx = null, micAnalyser = null, micData = null;
+async function ensureMicVisualizer() {
+  if (micAudioCtx && micAudioCtx.state === "suspended") {
+    micAudioCtx.resume().catch(() => {});
+  }
+  if (micAnalyser) return;
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return;
+  try {
+    micAudioStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: false });
+    micAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (micAudioCtx.state === "suspended") await micAudioCtx.resume();
+    const src = micAudioCtx.createMediaStreamSource(micAudioStream);
+    micAnalyser = micAudioCtx.createAnalyser();
+    micAnalyser.fftSize = 256;
+    src.connect(micAnalyser);
+    micData = new Uint8Array(micAnalyser.frequencyBinCount);
+    const tick = () => {
+      if (!micAnalyser) return;
+      if (!document.hidden && activeTab === "vision") {
+        micAnalyser.getByteTimeDomainData(micData);
+        let sum = 0;
+        for (let i = 0; i < micData.length; i++) {
+          const v = (micData[i] - 128) / 128;
+          sum += v * v;
+        }
+        const rms = Math.sqrt(sum / micData.length);
+        micLevel = Math.min(1, rms * 5.2);
+        $("mic-bar").style.width = `${Math.round(micLevel * 100)}%`;
+      }
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  } catch (_) {
+    // Mic permission declined in browser — Python Silero VAD still captures normally
+  }
+}
+
+/* ==================== CAMERA & SCREEN VIEW FEEDS ==================== */
+let camStream = null, scrStream = null;
+let camTimer = null, scrTimer = null;
+const frameInFlight = { camera: false, screen: false };
+const capCanvas = $("cap-canvas");
+const capCtx = capCanvas.getContext("2d");
+
+function grabVideoFrame(videoEl, maxEdge = 768) {
+  if (!videoEl || !videoEl.videoWidth || !videoEl.videoHeight) return "";
+  const vw = videoEl.videoWidth, vh = videoEl.videoHeight;
+  const scale = Math.min(1, maxEdge / Math.max(vw, vh));
+  capCanvas.width = Math.max(1, Math.round(vw * scale));
+  capCanvas.height = Math.max(1, Math.round(vh * scale));
+  capCtx.drawImage(videoEl, 0, 0, capCanvas.width, capCanvas.height);
+  return capCanvas.toDataURL("image/jpeg", 0.78);
+}
+
+function flashViewport(id) {
+  const el = $(id);
+  el.classList.add("on");
+  setTimeout(() => el.classList.remove("on"), 180);
+}
+
+async function pushFrame(kind, force = false) {
+  const video = kind === "camera" ? $("cam-video") : $("scr-video");
+  const stream = kind === "camera" ? camStream : scrStream;
+  if (!stream) return false;
+  if (frameInFlight[kind] && !force) return false;
+  const data = grabVideoFrame(video, kind === "screen" ? 1024 : 768);
+  if (!data) return false;
+  frameInFlight[kind] = true;
+  try {
+    await apiPost("/api/vision/frame", { kind, active: true, data });
+    const now = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+    $(kind === "camera" ? "cam-sync" : "scr-sync").textContent = `SYNC ${now}`;
+    return true;
+  } catch (_) { return false; }
+  finally { frameInFlight[kind] = false; }
+}
+
+function updateFeedsStrip() {
+  const on = [];
+  if (camStream) on.push("CAM");
+  if (scrStream) on.push("SCREEN");
+  const el = $("t-feeds");
+  el.textContent = on.length ? on.join(" + ") + " LIVE" : "STANDBY";
+  el.className = "v " + (on.length ? "ok" : "");
+}
+
+async function populateCameras() {
+  if (!navigator.mediaDevices || !navigator.mediaDevices.enumerateDevices) return;
+  try {
+    const devs = (await navigator.mediaDevices.enumerateDevices()).filter((d) => d.kind === "videoinput");
+    const sel = $("cam-select");
+    const cur = sel.value;
+    sel.innerHTML = `<option value="">Default camera</option>` + devs.map((d, i) =>
+      `<option value="${esc(d.deviceId)}">${esc(d.label || `Camera ${i + 1}`)}</option>`
+    ).join("");
+    if (cur) sel.value = cur;
+  } catch (_) {}
+}
+
+async function stopCamera() {
+  if (camTimer) { clearInterval(camTimer); camTimer = null; }
+  if (camStream) { camStream.getTracks().forEach((t) => t.stop()); camStream = null; }
+  $("cam-video").srcObject = null;
+  $("cam-vp").classList.remove("active");
+  $("cam-standby").hidden = false;
+  $("cam-badge").textContent = "OFFLINE";
+  $("cam-badge").classList.remove("on");
+  $("cam-toggle").textContent = "Enable Camera";
+  $("cam-toggle").className = "primary sm";
+  $("cam-inspect").disabled = true;
+  $("cam-res").textContent = "--";
+  $("cam-sync").textContent = "NO FRAME";
+  updateFeedsStrip();
+  apiPost("/api/vision/frame", { kind: "camera", active: false, data: "" }).catch(() => {});
+}
+
+async function startCamera() {
+  try {
+    const devId = $("cam-select").value;
+    const constraints = { video: devId ? { deviceId: { exact: devId }, width: { ideal: 1280 }, height: { ideal: 720 } } : { width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false };
+    camStream = await navigator.mediaDevices.getUserMedia(constraints);
+    const v = $("cam-video");
+    v.srcObject = camStream;
+    v.onloadedmetadata = () => {
+      $("cam-res").textContent = `${v.videoWidth}×${v.videoHeight}`;
+      pushFrame("camera");
+    };
+    $("cam-vp").classList.add("active");
+    $("cam-standby").hidden = true;
+    $("cam-badge").textContent = "LIVE";
+    $("cam-badge").classList.add("on");
+    $("cam-toggle").textContent = "Disable Camera";
+    $("cam-toggle").className = "live-on sm";
+    $("cam-inspect").disabled = false;
+    updateFeedsStrip();
+    populateCameras();
+    camTimer = setInterval(() => pushFrame("camera"), 2000);
+  } catch (err) {
+    alert(`Could not access camera: ${err.message}`);
+  }
+}
+
+async function stopScreen() {
+  if (scrTimer) { clearInterval(scrTimer); scrTimer = null; }
+  if (scrStream) { scrStream.getTracks().forEach((t) => t.stop()); scrStream = null; }
+  $("scr-video").srcObject = null;
+  $("scr-vp").classList.remove("active");
+  $("scr-standby").hidden = false;
+  $("scr-badge").textContent = "OFFLINE";
+  $("scr-badge").classList.remove("on");
+  $("scr-toggle").textContent = "Share Screen";
+  $("scr-toggle").className = "primary sm";
+  $("scr-inspect").disabled = true;
+  $("scr-res").textContent = "--";
+  $("scr-sync").textContent = "NO FRAME";
+  updateFeedsStrip();
+  apiPost("/api/vision/frame", { kind: "screen", active: false, data: "" }).catch(() => {});
+}
+
+async function startScreen() {
+  try {
+    scrStream = await navigator.mediaDevices.getDisplayMedia({ video: { frameRate: { ideal: 15, max: 30 } }, audio: false });
+    const track = scrStream.getVideoTracks()[0];
+    if (track) track.addEventListener("ended", () => stopScreen());
+    const v = $("scr-video");
+    v.srcObject = scrStream;
+    v.onloadedmetadata = () => {
+      $("scr-res").textContent = `${v.videoWidth}×${v.videoHeight}`;
+      pushFrame("screen");
+    };
+    $("scr-vp").classList.add("active");
+    $("scr-standby").hidden = true;
+    $("scr-badge").textContent = "LIVE";
+    $("scr-badge").classList.add("on");
+    $("scr-toggle").textContent = "Stop Share";
+    $("scr-toggle").className = "live-on sm";
+    $("scr-inspect").disabled = false;
+    updateFeedsStrip();
+    scrTimer = setInterval(() => pushFrame("screen"), 2000);
+  } catch (err) {
+    if (err.name !== "NotAllowedError") alert(`Could not share screen: ${err.message}`);
+  }
+}
+
+$("cam-toggle").addEventListener("click", () => (camStream ? stopCamera() : startCamera()));
+$("cam-select").addEventListener("change", () => { if (camStream) { stopCamera().then(startCamera); } });
+$("scr-toggle").addEventListener("click", () => (scrStream ? stopScreen() : startScreen()));
+
+$("cam-inspect").addEventListener("click", async () => {
+  flashViewport("cam-flash");
+  await pushFrame("camera");
+  await apiPost("/api/vision/turn", { text: "Look at my camera feed right now and briefly tell me what you see.", attach: ["camera"], speak: true });
+});
+$("scr-inspect").addEventListener("click", async () => {
+  flashViewport("scr-flash");
+  await pushFrame("screen");
+  await apiPost("/api/vision/turn", { text: "Look at my screen view right now and briefly tell me what's on it.", attach: ["screen"], speak: true });
+});
+populateCameras();
+
+/* ==================== VISION VOICE SSE & CONTROLS ==================== */
+let visionLog = [];
+let activeReply = null;
+let visionMode = "smart";
+
+function renderVisionState(st, hf, wake, barge) {
+  coreState = st || "standby";
+  if (typeof hf === "boolean") handsfreeOn = hf;
+  if (typeof wake === "boolean") wakeArmedOn = wake;
+  if (typeof barge === "boolean") bargeInOn = barge;
+  const nice = {
+    standby: "STANDBY",
+    wake_armed: "WAKE ARMED",
+    listening: "LISTENING",
+    transcribing: "TRANSCRIBING",
+    thinking: "THINKING",
+    speaking: "SPEAKING",
+  }[coreState] || coreState.toUpperCase();
+  $("core-state-lbl").textContent = nice;
+  $("core-sub-lbl").textContent = handsfreeOn
+    ? 'SAY "SEE YA" TO STOP'
+    : wakeArmedOn
+      ? 'SAY "HEY BRO"'
+      : "PUSH TO TALK";
+  $("t-state").textContent = nice;
+  $("t-state").className = "v " + (coreState === "listening" || coreState === "speaking" ? "ok" : (coreState === "standby" || coreState === "wake_armed") ? "cyan" : "warn");
+  $("mic-badge").textContent = coreState === "listening"
+    ? "MIC LIVE"
+    : handsfreeOn
+      ? "HANDS-FREE"
+      : wakeArmedOn
+        ? 'ARMED · "HEY BRO"'
+        : "MIC IDLE";
+  $("mic-badge").classList.toggle("on", coreState === "listening" || handsfreeOn || wakeArmedOn);
+
+  const hfBtn = $("btn-handsfree");
+  hfBtn.textContent = handsfreeOn ? '● Stop Hands-Free ("See ya")' : '● Start Hands-Free ("Hey bro")';
+  hfBtn.className = handsfreeOn ? "live-on full" : "primary full";
+
+  const wBtn = $("btn-wake");
+  wBtn.textContent = wakeArmedOn ? "Wake: ON" : "Wake: OFF";
+  wBtn.className = wakeArmedOn ? "sm live-on" : "sm ghost";
+
+  const bBtn = $("btn-barge");
+  bBtn.textContent = bargeInOn ? "Barge-In: ON" : "Barge-In: OFF";
+  bBtn.className = bargeInOn ? "sm primary" : "sm ghost";
+}
+
+function renderVisionLog() {
+  const box = $("vision-log");
+  const all = activeReply ? [...visionLog, { ...activeReply, _streaming: true }] : visionLog;
+  if (!all.length) {
+    box.innerHTML = `<div class="empty">Say <b>"Hey bro"</b> to start hands-free voice (and <b>"see ya"</b> to stop), press Space, or type below.</div>`;
+    return;
+  }
+  box.innerHTML = all.map((m) => {
+    if (m.role === "system") {
+      return `<div class="turn-item system">
+        <div class="turn-meta"><span class="who" style="color:var(--warn)">SYSTEM</span><span>${esc(fmtWhen(m.at || Date.now() / 1000))}</span></div>
+        <div class="turn-text">${esc(m.text)}</div>
+      </div>`;
+    }
+    const isUser = m.role === "user";
+    const badges = (m.attached || []).map((b) => `<span class="vbadge">${b === "camera" ? "◎ CAMERA" : "▣ SCREEN"}</span>`).join("");
+    const metrics = [];
+    if (m.stt_sec != null) metrics.push(`STT ${m.stt_sec}s`);
+    if (m.first_sec != null) metrics.push(`1st word ${m.first_sec}s`);
+    return `<div class="turn-item ${isUser ? "user" : "assistant"}${m._streaming ? " streaming" : ""}">
+      <div class="turn-meta">
+        <span class="who">${isUser ? "YOU" : "PIXELBRO"}</span>
+        <span>${esc(fmtWhen(m.at || Date.now() / 1000))}</span>
+        ${badges}
+        ${metrics.length ? `<span>${esc(metrics.join(" · "))}</span>` : ""}
+      </div>
+      <div class="turn-text">${esc(m.text || (m._streaming ? "…" : ""))}</div>
+    </div>`;
+  }).join("");
+  box.scrollTop = box.scrollHeight;
+}
+
+let sttDeviceLabel = "AUTO";
+function updateVoiceStrip() {
+  const dev = sttDeviceLabel ? ` · ${sttDeviceLabel.toUpperCase()}` : "";
+  $("t-voice").textContent = `${$("voice-select").value} · ${Number($("speed-range").value).toFixed(2)}x${dev}`;
+}
+
+function applyVisionInfo(ev) {
+  if (ev.error) {
+    $("voice-error-text").textContent = ev.error;
+    $("voice-error").hidden = false;
+  } else if (ev.available !== false) {
+    $("voice-error").hidden = true;
+  }
+  if (typeof ev.paired === "boolean") {
+    $("pair-banner").hidden = ev.paired || ev.available === false;
+  }
+  if (ev.server_url) $("pair-server").value = ev.server_url;
+  if (ev.voice) $("voice-select").value = ev.voice;
+  if (ev.speed != null) {
+    $("speed-range").value = String(ev.speed);
+    $("speed-val").textContent = `${Number(ev.speed).toFixed(2)}x`;
+  }
+  if (ev.context_ref) $("chat-ref-select").value = ev.context_ref;
+  if (ev.stt_device) sttDeviceLabel = String(ev.stt_device);
+  if (ev.vision_mode) {
+    visionMode = ev.vision_mode;
+    $("vision-mode-pills").querySelectorAll("button").forEach((b) => b.classList.toggle("on", b.dataset.mode === visionMode));
+  }
+  updateVoiceStrip();
+}
+
+function resyncActiveFeeds() {
+  if (camStream) pushFrame("camera", true);
+  if (scrStream) pushFrame("screen", true);
+}
+
+function connectVisionEvents() {
+  const es = new EventSource("/api/vision/events");
+  es.onmessage = (msg) => {
+    let ev;
+    try { ev = JSON.parse(msg.data); } catch (_) { return; }
+    if (ev.type === "snapshot") {
+      applyVisionInfo(ev);
+      renderVisionState(ev.state, ev.handsfree, ev.wake_armed, ev.barge_in);
+      visionLog = ev.log || [];
+      activeReply = ev.active_reply || null;
+      renderVisionLog();
+      resyncActiveFeeds();
+    } else if (ev.type === "ready") {
+      applyVisionInfo({ ...ev, available: true });
+      renderVisionState(coreState, handsfreeOn, ev.wake_armed, ev.barge_in);
+      resyncActiveFeeds();
+    } else if (ev.type === "state") {
+      if (ev.stt_device) { sttDeviceLabel = String(ev.stt_device); updateVoiceStrip(); }
+      renderVisionState(ev.state, ev.handsfree, ev.wake_armed, ev.barge_in);
+    } else if (ev.type === "wake_event") {
+      const k = ev.event || "", p = ev.phrase || "";
+      const note = k === "wake" ? `Wake word heard ("${p}") — hands-free active`
+        : k === "sleep" ? `Sleep phrase heard ("${p}") — hands-free stopped`
+        : k === "barge_in" ? "Voice barge-in — interrupted reply" : p;
+      if (note) {
+        visionLog.push({ role: "system", text: note, at: Date.now() / 1000, attached: [] });
+        if (visionLog.length > 60) visionLog.shift();
+        renderVisionLog();
+      }
+    } else if (ev.type === "transcript") {
+      visionLog.push({ role: "user", text: ev.text, at: Date.now() / 1000, stt_sec: ev.stt_sec, attached: ev.attached || [] });
+      if (visionLog.length > 60) visionLog.shift();
+      activeReply = { role: "assistant", text: "", at: Date.now() / 1000, first_sec: null, attached: ev.attached || [] };
+      renderVisionLog();
+    } else if (ev.type === "reply_chunk") {
+      if (!activeReply) activeReply = { role: "assistant", text: ev.text, at: Date.now() / 1000, first_sec: ev.first_sec, attached: [] };
+      else {
+        activeReply.text = (activeReply.text + " " + ev.text).trim();
+        if (activeReply.first_sec == null) activeReply.first_sec = ev.first_sec;
+      }
+      renderVisionLog();
+    } else if (ev.type === "reply_done") {
+      if (activeReply) {
+        if (!activeReply.text && ev.text) activeReply.text = ev.text;
+        if (activeReply.text) visionLog.push(activeReply);
+        activeReply = null;
+      } else if (ev.text) {
+        visionLog.push({ role: "assistant", text: ev.text, at: Date.now() / 1000, attached: ev.attached || [] });
+      }
+      renderVisionLog();
+    } else if (ev.type === "paired") {
+      $("pair-status").textContent = ev.ok ? "Paired!" : (ev.detail || "Failed");
+      if (ev.ok) $("pair-banner").hidden = true;
+    } else if (ev.type === "error" || ev.type === "fatal") {
+      $("voice-error-text").textContent = ev.detail || "Voice error";
+      $("voice-error").hidden = false;
+    }
+  };
+  es.onerror = () => {
+    es.close();
+    setTimeout(connectVisionEvents, 3000);
+  };
+}
+connectVisionEvents();
+
+$("btn-handsfree").addEventListener("click", async () => {
+  try {
+    if (!handsfreeOn) await ensureMicVisualizer();
+    await apiPost("/api/vision/handsfree", { enabled: !handsfreeOn });
+  } catch (err) { alert(err.message); }
+});
+
+async function triggerPtt() {
+  try {
+    await ensureMicVisualizer();
+    if (camStream) await pushFrame("camera");
+    if (scrStream) await pushFrame("screen");
+    await apiPost("/api/vision/listen");
+  } catch (err) { alert(err.message); }
+}
+$("btn-ptt").addEventListener("click", triggerPtt);
+$("btn-mute-tts").addEventListener("click", () => apiPost("/api/vision/stop-speaking").catch(() => {}));
+$("btn-wake").addEventListener("click", async () => {
+  try {
+    if (!wakeArmedOn) await ensureMicVisualizer();
+    await apiPost("/api/vision/wake", { enabled: !wakeArmedOn });
+  } catch (err) { alert(err.message); }
+});
+$("btn-barge").addEventListener("click", async () => {
+  try { await apiPost("/api/vision/barge-in", { enabled: !bargeInOn }); } catch (err) { alert(err.message); }
+});
+$("btn-dismiss-err").addEventListener("click", () => { $("voice-error").hidden = true; });
+$("btn-restart-voice").addEventListener("click", async (e) => {
+  e.target.disabled = true;
+  try { await apiPost("/api/vision/restart"); $("voice-error").hidden = true; } catch (err) { alert(err.message); }
+  e.target.disabled = false;
+});
+
+$("vision-mode-pills").addEventListener("click", async (e) => {
+  const btn = e.target.closest("button[data-mode]");
+  if (!btn) return;
+  visionMode = btn.dataset.mode;
+  $("vision-mode-pills").querySelectorAll("button").forEach((b) => b.classList.toggle("on", b === btn));
+  await apiPost("/api/vision/settings", { vision_mode: visionMode }).catch(() => {});
+});
+
+$("voice-select").addEventListener("change", () => {
+  const voice = $("voice-select").value;
+  updateVoiceStrip();
+  apiPost("/api/vision/settings", { voice }).catch(() => {});
+});
+$("speed-range").addEventListener("input", () => {
+  $("speed-val").textContent = `${Number($("speed-range").value).toFixed(2)}x`;
+  updateVoiceStrip();
+});
+$("speed-range").addEventListener("change", () => {
+  apiPost("/api/vision/settings", { speed: Number($("speed-range").value) }).catch(() => {});
+});
+$("chat-ref-select").addEventListener("change", () => {
+  apiPost("/api/vision/settings", { context_ref: $("chat-ref-select").value }).catch(() => {});
+});
+$("pair-btn").addEventListener("click", async () => {
+  const code = $("pair-code").value.trim(), server_url = $("pair-server").value.trim();
+  if (!code) return;
+  $("pair-status").textContent = "Pairing…";
+  try { await apiPost("/api/vision/pair", { code, server_url }); } catch (err) { $("pair-status").textContent = err.message; }
+});
+$("clear-log").addEventListener("click", async () => {
+  visionLog = []; activeReply = null; renderVisionLog();
+  await apiPost("/api/vision/log/clear").catch(() => {});
+});
+$("cmd-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const inp = $("cmd-input");
+  const text = inp.value.trim();
+  if (!text) return;
+  inp.value = "";
+  if (camStream) await pushFrame("camera", true);
+  if (scrStream) await pushFrame("screen", true);
+  try { await apiPost("/api/vision/turn", { text, speak: true }); } catch (err) { alert(err.message); }
+});
+
+window.addEventListener("keydown", (e) => {
+  if (e.code === "Space" && !e.repeat && activeTab === "vision" && !/INPUT|TEXTAREA|SELECT|BUTTON|A/.test((document.activeElement || {}).tagName || "")) {
+    e.preventDefault();
+    triggerPtt();
+  }
+});
+
+/* ==================== GPU HELPER DASHBOARD (PRESERVED) ==================== */
+const HIST = 60;
+const series = { gpu: [], cpu: [], ram: [], server: { cpu: [], mem: [] }, mac: { cpu: [], mem: [] } };
+let lastState = null, failures = 0, stopping = false, sampling = true, pageCode = null;
+const push = (arr, v) => { if (v === null || !sampling) return; arr.push(v); if (arr.length > HIST) arr.shift(); };
+const KIND = { image: "Image", song: "Song", music: "Song", text: "Text answer" };
+const STATUS = { done: "Done", failed: "Failed", running: "Running", queued: "Waiting", cancelled: "Cancelled", interrupted: "Interrupted" };
+
+const R = 42, CIRC = 2 * Math.PI * R;
+function ring(id, pct, color, big, unit, cap, detail) {
+  const el = $(id);
+  if (!el.firstChild) {
+    el.innerHTML = `<svg viewBox="0 0 100 100" role="img"><circle class="track" cx="50" cy="50" r="${R}" fill="none" stroke-width="9"/>
+      <circle class="val" cx="50" cy="50" r="${R}" fill="none" stroke-width="9" stroke-dasharray="${CIRC}" stroke-dashoffset="${CIRC}"
+        transform="rotate(-90 50 50)"/><text class="n" x="50" y="53" text-anchor="middle"></text><text class="u" x="50" y="68" text-anchor="middle"></text></svg>
+      <div class="cap"><span></span><small></small></div>`;
+  }
+  const p = pct === null ? 0 : Math.max(0, Math.min(100, pct));
+  const val = el.querySelector(".val");
+  val.style.stroke = color;
+  val.style.strokeDashoffset = String(CIRC * (1 - p / 100));
+  el.querySelector("text.n").textContent = big;
+  el.querySelector("text.u").textContent = unit;
+  el.querySelector(".cap span").textContent = cap;
+  el.querySelector(".cap small").textContent = detail || "\u00a0";
+}
+
+function chart(canvas, lines) {
+  if (!canvas || !canvas.clientWidth) return;
+  const ctx = canvas.getContext("2d");
+  const w = canvas.width = Math.max(1, canvas.clientWidth * devicePixelRatio);
+  const h = canvas.height = Math.max(1, canvas.clientHeight * devicePixelRatio);
+  ctx.clearRect(0, 0, w, h);
+  ctx.strokeStyle = css("--line-soft"); ctx.lineWidth = 1;
+  for (const f of [0.25, 0.5, 0.75]) { ctx.beginPath(); ctx.moveTo(0, Math.round(h * f) + 0.5); ctx.lineTo(w, Math.round(h * f) + 0.5); ctx.stroke(); }
+  const step = w / (HIST - 1);
+  for (const [data, color] of lines) {
+    if (data.length < 2) continue;
+    const pts = data.map((v, i) => [w - (data.length - 1 - i) * step, h - (Math.min(100, v) / 100) * (h - 4) - 2]);
+    ctx.beginPath(); pts.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)));
+    ctx.strokeStyle = color; ctx.lineWidth = 2 * devicePixelRatio; ctx.lineJoin = "round"; ctx.stroke();
+    ctx.lineTo(pts[pts.length - 1][0], h); ctx.lineTo(pts[0][0], h); ctx.closePath();
+    const g = ctx.createLinearGradient(0, 0, 0, h); g.addColorStop(0, color + "40"); g.addColorStop(1, color + "00");
+    ctx.fillStyle = g; ctx.fill();
+  }
+}
+
+function renderPc(st) {
+  const h = st.health, g = h.gpu || {}, sys = h.system || {};
+  $("name").textContent = h.name || "Legion";
+  $("pc-title").textContent = h.name || "Legion";
+  $("subline").textContent = `Vision Module v${h.version}${sys.host ? ` · ${sys.host}` : ""} · port ${st.port}`;
+  $("pc-hw").textContent = [g.name, sys.cpu, sys.os].filter(Boolean).join(" · ") || "--";
+
+  const gpu = num(g.util_percent), cpu = num(sys.cpu_percent);
+  const vt = num(g.vram_total_gb), vf = num(g.vram_free_gb), vu = vt && vf !== null ? Math.max(0, vt - vf) : null;
+  const rt = num(sys.ram_total_gb), ru = num(sys.ram_used_gb);
+  const ramPct = rt && ru !== null ? (ru / rt) * 100 : null;
+  push(series.gpu, gpu); push(series.cpu, cpu); push(series.ram, ramPct);
+
+  // Compact HUD telemetry strip — shows live background GPU Helper state while on Vision HUD
+  const temp = num(g.temp_c) !== null ? ` · ${Math.round(g.temp_c)}°C` : "";
+  const pctStr = gpu !== null ? `${Math.round(gpu)}%${temp}` : "--";
+  const gpuEl = $("t-gpu");
+  if (h.paused) {
+    gpuEl.textContent = `PAUSED · ${pctStr}`;
+    gpuEl.className = "v";
+  } else if (h.busy) {
+    gpuEl.textContent = `${h.busy.label || "WORKING"} · ${pctStr}`;
+    gpuEl.className = "v warn";
+  } else {
+    gpuEl.textContent = `ACTIVE · ${pctStr}`;
+    gpuEl.className = "v ok";
+  }
+  $("t-vram").textContent = vu !== null && vt ? `${vu.toFixed(1)} / ${vt} GB` : "--";
+
+  if (activeTab !== "gpu") return;
+  ring("r-gpu", gpu, hex("--gpu"), gpu === null ? "--" : Math.round(gpu), "%", "GPU",
+    [num(g.temp_c) !== null ? `${Math.round(g.temp_c)}°C` : "", num(g.power_w) !== null ? `${Math.round(g.power_w)} W` : ""].filter(Boolean).join(" · "));
+  ring("r-vram", vu !== null && vt ? (vu / vt) * 100 : null, hex("--gpu"), vu === null ? "--" : vu.toFixed(1), "GB", "Video memory", vt ? `of ${vt} GB` : "");
+  ring("r-cpu", cpu, hex("--cpu"), cpu === null ? "--" : Math.round(cpu), "%", "CPU", sys.threads ? `${sys.threads} threads` : "");
+  ring("r-ram", ramPct, hex("--mem"), ru === null ? "--" : ru, "GB", "RAM", rt ? `of ${rt} GB` : "");
+  chart($("pc-chart"), [[series.ram, hex("--mem")], [series.cpu, hex("--cpu")], [series.gpu, hex("--gpu")]]);
+
+  const facts = [];
+  if (g.driver) facts.push(`Driver <b>${esc(g.driver)}</b>`);
+  if (num(g.power_limit_w)) facts.push(`Power limit <b>${Math.round(g.power_limit_w)} W</b>`);
+  if (g.backend) facts.push(`Backend <b>${esc(String(g.backend).toUpperCase())}</b>`);
+  $("pc-facts").innerHTML = facts.map((f) => `<span>${f}</span>`).join("");
+}
+
+const HOSTS = {
+  server: { tag: "SERVER", cls: "tag-srv", color: "--srv", title: "Server", noun: "The server", what: "PixelBro's server: it runs the brain and hands out the jobs." },
+  mac:    { tag: "MAC", cls: "tag-mac", color: "--mac", title: "Mac", noun: "The Mac", what: "The Mac node: it runs chat, vision reading and video." },
+};
+
+function hostCard(role) {
+  const card = $(`${role}-card`), H = HOSTS[role];
+  if (!card.firstChild) {
+    card.innerHTML = `<div class="card-head"><span class="machine-tag ${H.cls}">${H.tag}</span>
+        <h2 id="${role}-title">${H.title}</h2><span class="sub" id="${role}-hw">--</span></div>
+      <div class="rings"><div class="ring" id="r-${role}-cpu"></div><div class="ring" id="r-${role}-mem"></div><div class="ring" id="r-${role}-third"></div></div>
+      <div class="chart"><div class="chart-head"><span class="label">Last 2 minutes</span>
+        <span class="legend"><i style="background:var(${H.color})"></i>CPU</span>
+        <span class="legend"><i style="background:var(--mem)"></i>Memory</span></div>
+        <canvas id="${role}-chart"></canvas></div>
+      <div class="facts" id="${role}-facts"></div>
+      <div class="stale"><div><div class="label">${H.title}</div><b id="${role}-stale-title">Waiting for PixelBro…</b>
+        <p id="${role}-stale-text">${H.what}</p></div></div>`;
+  }
+  return card;
+}
+
+function renderHost(role, m) {
+  const card = hostCard(role), H = HOSTS[role];
+  const fresh = !!m && m.online && num(m.age_sec) !== null && m.age_sec <= 15;
+  card.classList.toggle("waiting", !fresh);
+  if (!m) return;
+  $(`${role}-title`).textContent = m.name || H.title;
+  $(`${role}-hw`).textContent = [m.chip, m.cores ? `${m.cores} cores` : "", m.ram_total_gb ? `${m.ram_total_gb} GB memory` : "", m.os].filter(Boolean).join(" · ") || "--";
+  if (!m.online) { $(`${role}-stale-title`).textContent = `${H.noun} is offline`; return; }
+  if (!fresh) { $(`${role}-stale-title`).textContent = "PixelBro has gone quiet"; return; }
+  const s = series[role];
+  const cpu = num(m.cpu_percent), mt = num(m.ram_total_gb), mu = num(m.ram_used_gb);
+  const memPct = mt && mu !== null ? (mu / mt) * 100 : null;
+  push(s.cpu, cpu); push(s.mem, memPct);
+  if (activeTab !== "gpu") return;
+  ring(`r-${role}-cpu`, cpu, hex(H.color), cpu === null ? "--" : Math.round(cpu), "%", "CPU", m.cores ? `${m.cores} cores` : "");
+  ring(`r-${role}-mem`, memPct, hex("--mem"), mu === null ? "--" : mu, "GB", "Memory", mt ? `of ${mt} GB` : "");
+  const models = num(m.models_gb), load = num(m.load1);
+  if (models !== null && role === "mac") {
+    ring(`r-${role}-third`, mt ? (models / mt) * 100 : null, hex("--gpu"), models.toFixed(1), "GB", "AI models", "loaded in memory");
+  } else {
+    ring(`r-${role}-third`, load !== null && m.cores ? (load / m.cores) * 100 : null, hex("--warn"), load === null ? "--" : load.toFixed(1), "load", "Load average", "last minute");
+  }
+  chart($(`${role}-chart`), [[s.mem, hex("--mem")], [s.cpu, hex(H.color)]]);
+  const facts = role === "server" ? [`Runs <b>PixelBro's brain</b>`] : [`Doing <b>${esc(m.activity || "nothing heavy")}</b>`];
+  if ((m.slots || []).length) facts.push(`Active <b>${esc(m.slots.join(", "))}</b>`);
+  $(`${role}-facts`).innerHTML = facts.map((f) => `<span>${f}</span>`).join("");
+}
+
+function renderMachines(st) {
+  const list = st.machines || [];
+  const by = { server: list.find((m) => m.role === "server"), mac: list.find((m) => m.role === "mac") };
+  const age = list.length ? num(list[0].age_sec) : null, fresh = age !== null && age <= 15;
+  $("link").className = `pill link${fresh ? " on" : ""}`;
+  $("link-text").textContent = !list.length ? "Brain: standby" : fresh ? `Brain linked · ${age}s` : `Brain quiet · ${fmtDur(age)}`;
+  const noServer = list.length > 0 && !by.server;
+  $("server-card").hidden = noServer;
+  $("machines").classList.toggle("one", noServer);
+  renderHost("server", by.server);
+  renderHost("mac", by.mac);
+}
+
+function renderNow(st) {
+  const h = st.health;
+  const state = h.paused ? "paused" : h.busy ? "working" : "ready";
+  $("state").className = `pill ${state}`;
+  $("state-text").textContent = { paused: "PAUSED", working: "WORKING", ready: "READY" }[state];
+  $("pause").textContent = h.paused ? "Resume GPU" : "Pause GPU";
+  $("now-card").classList.toggle("busy", !!h.busy);
+  const running = (st.history || []).find((j) => j.status === "running");
+  $("now").textContent = h.paused ? "Paused: PixelBro's other machines do every job" : h.busy
+    ? `${h.busy.label}${running ? ` · ${KIND[running.kind] || running.kind}, ${fmtDur(st.now - running.started_at)}` : ""}${h.waiting ? ` · ${h.waiting} waiting` : ""}`
+    : "Idle, waiting for jobs from PixelBro";
+  $("uptime").textContent = fmtDur(h.uptime_sec);
+  const chips = [];
+  const img = h.image || {}, mus = h.music || {}, ol = h.ollama || {};
+  if (img.model) chips.push(`<span class="chip gpu">${esc(img.model.split("/").pop())} · ${img.cpu_offload ? "offloaded" : "in VRAM"}</span>`);
+  if (mus.running) chips.push(`<span class="chip gpu">ACE-Step music engine</span>`);
+  (ol.loaded || []).forEach((m) => chips.push(`<span class="chip gpu">${esc(m)} · Ollama</span>`));
+  const dl = (h.update || {}).models || {};
+  if (dl.state === "downloading") chips.push(`<span class="chip warn">Downloading ${esc(dl.current)}</span>`);
+  $("holding").innerHTML = chips.length ? chips.join("") : `<span class="chip">Nothing loaded: the GPU is free</span>`;
+}
+
+function renderEngines(st) {
+  const h = st.health, img = h.image || {}, mus = h.music || {}, ol = h.ollama || {}, up = h.update || {}, dl = up.models || {};
+  const e = (state, name, text) => `<div class="engine"><span class="dot ${state}"></span><span><b>${esc(name)}</b> ${esc(text)}</span></div>`;
+  $("engines").innerHTML = [
+    e(img.ready ? "on" : "off", "Images", img.ready ? (img.models || []).map((m) => m.split("/").pop()).join(", ") || "ready" : "not installed"),
+    e(img.controlnet ? "on" : "mid", "Edits", img.controlnet ? "ControlNet ready" : "basic (no ControlNet)"),
+    e(mus.ready ? "on" : "off", "Songs", mus.ready ? `ACE-Step${mus.lm ? ` · ${mus.lm}` : ""}` : "not installed"),
+    e(ol.ready ? "on" : "off", "Text", ol.ready ? `${(ol.models || []).length} Ollama models` : "Ollama not running"),
+    e(up.key ? "on" : "mid", "Updates", up.key ? `signed · build ${up.build || "manual"}` : "no key yet"),
+    e(dl.state === "failed" ? "off" : dl.state === "downloading" ? "mid" : "on", "Models",
+      dl.state === "downloading" ? `getting ${dl.current}` : dl.state === "failed" ? "a download failed" : "all present"),
+  ].join("");
+  const t = st.totals || {}, bk = t.by_kind || {};
+  $("totals").innerHTML = [["Images", bk.image || 0], ["Songs", (bk.song || 0) + (bk.music || 0)], ["Text", bk.text || 0],
+    ["GPU time", fmtShort(t.busy_sec)], ["Failed", t.failed || 0]]
+    .map(([k, v]) => `<div class="total"><b>${esc(v)}</b><span>${esc(k)}</span></div>`).join("");
+}
+
+function renderHistory(st) {
+  const rows = (st.history || []).map((j) => {
+    const waited = j.started_at ? j.started_at - j.queued_at : st.now - j.queued_at;
+    const took = j.started_at ? (j.finished_at || st.now) - j.started_at : null;
+    return `<tr>
+      <td class="num">${esc(fmtWhen(j.queued_at))}</td>
+      <td class="kind">${esc(KIND[j.kind] || j.kind)}</td>
+      <td class="hide-sm">${esc(j.detail)}${j.error ? `<div class="err">${esc(j.error)}</div>` : ""}</td>
+      <td class="hide-sm num">${esc(j.source)}</td>
+      <td class="num">${esc(fmtDur(waited))}</td>
+      <td class="num">${took === null ? "--" : esc(fmtDur(took))}</td>
+      <td><span class="st ${esc(j.status)}">${esc(STATUS[j.status] || j.status)}</span></td>
+    </tr>`;
+  });
+  $("history").innerHTML = rows.length ? rows.join("") : `<tr><td colspan="7" class="empty">No jobs yet.</td></tr>`;
+}
+
+function renderGpu(st) {
+  renderPc(st); renderMachines(st); renderNow(st);
+  if (activeTab === "gpu") { renderEngines(st); renderHistory(st); }
+}
+
+async function poll() {
+  try {
+    const r = await fetch("/api/state", { cache: "no-store" });
+    if (!r.ok) throw new Error(r.status);
+    lastState = await r.json();
+    failures = 0;
+    const code = (lastState.health.update || {}).code_hash || null;
+    if (pageCode === null) pageCode = code;
+    else if (code && code !== pageCode) {
+      $("subline").textContent = "Updated: loading new version…";
+      location.reload();
+      return;
+    }
+    renderGpu(lastState);
+  } catch (_) {
+    failures += 1;
+    if (stopping || failures >= 3) {
+      $("state").className = "pill offline"; $("state-text").textContent = "STOPPED";
+      if (stopping) $("stopped").classList.add("show");
+      else $("subline").textContent = "Not answering: the worker may be stopped.";
+    }
+  }
+  setTimeout(poll, 2000);
+}
+
+$("pause").addEventListener("click", async (e) => {
+  const paused = lastState && lastState.health.paused;
+  e.target.disabled = true;
+  try { await apiPost(paused ? "/api/resume" : "/api/pause"); } catch (err) { alert(`Couldn't: ${err.message}`); }
+  e.target.disabled = false;
+});
+$("stop").addEventListener("click", async (e) => {
+  const busy = lastState && lastState.health.busy;
+  if (!confirm(busy ? "A job is running. Stop anyway?" : "Stop the Legion Vision Module & GPU worker?")) return;
+  e.target.disabled = true;
+  stopping = true;
+  try { await apiPost("/api/stop"); e.target.textContent = "Stopping…"; } catch (err) { stopping = false; e.target.disabled = false; alert(err.message); }
+});
+$("clear-history").addEventListener("click", async () => {
+  if (!confirm("Clear the job history?")) return;
+  try { await apiPost("/api/history/clear"); } catch (err) { alert(err.message); }
+});
+addEventListener("resize", () => { if (!lastState || activeTab !== "gpu") return; sampling = false; renderGpu(lastState); sampling = true; });
+poll();
+</script>
+</body>
+</html>

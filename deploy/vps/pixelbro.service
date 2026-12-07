@@ -1,0 +1,36 @@
+[Unit]
+Description=PixelBro brain (web app, database, orchestrator; models run on the Mac node and the Legion)
+After=network-online.target tailscaled.service
+Wants=network-online.target tailscaled.service
+
+[Service]
+Type=simple
+User=pixelbro
+Group=pixelbro
+WorkingDirectory=/opt/pixelbro
+Environment=PIXELBRO_ROLE=brain
+Environment=PIXELBRO_SUPERVISED=1
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/opt/pixelbro/.venv/bin/python -m backend.serve
+# A Restart from the app (or a network change) ends the process on purpose: systemd starts it again
+Restart=always
+RestartSec=1
+TimeoutStopSec=20
+# Ports 80, 443 and 6969 without running as root
+AmbientCapabilities=CAP_NET_BIND_SERVICE
+CapabilityBoundingSet=CAP_NET_BIND_SERVICE
+NoNewPrivileges=true
+# Hardening: the service sees only its own folder as writable
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/pixelbro
+PrivateTmp=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

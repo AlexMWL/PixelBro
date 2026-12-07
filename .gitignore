@@ -1,0 +1,110 @@
+# ==============================================================================
+# PixelBro / J.A.R.V.I.S. — Strict Security & Runtime Exclusions
+# Live secrets, databases, and state live OUTSIDE this repository:
+#   macOS: ~/Library/Application Support/PixelBro/
+#   Linux: ~/.config/pixelbro/ (or /opt/pixelbro on VPS, never pushed to git)
+# ==============================================================================
+
+# --- Databases & SQLite state (NEVER commit) ---
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+*.sqlite
+*.sqlite3
+pixelbro_data.db*
+jarvis_data.db*
+
+# --- Secrets, keys, certificates, credentials (NEVER commit) ---
+certs/
+*.key
+*.pem
+*.crt
+*.cer
+*.csr
+*.p8
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.pass
+*.token
+*.secret
+deploy.env
+.env
+.env.*
+!.env.example
+host_link.json
+host_access.json
+host_sessions.json
+host_unlock.json
+node.json
+pairing.txt
+# Public verification keys (*.pub) are intentionally allowed (e.g. update_key.pub)
+
+# --- Backups, logs, runtime data & user content (NEVER commit) ---
+backups/
+.code_backups/
+logs/
+*.log
+cache/
+library/
+studio/
+play/
+app_packages/
+models/
+static/generated/
+static/generated_audio/
+static/generated_video/
+static/generated_ai/
+legion_test_picture.png
+**/security-audit*.md
+
+# --- Large third-party model runtimes & caches (Mac node local) ---
+vendor/
+*.safetensors
+*.gguf
+*.ckpt
+*.pt
+*.pth
+*.bin
+*.onnx
+
+# --- Python environments & bytecode ---
+.venv/
+.certbot-venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# --- Mobile build artifacts, local SDK paths & compiled binaries ---
+Android/.gradle/
+Android/.kotlin/
+Android/build/
+Android/app/build/
+Android/local.properties
+Android/PixelBro.apk
+android_app/release/
+ios_app/release/
+*.apk
+*.aab
+*.ipa
+*.dSYM/
+*.dSYM
+**/xcuserdata/
+*.xcuserstate
+DerivedData/
+
+# --- OS, cloud sync & supervisor marker files ---
+.DS_Store
+._*
+.Spotlight-V100
+.Trashes
+.tmp.*
+.pixelbro_poweroff
+.jarvis_poweroff
+Thumbs.db

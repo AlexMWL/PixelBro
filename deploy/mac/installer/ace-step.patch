@@ -1,0 +1,116 @@
+diff --git a/acestep/core/generation/handler/init_service_loader.py b/acestep/core/generation/handler/init_service_loader.py
+index 040c5ce..915f535 100644
+--- a/acestep/core/generation/handler/init_service_loader.py
++++ b/acestep/core/generation/handler/init_service_loader.py
+@@ -194,7 +194,22 @@ class InitServiceLoaderMixin(InitServiceLoaderComponentsMixin):
+         self._sync_alignment_config()
+         self._apply_cuda_bool_argsort_workaround()
+ 
+-        if not self.offload_to_cpu:
++        # PixelBro patch: with ACESTEP_MLX_DIT_RELEASE_TORCH=1 on Apple Silicon the DiT decoder runs in MLX only, so its
++        # PyTorch weights stay in ordinary memory (converted to MLX, then freed in _init_mlx_dit) instead of going
++        # to MPS, whose allocator can't hand the space back afterwards (measured: freeing it there returned 2 of 17 GB).
++        keep_decoder_on_cpu = (
++            device == "mps"
++            and not self.offload_to_cpu
++            and os.environ.get("ACESTEP_MLX_DIT_RELEASE_TORCH", "0").lower() in ("1", "true", "yes")
++            and getattr(self.model, "decoder", None) is not None
++        )
++        if keep_decoder_on_cpu:
++            decoder = self.model._modules.pop("decoder")
++            self.model = self.model.to(device).to(self.dtype)
++            self.model._modules["decoder"] = decoder.to(self.dtype)
++            self.mlx_dit_decoder_on_cpu = True
++            logger.info("[initialize_service] DiT decoder kept on CPU for MLX conversion (PyTorch copy freed after).")
++        elif not self.offload_to_cpu:
+             self.model = self.model.to(device).to(self.dtype)
+         elif not self.offload_dit_to_cpu:
+             logger.info(f"[initialize_service] Keeping main model on {device} (persistent)")
+diff --git a/acestep/core/generation/handler/mlx_dit_init.py b/acestep/core/generation/handler/mlx_dit_init.py
+index 63cedde..b89a252 100644
+--- a/acestep/core/generation/handler/mlx_dit_init.py
++++ b/acestep/core/generation/handler/mlx_dit_init.py
+@@ -29,6 +29,26 @@ class MlxDitInitMixin:
+             convert_and_load(self.model, mlx_decoder)
+             mlx_decoder.materialize_static_buffers()
+             self.mlx_decoder = mlx_decoder
++            # PixelBro patch: ACESTEP_MLX_DIT_RELEASE_TORCH=1 frees the PyTorch copy of the decoder once MLX has its
++            # own (the conditioning encoders stay). Without it a Mac holds the DiT twice: ~40 GB for the XL model.
++            # The PyTorch fallback for a failed MLX run is then unavailable (that run fails with an error instead).
++            import os
++
++            if os.environ.get("ACESTEP_MLX_DIT_RELEASE_TORCH", "0").lower() in ("1", "true", "yes"):
++                import gc
++
++                import torch
++
++                mps = torch.backends.mps.is_available()
++                before = torch.mps.driver_allocated_memory() / 1e9 if mps else 0.0
++                self.model.decoder.to("meta")
++                gc.collect()
++                if mps:
++                    torch.mps.empty_cache()
++                self.mlx_dit_released_torch = True
++                after = torch.mps.driver_allocated_memory() / 1e9 if mps else 0.0
++                logger.info(f"[MLX-DiT] Released the PyTorch decoder copy (MLX only from here on); "
++                            f"MPS memory {before:.1f} -> {after:.1f} GB.")
+             self.use_mlx_dit = True
+             self.mlx_dit_compiled = compile_model
+             logger.info(
+@@ -38,6 +58,9 @@ class MlxDitInitMixin:
+             return True
+         except Exception as exc:  # noqa: BLE001
+             logger.warning(f"[MLX-DiT] Failed to initialize MLX decoder (non-fatal): {exc}")
++            if getattr(self, "mlx_dit_decoder_on_cpu", False) and not getattr(self, "mlx_dit_released_torch", False):
++                self.model.decoder.to(self.device)  # PixelBro patch: the PyTorch path needs it beside the rest
++                self.mlx_dit_decoder_on_cpu = False
+             self.mlx_decoder = None
+             self.use_mlx_dit = False
+             self.mlx_dit_compiled = False
+diff --git a/acestep/models/mlx/dit_convert.py b/acestep/models/mlx/dit_convert.py
+index 3305e1d..0128033 100644
+--- a/acestep/models/mlx/dit_convert.py
++++ b/acestep/models/mlx/dit_convert.py
+@@ -28,10 +28,16 @@ def convert_decoder_weights(
+     Returns:
+         List of (param_name, mx.array) pairs ready for ``model.load_weights()``.
+     """
++    import os
++
+     import mlx.core as mx
+ 
+     decoder = pytorch_model.decoder
+     state_dict = decoder.state_dict()
++    # PixelBro patch: ACESTEP_MLX_DIT_BF16=1 keeps the MLX weights in bfloat16 (the precision the model runs at on
++    # CUDA) instead of float32 - half the memory, which the 4B XL decoder needs to fit beside the LM on a 32 GB Mac.
++    # Activations stay float32 (MLX promotes per op).
++    store_bf16 = os.environ.get("ACESTEP_MLX_DIT_BF16", "0").lower() in ("1", "true", "yes")
+ 
+     weights: List[Tuple[str, "mx.array"]] = []
+ 
+@@ -58,7 +64,12 @@ def convert_decoder_weights(
+         elif "rotary_emb" in key:
+             continue
+ 
+-        weights.append((new_key, mx.array(np_val)))
++        arr = mx.array(np_val)
++        if store_bf16 and np_val.dtype.kind == "f" and np_val.ndim >= 2:
++            arr = arr.astype(mx.bfloat16)  # matrices only; norms, biases and scales stay float32
++            mx.eval(arr)  # now, so each float32 temporary is freed (and its buffer reused) before the next one
++        del np_val
++        weights.append((new_key, arr))
+ 
+     logger.info(
+         "[MLX-DiT] Converted %d decoder parameters to MLX format.", len(weights)
+@@ -81,4 +92,11 @@ def convert_and_load(
+     weights = convert_decoder_weights(pytorch_model)
+     mlx_decoder.load_weights(weights)
+     mx.eval(mlx_decoder.parameters())
++    del weights
++    import os
++
++    if os.environ.get("ACESTEP_MLX_DIT_BF16", "0").lower() in ("1", "true", "yes"):
++        mx.clear_cache()  # PixelBro patch: give the conversion's freed buffers back to the system
++        print("[MLX-DiT] MLX memory after conversion: active %.1f GB, cache %.1f GB"
++              % (mx.get_active_memory() / 1e9, mx.get_cache_memory() / 1e9), flush=True)
+     logger.info("[MLX-DiT] Weights loaded and evaluated successfully.")
