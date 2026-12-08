@@ -6,6 +6,7 @@ transformers>=4.56,<4.57
 accelerate>=1.10,<2
 peft>=0.17,<0.18  # LoRA loading (DMD2 for LUSTIFY pictures)
 huggingface_hub>=0.34,<1.0
+filelock>=4.3.3
 safetensors>=0.4.5
 pillow>=10.4
 numpy>=1.26,<3
