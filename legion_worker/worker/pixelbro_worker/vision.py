@@ -161,8 +161,9 @@ class VisionManager:
                 self._available = True
                 self._error = ""
             except Exception as exc:
+                log.warning("Could not start vision voice agent: %s", exc)
                 self._available = False
-                self._error = f"Could not start vision voice agent: {exc}"
+                self._error = "Could not start vision voice agent."
                 self._crash_streak += 1
                 self._next_spawn_at = now + _BACKOFF_STEPS[min(self._crash_streak - 1, len(_BACKOFF_STEPS) - 1)]
                 return False

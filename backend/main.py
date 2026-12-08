@@ -3746,10 +3746,15 @@ async def api_delete_gallery_image(request: Request, image_id: str) -> Dict[str,
     # Host can always delete; remote devices need the Admin Settings permission.
     ctx = require_admin_or_host(request)
     _visible_gallery_image_or_404(ctx, image_id)
+    base = os.path.abspath(str(GENERATED_DIR))
+    img_path = os.path.normpath(os.path.join(base, image_id))
+    if not img_path.startswith(base + os.sep):
+        raise HTTPException(status_code=400, detail="Invalid image ID.")
     try:
-        (GENERATED_DIR / image_id).unlink(missing_ok=True)
+        Path(img_path).unlink(missing_ok=True)
     except OSError as exc:
-        raise HTTPException(status_code=500, detail=f"Could not delete image file: {exc}")
+        print(f"[main] Could not delete image file {image_id!r}: {exc}", flush=True)
+        raise HTTPException(status_code=500, detail="Could not delete image file.")
     touched_chats = delete_gallery_image_record(image_id)
     await ws_hub.broadcast("gallery_updated", {"deleted_image_id": image_id, "chat_ids": touched_chats})
     return {"ok": True, "deleted_image_id": image_id}
@@ -3830,10 +3835,15 @@ async def api_delete_music(request: Request, track_id: str) -> Dict[str, Any]:
     track = get_track(track_id)
     if not can_view_track(track, *_viewer(ctx)):
         raise HTTPException(status_code=404, detail="Song not found.")
+    base = os.path.abspath(str(GENERATED_AUDIO_DIR))
+    track_path = os.path.normpath(os.path.join(base, track_id))
+    if not track_path.startswith(base + os.sep):
+        raise HTTPException(status_code=400, detail="Invalid track ID.")
     try:
-        (GENERATED_AUDIO_DIR / track_id).unlink(missing_ok=True)
+        Path(track_path).unlink(missing_ok=True)
     except OSError as exc:
-        raise HTTPException(status_code=500, detail=f"Could not delete song file: {exc}")
+        print(f"[main] Could not delete song file {track_id!r}: {exc}", flush=True)
+        raise HTTPException(status_code=500, detail="Could not delete song file.")
     touched = delete_track_record(track_id)
     await ws_hub.broadcast("music_updated", {"deleted_track_id": track_id, "chat_ids": touched})
     return {"ok": True, "deleted_track_id": track_id}
@@ -4715,11 +4725,18 @@ async def api_delete_video(request: Request, video_id: str) -> Dict[str, Any]:
     video = get_video(video_id)
     if not can_view_video(video, *_viewer(ctx)):
         raise HTTPException(status_code=404, detail="Video not found.")
+    base = os.path.abspath(str(GENERATED_VIDEO_DIR))
+    vid_path = os.path.normpath(os.path.join(base, video_id))
+    poster_name = re.sub(r"\.mp4$", ".jpg", video_id)
+    poster_path = os.path.normpath(os.path.join(base, poster_name))
+    if not vid_path.startswith(base + os.sep) or not poster_path.startswith(base + os.sep):
+        raise HTTPException(status_code=400, detail="Invalid video ID.")
     try:
-        (GENERATED_VIDEO_DIR / video_id).unlink(missing_ok=True)
-        (GENERATED_VIDEO_DIR / re.sub(r"\.mp4$", ".jpg", video_id)).unlink(missing_ok=True)
+        Path(vid_path).unlink(missing_ok=True)
+        Path(poster_path).unlink(missing_ok=True)
     except OSError as exc:
-        raise HTTPException(status_code=500, detail=f"Could not delete video file: {exc}")
+        print(f"[main] Could not delete video file {video_id!r}: {exc}", flush=True)
+        raise HTTPException(status_code=500, detail="Could not delete video file.")
     touched = delete_video_record(video_id)
     await ws_hub.broadcast("videos_updated", {"deleted_video_id": video_id, "chat_ids": touched})
     return {"ok": True, "deleted_video_id": video_id}
@@ -5805,7 +5822,8 @@ async def api_pixelos_net_db(request: Request, token: str) -> Response:
                                       body.get("value"), bool(body.get("shared")))
         return JSONResponse(res, headers=_NET_CORS)
     except appassets.AssetError as exc:
-        return JSONResponse(status_code=400, content={"detail": str(exc)}, headers=_NET_CORS)
+        print(f"[pixelos/db] Asset error for app {a.get('app_id', '')}: {exc}", flush=True)
+        return JSONResponse(status_code=400, content={"detail": "Invalid app storage request."}, headers=_NET_CORS)
     except ValueError:
         return JSONResponse(status_code=400, content={"detail": "Bad request."}, headers=_NET_CORS)
 

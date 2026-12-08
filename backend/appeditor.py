@@ -18,9 +18,10 @@ to Brick Blaster".
 """
 import asyncio
 import difflib
+from html.parser import HTMLParser
 import re
 import time
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Tuple
 
 from . import pixelos
 from . import appassets, changelog, devnet, fixlib, jsdebug, pixelnet, playtest
@@ -42,9 +43,6 @@ _FINAL_ERRORS = ("security check", "too long", "code is missing", "couldn't chec
 
 _editing: Dict[str, Dict[str, Any]] = {}   # app id -> state while an edit runs
 
-_SCRIPT_RE = re.compile(r"(<script\b(?![^>]*\bsrc\s*=)(?![^>]*\btype\s*=\s*[\"']?(?:application/(?:ld\+)?json|text/(?!javascript)[\w-]+))"
-                        r"[^>]*>)([\s\S]*?)(</script\s*>)", re.I)
-_STYLE_RE = re.compile(r"(<style\b[^>]*>)([\s\S]*?)(</style\s*>)", re.I)
 _CUT_JS_RE = re.compile(r"^(?://\s*-{3,}|/\*|(?:async\s+)?function\b|const\b|let\b|var\b|class\b)")
 _STRUCT_TAGS = ("<script", "</script", "<style", "</style", "<body", "</body", "<head", "</head", "<html", "</html")
 _LESS_RE = re.compile(r"\b(remove|delete|drop|simplif\w*|strip|get\s+rid|shorter|smaller|less|fewer|cut)\b", re.I)
@@ -110,13 +108,66 @@ _NEW_SYSTEM += "\n\n" + pixelnet.APP_RULES
 
 
 # ------------------------------------------------------------------ sections
+class _SegmentSpanParser(HTMLParser):
+    """Locates exact character spans for inline JS <script> and <style> bodies without HTML tag regexes."""
+
+    def __init__(self, text: str) -> None:
+        super().__init__(convert_charrefs=False)
+        self._line_starts: List[int] = [0]
+        off = 0
+        for ln in text.splitlines(keepends=True):
+            off += len(ln)
+            self._line_starts.append(off)
+        self._active_tag: Optional[str] = None
+        self._body_start: int = 0
+        self.spans: List[Tuple[int, int, str]] = []
+
+    def _offset(self) -> int:
+        line, col = self.getpos()
+        if 1 <= line <= len(self._line_starts):
+            return self._line_starts[line - 1] + col
+        return self._line_starts[-1]
+
+    @staticmethod
+    def _is_inline_js_script(attrs: List[Tuple[str, Optional[str]]]) -> bool:
+        attr_map = {(k or "").lower(): (v or "").strip().lower() for k, v in attrs}
+        if "src" in attr_map:
+            return False
+        script_type = attr_map.get("type", "").split(";", 1)[0].strip()
+        if not script_type:
+            return True
+        if script_type in ("application/json", "application/ld+json"):
+            return False
+        if script_type.startswith("text/") and script_type != "text/javascript":
+            return False
+        return True
+
+    def handle_starttag(self, tag: str, attrs: List[Tuple[str, Optional[str]]]) -> None:
+        if self._active_tag is not None:
+            return
+        tl = tag.lower()
+        if tl == "style" or (tl == "script" and self._is_inline_js_script(attrs)):
+            raw = self.get_starttag_text() or ""
+            self._active_tag = tl
+            self._body_start = self._offset() + len(raw)
+
+    def handle_endtag(self, tag: str) -> None:
+        if self._active_tag and tag.lower() == self._active_tag:
+            end = self._offset()
+            if end >= self._body_start:
+                self.spans.append((self._body_start, end, self._active_tag))
+            self._active_tag = None
+
+
 def _segments(text: str, kind: str) -> List[Dict[str, str]]:
     """The file as consecutive pieces (joined they're the file again): style and script contents, and the markup
     between them (which holds the tags themselves)."""
     if kind != "html":
         return [{"part": "script", "text": text}]
-    spans = sorted([(m.start(2), m.end(2), "script") for m in _SCRIPT_RE.finditer(text)]
-                   + [(m.start(2), m.end(2), "style") for m in _STYLE_RE.finditer(text)])
+    parser = _SegmentSpanParser(text)
+    parser.feed(text)
+    parser.close()
+    spans = sorted(parser.spans)
     out, pos = [], 0
     for a, b, part in spans:
         if a < pos:     # a tag inside another one's content (a string in a script, say)

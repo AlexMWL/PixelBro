@@ -386,7 +386,26 @@ def _js_balance(code: str) -> str:
 
 # a CSS rule: "selector {" then at least two "property: value;" lines (never valid JavaScript outside a string)
 _CSS_RUN_RE = re.compile(r"^[ \t]*[^\n(){};=]*\{[ \t]*\n(?:[ \t]*-?[a-z][a-z-]*[ \t]*:[ \t]*[^;{}\n]+;[ \t]*\n){2,}", re.M)
-_HTML_LINE_RE = re.compile(r"^[ \t]*</?(?:style|script|html|head|body|div|canvas|button|span|p|h[1-6])\b[^\n]*>", re.M | re.I)
+_HTML_TAG_NAMES = frozenset({
+    "style", "script", "html", "head", "body", "div", "canvas", "button",
+    "span", "p", "h1", "h2", "h3", "h4", "h5", "h6",
+})
+
+
+def _find_html_line(skel: str) -> Optional[Tuple[int, str]]:
+    """Finds the first line in a JS skeleton that starts with an HTML tag (no regex tag filter)."""
+    for lineno, line in enumerate(skel.splitlines(), 1):
+        s = line.lstrip(" \t")
+        if not s.startswith("<") or ">" not in s:
+            continue
+        rest = s[2:] if s.startswith("</") else s[1:]
+        end = 0
+        while end < len(rest) and rest[end].isalnum():
+            end += 1
+        tag = rest[:end].lower()
+        if tag in _HTML_TAG_NAMES and (end == len(rest) or not (rest[end].isalnum() or rest[end] == "_")):
+            return lineno, s[: s.rfind(">") + 1]
+    return None
 
 
 def script_shape_problem(code: str) -> str:
@@ -396,10 +415,10 @@ def script_shape_problem(code: str) -> str:
     if m:
         where = skel.count("\n", 0, m.start()) + 1
         return f"CSS inside the JavaScript (line {where}: {code.splitlines()[where - 1].strip()[:40]!r}), a syntax error that stops the whole script"
-    m = _HTML_LINE_RE.search(skel)
-    if m:
-        where = skel.count("\n", 0, m.start()) + 1
-        return f"HTML inside the JavaScript (line {where}: {m.group(0).strip()[:40]!r}), a syntax error that stops the whole script"
+    hit = _find_html_line(skel)
+    if hit:
+        where, snippet = hit
+        return f"HTML inside the JavaScript (line {where}: {snippet.strip()[:40]!r}), a syntax error that stops the whole script"
     return f"JavaScript syntax: {problem}" if problem else ""
 
 

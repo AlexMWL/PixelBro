@@ -118,24 +118,33 @@ def _remove_hf_cache_repo(path: Path) -> int:
 def _hf_dir(repo_id: str) -> Path:
     if not _HF_REPO_RE.fullmatch(repo_id or ""):
         raise ModelStoreError("That isn't a valid Hugging Face model ID (expected owner/name).")
-    path = (HF_HUB_DIR / ("models--" + repo_id.replace("/", "--"))).resolve()
-    if path.parent != HF_HUB_DIR.resolve():
+    base = os.path.abspath(str(HF_HUB_DIR))
+    full = os.path.normpath(os.path.join(base, "models--" + repo_id.replace("/", "--")))
+    if not full.startswith(base + os.sep):
         raise ModelStoreError("Invalid model path.")
-    return path
+    return Path(full)
 
 
 def _music_dir(model_id: str) -> Path:
     if model_id not in MUSIC_MODELS:
         raise ModelStoreError("Unknown music model.")
-    return ACE_CHECKPOINTS / model_id
+    base = os.path.abspath(str(ACE_CHECKPOINTS))
+    full = os.path.normpath(os.path.join(base, model_id))
+    if not full.startswith(base + os.sep):
+        raise ModelStoreError("Invalid music model path.")
+    return Path(full)
 
 
 def _hf_downloaded(repo_id: str) -> bool:
     """True only when a snapshot has the pipeline index AND real UNet weights (a partial download has neither)."""
+    base = os.path.abspath(str(HF_HUB_DIR))
     try:
-        snaps = _hf_dir(repo_id) / "snapshots"
+        snaps_str = os.path.normpath(os.path.join(str(_hf_dir(repo_id)), "snapshots"))
     except ModelStoreError:
         return False
+    if not snaps_str.startswith(base + os.sep):
+        return False
+    snaps = Path(snaps_str)
     if not snaps.is_dir():
         return False
     for snap in snaps.iterdir():
@@ -152,7 +161,13 @@ def _hf_downloaded(repo_id: str) -> bool:
 
 
 def _music_downloaded(model_id: str) -> bool:
-    d = ACE_CHECKPOINTS / model_id
+    if model_id not in MUSIC_MODELS:
+        return False
+    base = os.path.abspath(str(ACE_CHECKPOINTS))
+    d_str = os.path.normpath(os.path.join(base, model_id))
+    if not d_str.startswith(base + os.sep):
+        return False
+    d = Path(d_str)
     return d.is_dir() and any(p.suffix in (".safetensors", ".bin", ".pt") for p in d.rglob("*") if p.is_file())
 
 
@@ -363,15 +378,22 @@ async def remove(kind: str, model_id: str, ollama_host: str, client_kwargs: Opti
     if kind == "diffusion":
         if model_id in BUILTIN_IMAGE_MODELS:
             raise ModelStoreError("The built-in renderer can't be removed.")
-        path = _hf_dir(model_id)
+        allowed_base = os.path.abspath(str(HF_HUB_DIR))
+        path_str = os.path.normpath(str(_hf_dir(model_id)))
     elif kind == "music":
-        path = _music_dir(model_id)
+        allowed_base = os.path.abspath(str(ACE_CHECKPOINTS))
+        path_str = os.path.normpath(str(_music_dir(model_id)))
     elif kind == "video":
         if model_id not in {e["id"] for e in RECOMMENDED_MODELS.get("video", [])}:
             raise ModelStoreError("Unknown video model.")
         # The video pack (a plain folder) plus its Gemma text encoder (a Hugging Face cache repo, used by nothing
         # else in PixelBro)
-        pack, gemma = video_mod.model_dir(model_id), video_mod._hf_cache_dir(video_mod.GEMMA_REPO)
+        vid_base = os.path.abspath(str(video_mod.LTX_MODELS_DIR))
+        pack_str = os.path.normpath(os.path.join(vid_base, model_id))
+        if not pack_str.startswith(vid_base + os.sep):
+            raise ModelStoreError("Invalid video model path.")
+        pack = Path(pack_str)
+        gemma = video_mod._hf_cache_dir(video_mod.GEMMA_REPO)
         if not pack.exists() and not gemma.exists():
             raise ModelStoreError("That model isn't downloaded.", 404)
         freed = 0
@@ -383,6 +405,9 @@ async def remove(kind: str, model_id: str, ollama_host: str, client_kwargs: Opti
         return {"ok": True, "freed_bytes": freed}
     else:
         raise ModelStoreError("Unknown model type.")
+    if not path_str.startswith(allowed_base + os.sep):
+        raise ModelStoreError("Invalid model path.")
+    path = Path(path_str)
     if not path.exists():
         raise ModelStoreError("That model isn't downloaded.", 404)
     if kind == "diffusion":

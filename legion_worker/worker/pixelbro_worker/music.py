@@ -145,7 +145,11 @@ class MusicEngine:
     async def _ensure_running(self, emit: Callable[[Dict[str, Any]], Any], model: str) -> Optional[str]:
         """The server only serves the model it was started with (a request for another silently falls back to it),
         so it is restarted when a different model is asked for."""
-        if not (_ace_paths()["checkpoints"] / model).is_dir():
+        if not re.fullmatch(r"[A-Za-z0-9._-]{1,80}", model or "") or ".." in model:
+            return "Invalid music model name."
+        ckpt_base = os.path.abspath(str(_ace_paths()["checkpoints"]))
+        model_path = os.path.normpath(os.path.join(ckpt_base, model))
+        if not model_path.startswith(ckpt_base + os.sep) or not os.path.isdir(model_path):
             return f"The {model} music model isn't downloaded on this PC."
         if self.running and self._model == model and await self._healthy():
             return None

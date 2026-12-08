@@ -58,7 +58,7 @@ def _median(xs: List[float]) -> Optional[float]:
 def _call_key(messages: List[Dict[str, Any]], slot: str) -> str:
     """Which kind of model call this is (plan, code block, review...): the start of its system prompt."""
     system = next((m.get("content") or "" for m in messages if m.get("role") == "system"), "")
-    return f"{slot}:{hashlib.sha1(system[:300].encode('utf-8', 'replace')).hexdigest()[:10]}"
+    return f"{slot}:{hashlib.sha256(system[:300].encode('utf-8', 'replace')).hexdigest()[:10]}"
 
 
 class EtaRunner:

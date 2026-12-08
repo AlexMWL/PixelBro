@@ -142,8 +142,17 @@ REQUIRED_PACK_FILES = (
 )
 
 
+_MODEL_ID_RE = re.compile(r"^[A-Za-z0-9._-]{1,80}$")
+
+
 def model_dir(model_id: str) -> Path:
-    return LTX_MODELS_DIR / model_id
+    if not _MODEL_ID_RE.fullmatch(model_id or "") or ".." in model_id:
+        raise ValueError("Invalid video model ID.")
+    base = os.path.abspath(str(LTX_MODELS_DIR))
+    full = os.path.normpath(os.path.join(base, model_id))
+    if not full.startswith(base + os.sep):
+        raise ValueError("Invalid video model ID.")
+    return Path(full)
 
 
 def _hf_cache_dir(repo: str) -> Path:
@@ -157,8 +166,19 @@ def text_encoder_downloaded() -> bool:
 
 
 def pack_downloaded(model_id: str) -> bool:
-    d = model_dir(model_id)
-    return all((d / f).exists() and (d / f).stat().st_size > 0 for f in REQUIRED_PACK_FILES)
+    if not _MODEL_ID_RE.fullmatch(model_id or "") or ".." in model_id:
+        return False
+    base = os.path.abspath(str(LTX_MODELS_DIR))
+    d_str = os.path.normpath(os.path.join(base, model_id))
+    if not d_str.startswith(base + os.sep):
+        return False
+    for f in REQUIRED_PACK_FILES:
+        fp = os.path.normpath(os.path.join(d_str, f))
+        if not fp.startswith(base + os.sep):
+            return False
+        if not os.path.exists(fp) or os.stat(fp).st_size <= 0:
+            return False
+    return True
 
 
 def installed() -> bool:

@@ -22,6 +22,7 @@ characters/icons/items get their plain background cut away so they can sit on to
 import asyncio
 import io
 import json
+import os
 import re
 import shutil
 import time
@@ -68,11 +69,13 @@ def container(key: str) -> Path:
     """The folder for an app (or, during a build, its build id)."""
     if not re.fullmatch(r"[A-Za-z0-9_-]{4,60}", key or ""):
         raise AssetError("bad container")
-    d = _root() / key
+    base = os.path.abspath(str(_root()))
+    full = os.path.normpath(os.path.join(base, key))
+    if not full.startswith(base + os.sep):
+        raise AssetError("bad container")
+    d = Path(full)
     d.mkdir(parents=True, exist_ok=True)
     try:
-        import os
-
         os.chmod(d, 0o700)
     except OSError:
         pass
@@ -200,7 +203,13 @@ def write_code(key: str, files: Dict[str, Optional[str]]) -> None:
 
 
 def delete_container(key: str) -> None:
-    shutil.rmtree(_root() / key, ignore_errors=True)
+    if not re.fullmatch(r"[A-Za-z0-9_-]{4,60}", key or ""):
+        return
+    base = os.path.abspath(str(_root()))
+    target = os.path.normpath(os.path.join(base, key))
+    if not target.startswith(base + os.sep):
+        return
+    shutil.rmtree(target, ignore_errors=True)
 
 
 def adopt(build_key: str, app_id: str) -> None:

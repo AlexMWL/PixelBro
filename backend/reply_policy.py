@@ -74,12 +74,12 @@ _ASKS_LONG_RE = re.compile(
     r"step[- ]by[- ]step|walk\s+me\s+through|tell\s+me\s+everything|tell\s+me\s+more\s+about|go\s+deeper|"
     r"long(?:er)?\s+(?:answer|reply|response|version|explanation)|explain\s+(?:fully|thoroughly|in\s+detail|everything)|"
     r"give\s+me\s+(?:a\s+)?(?:full|complete|detailed)\s+list|list\s+(?:all|every|\d+)|"
-    r"compare\s+.{2,40}\s+(?:and|vs\.?|versus|with))\b",
+    r"compare\s+\S+(?:\s+\S+){0,5}\s+(?:and|vs\.?|versus|with))\b",
     re.I,
 )
 # Requests that produce a creative piece, structured artifact, or saved document (<CREATE_FILE>) and need room to finish.
 _ASKS_FILE_OR_STORY_RE = re.compile(
-    r"\b(?:(?:write|tell|compose|draft|create|make|generate)\s+(?:me\s+)?(?:a|an|the|some)?\s*"
+    r"\b(?:(?:write|tell|compose|draft|create|make|generate)\s+(?:me\s+)?(?:(?:a|an|the|some)\s+)?"
     r"(?:short\s+)?(?:stor(?:y|ies)|essay|article|blog(?:\s+post)?|letter|email|report|speech|poem|lyrics|chapter|"
     r"scene|fanfic|guide|tutorial|manual|script|document|doc|file|readme|markdown)|"
     r"save\s+(?:this|that|it|a|an|the)\s+(?:as\s+a\s+)?(?:file|doc|document|note)|"
@@ -203,7 +203,20 @@ _LEAK_LINE_RE = re.compile(
     r"^\s*(\[(?:Speaker|Now|System|Context)[^\]]*\]|\(Context for you[^)]*\)|(?:system|assistant)\s*:|===\s*[A-Z][A-Z ']{3,}===)\s*",
     re.I)
 _THINK_RE = re.compile(r"<think>.*?</think>\s*", re.S | re.I)
-_EMOJI_RE = re.compile("[\U0001F300-\U0001FAFF\U00002600-\U000027BF\U0001F1E6-\U0001F1FF‍️]")
+
+
+def _is_emoji_char(ch: str) -> bool:
+    cp = ord(ch)
+    return (
+        0x1F300 <= cp <= 0x1FAFF
+        or 0x2600 <= cp <= 0x27BF
+        or 0x1F1E6 <= cp <= 0x1F1FF
+        or cp in (0x200D, 0xFE0F)
+    )
+
+
+def _strip_emojis(text: str) -> str:
+    return "".join(ch for ch in text if not _is_emoji_char(ch))
 _SENT_SPLIT_RE = re.compile(r"(?<=[.!?…])\s+(?=[A-Z\"'(*])")
 _CODEISH_RE = re.compile(r"```|^\s*(?:[-*]|\d+\.)\s", re.M)
 _PROTECTED_BLOCK_RE = re.compile(r"```|<CREATE_FILE|<HANDOFF_DIFFUSION", re.I)
@@ -296,7 +309,7 @@ def filter_reply(text: str, profile_id: str, prompt: str = "") -> str:
         g = load().get("global") or {}
         text = _drop_leaks(text)
         if p.get("emoji") == "none":
-            text = re.sub(r"[ \t]+([!?.,;:])", r"\1", re.sub(r"[ \t]{2,}", " ", _EMOJI_RE.sub("", text))).strip()
+            text = re.sub(r"[ \t]([!?.,;:])", r"\1", re.sub(r"[ \t]{2,}", " ", _strip_emojis(text))).strip()
         text = _drop_phrases(text, list(p.get("avoid_phrases") or []) + list(g.get("avoid_phrases") or []))
         text = _trim_runaway(text, prompt, int(p.get("target_words") or 0), profile=prof)
         text = _trim_to_cap(text, prompt, prof)
@@ -333,10 +346,10 @@ def spoken_text(text: str) -> str:
     s = _MD_QUOTE_RE.sub("", s)
     s = _MD_BULLET_RE.sub("", s)
     s = _MD_INLINE_RE.sub("", s)
-    s = _EMOJI_RE.sub("", s)
+    s = _strip_emojis(s)
     s = re.sub(r"\s*\n+\s*", " ", s)
     s = re.sub(r"[ \t]{2,}", " ", s)
-    s = re.sub(r"[ \t]+([!?.,;:])", r"\1", s).strip()
+    s = re.sub(r"[ \t]([!?.,;:])", r"\1", s).strip()
     if not s and had_code:
         return "I put the code in your PixelBro chat."
     return s

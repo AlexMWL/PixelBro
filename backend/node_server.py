@@ -798,8 +798,9 @@ async def ollama_proxy(path: str, request: Request) -> Response:
     try:
         up = await client.send(client.build_request(request.method, url, content=body, headers=headers), stream=True)
     except httpx.HTTPError as exc:
+        print(f"[node] Ollama proxy error ({path}): {exc}", flush=True)
         await client.aclose()
-        return JSONResponse(status_code=502, content={"error": f"Ollama isn't answering on the Mac: {exc}"})
+        return JSONResponse(status_code=502, content={"error": "Ollama isn't answering on the Mac."})
 
     async def close() -> None:
         await up.aclose()
@@ -1250,7 +1251,8 @@ async def host_proxy(scope: Dict[str, Any], receive: Any, send: Any) -> None:
             busy = await _query_brain_busy(link)
             await JSONResponse({"ok": True, "busy": busy}, headers={"Cache-Control": "no-store"})(scope, receive, send)
         except Exception as exc:
-            await JSONResponse(status_code=502, content={"detail": f"Could not query brain status: {exc}"})(scope, receive, send)
+            print(f"[node] Could not query brain status: {exc}", flush=True)
+            await JSONResponse(status_code=502, content={"detail": "Could not query brain status."})(scope, receive, send)
         return
 
     # 3. Cross-origin / CSRF protection on mutating requests to the local Host proxy

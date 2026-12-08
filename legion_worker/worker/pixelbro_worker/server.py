@@ -635,7 +635,8 @@ async def ollama_proxy(path: str, request: Request) -> Response:
             return Response(content=r.content, status_code=r.status_code,
                             media_type=r.headers.get("content-type", "application/json"))
         except httpx.HTTPError as exc:
-            return JSONResponse(status_code=502, content={"error": f"Ollama isn't answering on this PC: {exc}"})
+            log.warning("Ollama proxy error (%s): %s", path, exc)
+            return JSONResponse(status_code=502, content={"error": "Ollama isn't answering on this PC."})
 
     # Streamed: a model download (minutes of progress), or a call that runs a model, which holds the GPU until the
     # answer is finished
@@ -670,8 +671,9 @@ async def ollama_proxy(path: str, request: Request) -> Response:
     try:
         up = await client.send(client.build_request(request.method, url, content=body, headers=headers), stream=True)
     except Exception as exc:
+        log.warning("Ollama streaming proxy error (%s): %s", path, exc)
         await cleanup()
-        return JSONResponse(status_code=502, content={"error": f"Ollama isn't answering on this PC: {exc}"})
+        return JSONResponse(status_code=502, content={"error": "Ollama isn't answering on this PC."})
 
     async def relay() -> AsyncIterator[bytes]:
         try:

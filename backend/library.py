@@ -169,9 +169,12 @@ def poster_path(f: Dict[str, Any]) -> Path:
     return FILES_DIR / (f["file_id"] + ".jpg")
 
 
+_ALLOWED_EXT_MAP = {e.lstrip("."): e.lstrip(".") for e in (IMAGE_EXT | VIDEO_EXT | SCRIPT_EXT | DOCUMENT_EXT)}
+
+
 def _new_id(filename: str) -> str:
-    ext = (Path(filename).suffix.lower().lstrip(".") or "bin")[:10]
-    ext = re.sub(r"[^a-z0-9]", "", ext) or "bin"
+    raw_ext = (Path(filename).suffix.lower().lstrip(".") or "bin")[:10]
+    ext = _ALLOWED_EXT_MAP.get(raw_ext, "bin")
     return f"f_{secrets.token_hex(8)}.{ext}"
 
 
@@ -268,8 +271,12 @@ def store_upload(tmp_path: Path, filename: str, size: int, chat_id: str, profile
     if size > KIND_MAX_BYTES[media]:
         raise ValueError(f"That {media} is too big (limit {KIND_MAX_BYTES[media] // 1024**2} MB).")
     file_id = _new_id(filename)
-    shutil.move(str(tmp_path), FILES_DIR / file_id)
-    os.chmod(FILES_DIR / file_id, 0o600)
+    base = os.path.abspath(str(FILES_DIR))
+    dest = os.path.normpath(os.path.join(base, file_id))
+    if not dest.startswith(base + os.sep):
+        raise ValueError("Invalid library file path.")
+    shutil.move(str(tmp_path), dest)
+    os.chmod(dest, 0o600)
     _insert(file_id, "upload", media, filename, size, chat_id, profile_id, "processing")
     return get_file(file_id)  # type: ignore[return-value]
 
@@ -285,9 +292,13 @@ def create_document(filename: str, content: str, chat_id: str, profile_id: str) 
     if not content.strip() or len(content) > 400_000:
         return None
     file_id = _new_id(filename)
+    base = os.path.abspath(str(FILES_DIR))
+    dest = os.path.normpath(os.path.join(base, file_id))
+    if not dest.startswith(base + os.sep):
+        return None
     data = (content + "\n").encode("utf-8")
-    (FILES_DIR / file_id).write_bytes(data)
-    os.chmod(FILES_DIR / file_id, 0o600)
+    Path(dest).write_bytes(data)
+    os.chmod(dest, 0o600)
     _insert(file_id, "pixelbro", media_for(filename) or "document", filename, len(data), chat_id, profile_id, "ready")
     _index_text(file_id, filename, content)
     return get_file(file_id)
@@ -643,7 +654,10 @@ def save_files_from_reply(reply: str, user_prompt: str, chat_id: str, profile_id
             best = max(blocks, key=lambda m: len(m.group(2)))
             lang = best.group(1).lower()
             ext = _LANG_EXT.get(lang, ".txt")
-            named = re.search(r"[\w.-]+\.(?:py|js|ts|sh|md|txt|csv|json|html|css|swift|sql|yaml|yml|rb|go|rs)\b", user_prompt or "")
+            named = re.search(
+                r"\b[A-Za-z0-9_-]+(?:\.[A-Za-z0-9_-]+){0,3}\.(?:py|js|ts|sh|md|txt|csv|json|html|css|swift|sql|yaml|yml|rb|go|rs)\b",
+                user_prompt or "",
+            )
             name = named.group(0) if named else ("script" if ext not in (".md", ".txt", ".csv", ".json") else "document") + ext
             f = create_document(name, best.group(2), chat_id, profile_id)
             if f:

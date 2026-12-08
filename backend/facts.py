@@ -349,17 +349,17 @@ def recall_block(profile_id: str, name: str, prompt: str, private_ok: bool, core
 
 # ------------------------------------------------------------------ explicit requests in chat
 _REMEMBER_RE = re.compile(
-    r"\b(?:(?:hey\s+)?(?:pixelbro|bro)[,\s]+)?(?:please\s+|pls\s+|can you\s+|could you\s+|would you\s+|will you\s+)?"
-    r"(?:remember|memori[sz]e|keep in mind|don'?t forget|never forget|make a note|take a note|note|save (?:this|that))"
-    r"(?:\s+(?:that|this)\b\s*:?|\s*:)\s*(?P<fact>[^?!\n]{4,300}?)\s*(?:[.!?]|$)",
+    r"\b(?:(?:hey\s+)?(?:pixelbro|bro)[,\s]+)?(?:(?:please|pls|can\s+you|could\s+you|would\s+you|will\s+you)\s+)?"
+    r"(?:remember|memori[sz]e|keep\s+in\s+mind|don'?t\s+forget|never\s+forget|make\s+a\s+note|take\s+a\s+note|note|save\s+(?:this|that))"
+    r"(?:\s+(?:that|this)(?:\s*:\s*|\s+)|\s*:\s*)(?P<fact>\S[^.!?\n]{3,299})",
     re.IGNORECASE)
 # "I can't remember that...", "do you remember that...", "you'll never forget that...": not a request to save anything
 _NOT_A_REQUEST_BEFORE = re.compile(
     r"(?:\b(?:i|i'll|i'd|i'm|im|you|you'll|we|they|he|she|it|can't|cant|cannot|don't|dont|didn't|didnt|won't|wont|not|"
     r"to|do|did|does|still|always|ever|might|may|must|should|could|would)\s*)$", re.IGNORECASE)
 _FORGET_RE = re.compile(
-    r"\b(?:please\s+)?(?:forget|stop remembering|unlearn|erase|delete|remove)\s+(?:that|the fact that|about|what i (?:said|told you) about)"
-    r"\s+(?P<q>[^?!\n]{3,200}?)\s*(?:[.!?]|$)",
+    r"\b(?:please\s+)?(?:forget|stop\s+remembering|unlearn|erase|delete|remove)\s+"
+    r"(?:that|the\s+fact\s+that|about|what\s+i\s+(?:said|told\s+you)\s+about)\s+(?P<q>\S[^.!?\n]{2,199})",
     re.IGNORECASE)
 _NOT_A_FACT_RE = re.compile(
     r"^(?:to\b|time\b|day\b|night\b|one\b|song\b|movie\b|when\b|how\b|what\b|where\b|who\b|why\b|it\b|me\b|you\b|this\b$)",
@@ -387,7 +387,7 @@ def capture(profile_id: str, prompt: str, scope: str) -> Dict[str, List[Dict[str
         if _NOT_A_REQUEST_BEFORE.search(text[:m.start()]):
             continue
         raw = m.group("fact").strip()
-        if _NOT_A_FACT_RE.match(raw) or raw.endswith("?"):
+        if _NOT_A_FACT_RE.match(raw) or raw.endswith("?") or text[m.end():m.end() + 1] == "?":
             continue
         fact = third_person(raw)
         if len(tokens(fact)) == 0:

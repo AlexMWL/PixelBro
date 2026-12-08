@@ -74,6 +74,33 @@ def _ensure() -> None:
 
 
 # ------------------------------------------------------------------ matching
+def _split_camel_parts(word: str) -> List[str]:
+    """Splits an identifier into alphabetic words / camelCase parts in O(n) time."""
+    parts: List[str] = []
+    n = len(word)
+    i = 0
+    while i < n:
+        if not word[i].isalpha():
+            i += 1
+            continue
+        start = i
+        if word[i].isupper():
+            if i + 1 < n and word[i + 1].islower():
+                i += 1
+                while i < n and word[i].islower():
+                    i += 1
+            else:
+                while i < n and word[i].isupper():
+                    if i + 1 < n and word[i + 1].islower() and i > start:
+                        break
+                    i += 1
+        else:
+            while i < n and word[i].islower():
+                i += 1
+        parts.append(word[start:i])
+    return parts
+
+
 def keywords(text: str) -> List[str]:
     """The words a problem is recognised by: identifiers (split at camelCase too), error names, API names."""
     text = text or ""
@@ -83,7 +110,7 @@ def keywords(text: str) -> List[str]:
         if lw in _STOP or lw.isdigit():
             continue
         words.add(lw)
-        for part in re.findall(r"[A-Z]?[a-z]+|[A-Z]+(?![a-z])", w.replace(".", " ")):
+        for part in _split_camel_parts(w):
             p = part.lower()
             if len(p) >= 3 and p not in _STOP:
                 words.add(p)
@@ -329,7 +356,12 @@ async def _duckduckgo(query: str) -> List[Dict[str, str]]:
     for m in re.finditer(r'<a[^>]+class="result__a"[^>]+href="([^"]+)"[^>]*>(.*?)</a>[\s\S]*?class="result__snippet"[^>]*>(.*?)</a>', page):
         href = html.unescape(m.group(1))
         u = urllib.parse.parse_qs(urllib.parse.urlsplit(href).query).get("uddg", [href])[0]
-        if not re.match(r"^https?://", u) or "duckduckgo.com" in u:
+        try:
+            pu = urllib.parse.urlsplit(u)
+            host = (pu.hostname or "").lower()
+        except ValueError:
+            continue
+        if pu.scheme not in ("http", "https") or not host or host == "duckduckgo.com" or host.endswith(".duckduckgo.com"):
             continue
         out.append({"title": _text(m.group(2), 160), "url": u, "text": _text(m.group(3), 400), "where": "web search result"})
         if len(out) >= 5:

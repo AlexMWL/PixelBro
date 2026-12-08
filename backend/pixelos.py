@@ -33,6 +33,7 @@ Host, OP mode and admins can remove one.
 import asyncio
 import hashlib
 import html as html_lib
+from html.parser import HTMLParser
 import json
 import os
 import re
@@ -202,8 +203,17 @@ def _put_code(app_id: str, code: Dict[str, str]) -> None:
         appassets.write_code(app_id, changes)
 
 
+_APP_ID_RE = re.compile(r"^[A-Za-z0-9_-]{4,64}$")
+
+
 def _path(app_id: str) -> Path:
-    return APPS_DIR / f"{app_id}.src"
+    if not _APP_ID_RE.fullmatch(app_id or ""):
+        raise PixelOSError("Invalid app ID.")
+    base = os.path.abspath(str(APPS_DIR))
+    full = os.path.normpath(os.path.join(base, f"{app_id}.src"))
+    if not full.startswith(base + os.sep):
+        raise PixelOSError("Invalid app ID.")
+    return Path(full)
 
 
 def _row(r: Any) -> Dict[str, Any]:
@@ -365,11 +375,107 @@ def add(profile_id: str, filename: str, content: str, name: str = "", source: st
     return get(app_id)  # type: ignore[return-value]
 
 
+class _TitleParser(HTMLParser):
+    """Extracts the text of the first <title> element without regex backtracking."""
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self._in_title = False
+        self._done = False
+        self._chunks: List[str] = []
+
+    def handle_starttag(self, tag: str, attrs: List[Tuple[str, Optional[str]]]) -> None:
+        if not self._done and tag.lower() == "title":
+            self._in_title = True
+
+    def handle_endtag(self, tag: str) -> None:
+        if self._in_title and tag.lower() == "title":
+            self._in_title = False
+            self._done = True
+
+    def handle_data(self, data: str) -> None:
+        if self._in_title:
+            self._chunks.append(data)
+
+    @property
+    def title(self) -> str:
+        return re.sub(r"\s+", " ", "".join(self._chunks)).strip()
+
+
+class _HtmlInspectParser(HTMLParser):
+    """Parses HTML apps to count script tags, extract visible text, and collect inline JS bodies cleanly."""
+
+    _VISUAL_TAGS = frozenset({"canvas", "svg", "img", "video", "button", "input"})
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=False)
+        self.script_opens = 0
+        self.script_closes = 0
+        self.has_visual = False
+        self._in_script = False
+        self._in_style = False
+        self._capture_js = False
+        self._cur_js: List[str] = []
+        self.inline_scripts: List[str] = []
+        self._visible_chunks: List[str] = []
+
+    @staticmethod
+    def _is_inline_js(attrs: List[Tuple[str, Optional[str]]]) -> bool:
+        attr_map = {(k or "").lower(): (v or "").strip().lower() for k, v in attrs}
+        if "src" in attr_map:
+            return False
+        stype = attr_map.get("type", "").split(";", 1)[0].strip()
+        if not stype:
+            return True
+        if stype in ("application/json", "application/ld+json"):
+            return False
+        if stype.startswith("text/") and stype != "text/javascript":
+            return False
+        return True
+
+    def handle_starttag(self, tag: str, attrs: List[Tuple[str, Optional[str]]]) -> None:
+        tl = tag.lower()
+        if tl in self._VISUAL_TAGS:
+            self.has_visual = True
+        if tl == "script":
+            self.script_opens += 1
+            self._in_script = True
+            self._capture_js = self._is_inline_js(attrs)
+            self._cur_js = []
+        elif tl == "style":
+            self._in_style = True
+
+    def handle_endtag(self, tag: str) -> None:
+        tl = tag.lower()
+        if tl == "script":
+            self.script_closes += 1
+            if self._in_script and self._capture_js:
+                self.inline_scripts.append("".join(self._cur_js))
+            self._in_script = False
+            self._capture_js = False
+            self._cur_js = []
+        elif tl == "style":
+            self._in_style = False
+
+    def handle_data(self, data: str) -> None:
+        if self._in_script:
+            if self._capture_js:
+                self._cur_js.append(data)
+        elif not self._in_style:
+            self._visible_chunks.append(data)
+
+    @property
+    def visible_text(self) -> str:
+        return " ".join(self._visible_chunks).strip()
+
+
 def _guess_title(text: str, kind: str) -> str:
     if kind == "html":
-        m = re.search(r"<title[^>]*>(.*?)</title>", text[:20000], re.I | re.S)
-        if m:
-            return html_lib.unescape(re.sub(r"\s+", " ", m.group(1))).strip()[:60]
+        parser = _TitleParser()
+        parser.feed(text[:20000])
+        parser.close()
+        if parser.title:
+            return parser.title[:60]
     return ""
 
 
@@ -386,7 +492,13 @@ def rename(app_id: str, name: str) -> Optional[Dict[str, Any]]:
 
 def delete(app_id: str) -> bool:
     _ensure()
-    _path(app_id).unlink(missing_ok=True)
+    if not _APP_ID_RE.fullmatch(app_id or ""):
+        return False
+    base = os.path.abspath(str(APPS_DIR))
+    src_full = os.path.normpath(os.path.join(base, f"{app_id}.src"))
+    if not src_full.startswith(base + os.sep):
+        return False
+    Path(src_full).unlink(missing_ok=True)
     from . import appassets
 
     appassets.delete_container(app_id)
@@ -395,7 +507,9 @@ def delete(app_id: str) -> bool:
 
     changelog.forget(app_id)
     for old in APPS_DIR.glob(f"{app_id}.v*.src"):
-        old.unlink(missing_ok=True)
+        old_full = os.path.normpath(os.path.abspath(str(old)))
+        if old_full.startswith(base + os.sep):
+            Path(old_full).unlink(missing_ok=True)
     conn = get_conn()
     cur = conn.execute("DELETE FROM pixelos_apps WHERE app_id = ?", (app_id,))
     conn.execute("DELETE FROM pixelos_errors WHERE app_id = ?", (app_id,))
@@ -405,7 +519,13 @@ def delete(app_id: str) -> bool:
 
 
 def source(app_id: str) -> str:
-    p = _path(app_id)
+    if not _APP_ID_RE.fullmatch(app_id or ""):
+        return ""
+    base = os.path.abspath(str(APPS_DIR))
+    src_full = os.path.normpath(os.path.join(base, f"{app_id}.src"))
+    if not src_full.startswith(base + os.sep):
+        return ""
+    p = Path(src_full)
     return p.read_text(encoding="utf-8", errors="replace") if p.exists() else ""
 
 
@@ -827,18 +947,19 @@ _LOCAL_SRC_RE = re.compile(r"<script[^>]+src\s*=\s*['\"]?(?!https?:|//|data:|blo
 def runnable_problems(text: str, kind: str, local: Optional[set] = None) -> List[str]:
     """Problems found in code that will stop an app from running here (no network, one file)."""
     out: List[str] = []
-    low = text.lower()
+    parsed_html: Optional[_HtmlInspectParser] = None
     if kind == "html":
-        n_open, n_close = len(re.findall(r"<script\b", low)), len(re.findall(r"</script\s*>", low))
-        if n_open > n_close:
+        parsed_html = _HtmlInspectParser()
+        parsed_html.feed(text)
+        parsed_html.close()
+        if parsed_html.script_opens > parsed_html.script_closes:
             out.append("a <script> is never closed: the file looks cut off")
         missing = [m.group(0) for m in _LOCAL_SRC_RE.finditer(text)
                    if re.sub(r"^(?:\./|/)?(?:assets/)?", "", m.group(0).split("=", 1)[-1].strip("'\" ")).lower() not in (local or set())]
         if missing:
             out.append("it loads a separate script file (" + missing[0].split("=", 1)[-1].strip("'\" ")[:50] +
                        ") that isn't one of the app's files (it needs to be uploaded with it)")
-        body = re.sub(r"<script\b[\s\S]*?</script\s*>|<style\b[\s\S]*?</style\s*>|<[^>]+>", " ", text)
-        if n_open == 0 and len(body.strip()) < 3 and not re.search(r"<(canvas|svg|img|video|button|input)\b", low):
+        if parsed_html.script_opens == 0 and len(parsed_html.visible_text) < 3 and not parsed_html.has_visual:
             out.append("there's nothing in it to show or run")
     else:
         if len(re.sub(r"\s+|//[^\n]*|/\*[\s\S]*?\*/", "", text)) < 20:
@@ -847,8 +968,8 @@ def runnable_problems(text: str, kind: str, local: Optional[set] = None) -> List
     # games had CSS in their JavaScript, passed every other check and showed only a dead start screen)
     from .appbuilder import script_shape_problem
 
-    if kind == "html":
-        scripts = re.findall(r"<script\b(?![^>]*\bsrc\s*=)(?![^>]*\btype\s*=\s*[\"']?(?:application/(?:ld\+)?json|text/(?!javascript)[\w-]+))[^>]*>([\s\S]*?)</script\s*>", text, re.I)
+    if kind == "html" and parsed_html is not None:
+        scripts = parsed_html.inline_scripts
     else:
         scripts = [text]
     for n, code in enumerate(scripts, 1):

@@ -15,8 +15,11 @@ Implements:
 import asyncio
 import contextvars
 import json
+import os
+from pathlib import Path
 import re
 import time
+import urllib.parse
 from typing import Any, Callable, Dict, List, Optional, Tuple
 
 from .display_text import hide_models
@@ -790,8 +793,12 @@ class PixelBroOrchestrator:
         self._images_in_analysis.add(image_id)
         try:
             main_cfg = get_settings()["models"]["main"]
+            gen_root = os.path.abspath(str(GENERATED_DIR))
+            img_full = os.path.normpath(os.path.join(gen_root, image_id))
+            if not img_full.startswith(gen_root + os.sep):
+                return {"ok": False, "error": "Invalid image ID."}
             res = await runtime_manager.describe_image(
-                GENERATED_DIR / image_id,
+                Path(img_full),
                 main_cfg,
                 context_prompt=image.get("prompt", ""),
                 silent_bus=silent_bus,
@@ -914,7 +921,10 @@ class PixelBroOrchestrator:
             if re.search(r"^(?:yes|yeah|yep|sure|ok|okay|please|do it|add it|go ahead|affirmative|certainly)\b", p):
                 return "main"
 
-        if re.search(r"\b(add\s+(?:a\s+)?(?:new\s+)?task|to-?do\s+list|task\s+list|remind\s+me\s+to|remove\s+(?:the\s+)?.*task)\b", p):
+        if re.search(r"\b(?:add\s+(?:a\s+)?(?:new\s+)?task|to-?do\s+list|task\s+list|remind\s+me\s+to)\b", p):
+            return "main"
+        m_remove = re.search(r"\bremove\b", p)
+        if m_remove and re.search(r"\btask\b", p[m_remove.end():]):
             return "main"
 
         if last_assistant_msg and (
@@ -1142,13 +1152,13 @@ class PixelBroOrchestrator:
         return bool((cls._REASONING_CUE if slot == "reasoning" else cls._CODING_CUE).search(p))
 
     def _clean_task_title(self, raw_title: str) -> str:
-        t = raw_title.strip()
+        t = " ".join(raw_title.split())
         # Strip leading connectors like "titled", "called", ",", ":"
-        t = re.sub(r"^(?:to the list\s*(?:,\s*|\.\s*|:\s*|titled\s+|called\s+)?|titled\s+|called\s+|:\s*|,\s*)", "", t, flags=re.IGNORECASE).strip()
+        t = re.sub(r"^(?:to the list ?(?:, ?|\. ?|: ?|titled |called )?|titled |called |: ?|, ?)", "", t, flags=re.IGNORECASE).strip()
         # Strip leading "I want to " if following "I wish to add a new task to the list. I want to ..."
-        t = re.sub(r"^i\s+want\s+to\s+", "", t, flags=re.IGNORECASE).strip()
-        # Strip trailing "to my to-do list" / "to the task list"
-        t = re.sub(r"\s+(?:to\s+(?:my|the)\s+(?:to-?do|task)\s+list|on\s+(?:my|the)\s+(?:to-?do|task)\s+list)\.?$", "", t, flags=re.IGNORECASE).strip()
+        t = re.sub(r"^i want to ", "", t, flags=re.IGNORECASE).strip()
+        # Strip trailing "to my to-do list" / "to the task list" (linear regex after single-space normalization)
+        t = re.sub(r" (?:to|on) (?:my|the) (?:to-?do|task) list\.?$", "", t, flags=re.IGNORECASE).strip()
         t = t.strip().strip('"').strip("'").strip("“").strip("”").rstrip(".")
         return t[:180]
 
@@ -1244,26 +1254,30 @@ class PixelBroOrchestrator:
                     break
 
         # 3. Direct task removal / deletion patterns ("remove the running around kfc task", "delete task ...")
-        rem_match = re.search(
-            r"(?:remove|delete|scratch|take\s+off|cancel)\s+(?:the\s+)?(.+?)(?:\s+task|\s+from\s+(?:my|the)\s+(?:to-?do|task)\s+list)$",
-            p_clean,
-            re.IGNORECASE,
-        )
-        if rem_match:
-            removed = self._remove_or_complete_matching_task(rem_match.group(1), complete_only=False)
-            if removed:
-                actions.append({"type": "task_removed", "item": removed})
+        p_norm = " ".join(p_clean.split())
+        m_rem_tail = re.search(r" (?:task|from (?:my|the) (?:to-?do|task) list)$", p_norm, re.IGNORECASE)
+        if m_rem_tail:
+            rem_head = p_norm[: m_rem_tail.start()]
+            m_rem_verb = re.search(r"\b(?:remove|delete|scratch|take off|cancel) (?:the )?", rem_head, re.IGNORECASE)
+            if m_rem_verb:
+                rem_target = rem_head[m_rem_verb.end():].strip()
+                if rem_target:
+                    removed = self._remove_or_complete_matching_task(rem_target, complete_only=False)
+                    if removed:
+                        actions.append({"type": "task_removed", "item": removed})
 
         # 4. Direct task completion patterns ("mark ... as done", "complete the ... task")
-        comp_match = re.search(
-            r"(?:complete|check\s+off|mark\s+as\s+(?:done|complete|completed)|finish)\s+(?:the\s+)?(.+?)(?:\s+task)?$",
-            p_clean,
+        m_comp_verb = re.search(
+            r"\b(?:complete|check off|mark as (?:done|complete|completed)|finish) (?:the )?",
+            p_norm,
             re.IGNORECASE,
         )
-        if comp_match:
-            completed = self._remove_or_complete_matching_task(comp_match.group(1), complete_only=True)
-            if completed:
-                actions.append({"type": "task_completed", "item": completed})
+        if m_comp_verb:
+            comp_target = re.sub(r" task$", "", p_norm[m_comp_verb.end():], flags=re.IGNORECASE).strip()
+            if comp_target:
+                completed = self._remove_or_complete_matching_task(comp_target, complete_only=True)
+                if completed:
+                    actions.append({"type": "task_completed", "item": completed})
 
         # 5. "Remember that ..." / "forget that ...": the speaker's own facts (backend/facts.py), saved right away and
         # private to them (from a locked chat: only used in their locked chats). Never the shared household notes.
@@ -2957,8 +2971,17 @@ class PixelBroOrchestrator:
 
         # 2. Check if the Main Model tried to roleplay image synthesis or output a fake placeholder image
         lower = reply_text.lower()
+        has_placeholder_host = False
+        for m_url in re.finditer(r"https?://[^\s)\"'<>]+", reply_text, re.IGNORECASE):
+            try:
+                host = (urllib.parse.urlsplit(m_url.group(0)).hostname or "").lower()
+            except ValueError:
+                continue
+            if host == "via.placeholder.com" or host.endswith(".via.placeholder.com"):
+                has_placeholder_host = True
+                break
         is_fake_synthesis = (
-            "via.placeholder.com" in lower
+            has_placeholder_host
             or "initiating image synthesis" in lower
             or "running the diffusion specialist" in lower
             or "image synthesis complete" in lower

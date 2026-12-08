@@ -2036,7 +2036,13 @@ def _format_chat_thread_row(row: Any, profiles_map: Optional[Dict[str, Dict[str,
     return d
 
 
-_TITLE_SUFFIX_RE = re.compile(r"^(.*?)\s*\((\d+)\)$")
+def _strip_title_suffix(title: str) -> str:
+    """Strips a trailing numeric disambiguation suffix like ' (2)' in O(n) time."""
+    if title.endswith(")"):
+        idx = title.rfind("(")
+        if idx != -1 and title[idx + 1 : -1].isdigit():
+            return title[:idx].strip()
+    return title
 
 
 def unique_chat_title(title: str, exclude_chat_id: Optional[str] = None) -> str:
@@ -2053,8 +2059,7 @@ def unique_chat_title(title: str, exclude_chat_id: Optional[str] = None) -> str:
     taken = {(r["title"] or "").strip().lower() for r in rows}
     if clean.lower() not in taken:
         return clean
-    m = _TITLE_SUFFIX_RE.match(clean)
-    base = (m.group(1).strip() if m else clean) or "New Chat"
+    base = _strip_title_suffix(clean) or "New Chat"
     n = 2
     while True:
         suffix = f" ({n})"

@@ -902,10 +902,17 @@ class RuntimeManager:
                 f"Download {DEFAULT_VISION_MODEL} in Models to enable image analysis.",
             }
         slot_cfg = vision
+        gen_root = os.path.abspath(str(GENERATED_DIR))
+        proj_root = os.path.abspath(str(PROJECT_ROOT))
+        full_image_path = os.path.normpath(os.path.abspath(str(image_path)))
+        if not (full_image_path.startswith(gen_root + os.sep) or full_image_path.startswith(proj_root + os.sep)):
+            return {"ok": False, "error": "Invalid image path."}
         try:
-            b64 = base64.b64encode(image_path.read_bytes()).decode("ascii")
+            with open(full_image_path, "rb") as fh:
+                b64 = base64.b64encode(fh.read()).decode("ascii")
         except Exception as exc:
-            return {"ok": False, "error": f"Could not read image: {exc}"}
+            print(f"[runtime_manager] Could not read image: {exc}", flush=True)
+            return {"ok": False, "error": "Could not read image."}
 
         hint = f'The image was generated from this prompt: "{context_prompt[:600]}". ' if context_prompt else ""
         instruction = (

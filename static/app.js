@@ -557,27 +557,59 @@ function renderSecurityGateDOM() {
   const gateBadge = document.getElementById("pair-gate-badge");
 
   if (warnBox) {
+    const mkEl = (tag, text) => {
+      const el = document.createElement(tag);
+      el.textContent = text;
+      return el;
+    };
+    const tier = Number(g.cooldown_tier) || 0;
     if (isLocked) {
       warnBox.style.background = "rgba(var(--danger-rgb),0.16)";
       warnBox.style.borderColor = "var(--red-bright)";
       warnBox.style.color = "var(--danger-text)";
-      warnBox.innerHTML = `🚨 <strong>SECURITY GATE LOCKED (TIER ${g.cooldown_tier} COOLDOWN):</strong> Failed attempts: <b>${failed}</b>. Cooldown enforced globally across all networks/IPs.`;
+      warnBox.replaceChildren(
+        document.createTextNode("🚨 "),
+        mkEl("strong", `SECURITY GATE LOCKED (TIER ${tier} COOLDOWN):`),
+        document.createTextNode(" Failed attempts: "),
+        mkEl("b", String(failed)),
+        document.createTextNode(". Cooldown enforced globally across all networks/IPs.")
+      );
     } else if (failed >= 10) {
       warnBox.style.background = "rgba(var(--danger-rgb),0.18)";
       warnBox.style.borderColor = "var(--red-bright)";
       warnBox.style.color = "var(--danger-text)";
-      warnBox.innerHTML = `🚨 <strong>FINAL ATTEMPT WARNING (${rem} ATTEMPT LEFT):</strong> You have already reached ${failed} failed attempts. <b>1 more failed attempt</b> will immediately start <b>Tier ${nextTier} Cooldown (${escapeHtml(nextLabel)})</b>!`;
+      warnBox.replaceChildren(
+        document.createTextNode("🚨 "),
+        mkEl("strong", `FINAL ATTEMPT WARNING (${rem} ATTEMPT LEFT):`),
+        document.createTextNode(` You have already reached ${failed} failed attempts. `),
+        mkEl("b", "1 more failed attempt"),
+        document.createTextNode(" will immediately start "),
+        mkEl("b", `Tier ${nextTier} Cooldown (${String(nextLabel)})`),
+        document.createTextNode("!")
+      );
     } else if (failed > 0) {
       const isUrgent = rem <= 3;
       warnBox.style.background = isUrgent ? "rgba(var(--danger-rgb),0.15)" : "rgba(var(--amber-rgb),0.14)";
       warnBox.style.borderColor = isUrgent ? "var(--red-bright)" : "var(--amber-pin)";
       warnBox.style.color = isUrgent ? "var(--danger-text)" : "var(--amber-pin)";
-      warnBox.innerHTML = `⚠️ <strong>ATTEMPTS WARNING:</strong> <b>${rem} attempt${rem === 1 ? "" : "s"} remaining</b> before Security Gate lockout (${failed}/10 failed attempts).`;
+      warnBox.replaceChildren(
+        document.createTextNode("⚠️ "),
+        mkEl("strong", "ATTEMPTS WARNING:"),
+        document.createTextNode(" "),
+        mkEl("b", `${rem} attempt${rem === 1 ? "" : "s"} remaining`),
+        document.createTextNode(` before Security Gate lockout (${failed}/10 failed attempts).`)
+      );
     } else {
       warnBox.style.background = "rgba(var(--amber-rgb),0.1)";
       warnBox.style.borderColor = "var(--amber-pin)";
       warnBox.style.color = "var(--amber-pin)";
-      warnBox.innerHTML = `🛡️ <strong>SECURITY GATE ARMED:</strong> <b>10 attempts remaining</b> before lockout. After 10 failed attempts, each subsequent failed attempt escalates cooldown.`;
+      warnBox.replaceChildren(
+        document.createTextNode("🛡️ "),
+        mkEl("strong", "SECURITY GATE ARMED:"),
+        document.createTextNode(" "),
+        mkEl("b", "10 attempts remaining"),
+        document.createTextNode(" before lockout. After 10 failed attempts, each subsequent failed attempt escalates cooldown.")
+      );
     }
   } else if (warnText) {
     warnText.textContent = g.warning_message || "";
@@ -1856,13 +1888,14 @@ function renderNetworkHud(devices) {
       ? [d.kind === "mac" ? (t.chip || "Mac") : sys.cpu, g.name ? `${g.name}${g.vram_total_gb ? ` ${g.vram_total_gb} GB` : ""}` : "",
          sys.ram_total_gb ? `${sys.ram_total_gb} GB RAM` : um.total_gb ? `${um.total_gb} GB unified memory` : ""].filter(Boolean).join(" · ")
       : d.error || "Not reachable";
-    const memPct = d.kind === "mac" ? um.percent : g.vram_total_gb ? Math.round(((g.vram_total_gb - (g.vram_free_gb || 0)) / g.vram_total_gb) * 100) : null;
+    const rawMemPct = d.kind === "mac" ? um.percent : g.vram_total_gb ? Math.round(((g.vram_total_gb - (g.vram_free_gb || 0)) / g.vram_total_gb) * 100) : null;
+    const memPct = rawMemPct != null && isFinite(Number(rawMemPct)) ? Math.max(0, Math.min(100, Math.round(Number(rawMemPct)))) : null;
     const act = !d.online ? "Its jobs go to the other devices until it's back." : d.busy ? (d.busy.label || "Working") : "Idle";
     return `<div class="memory-die-card legion-hud net-hud-card${d.online ? "" : " is-offline"}">
       <div class="memory-die-title"><span>${escapeHtml(String(d.name || "Device").toUpperCase())}</span><span class="legion-hud-state" data-state="${state.toLowerCase()}">${state}</span></div>
       <div class="hud-hw-line">${escapeHtml(hw)}</div>
       <div class="legion-hud-vram-row"><span>${d.kind === "mac" ? "UNIFIED MEMORY" : "VIDEO MEMORY"}</span><span>${d.online && memPct != null ? `${memPct}%` : "--"}</span></div>
-      <div class="mem-bar-track"><div class="mem-bar-fill ${d.kind === "mac" ? "" : "legion-bar-fill"}" style="width:${d.online && memPct != null ? Math.min(100, memPct) : 0}%"></div></div>
+      <div class="mem-bar-track"><div class="mem-bar-fill ${d.kind === "mac" ? "" : "legion-bar-fill"}" style="width:${d.online && memPct != null ? memPct : 0}%"></div></div>
       <div class="legion-hud-activity">${escapeHtml(act)}</div></div>`;
   }).join("");
   setHtml(list, html);
@@ -2086,7 +2119,7 @@ function renderTelemetry(data) {
             <div style="color:var(--text-primary); font-weight:700;">${escapeHtml(m.name)}</div>
             <div style="font-size:9px; color:var(--amber-pin);">${escapeHtml(m.runtime)}</div>
           </div>
-          <span class="chip-badge">${m.memory_gb ? m.memory_gb + " GB" : "RESIDENT"}</span>
+          <span class="chip-badge">${m.memory_gb ? escapeHtml(String(m.memory_gb)) + " GB" : "RESIDENT"}</span>
         </div>`
         )
         .join(""));
@@ -3936,21 +3969,24 @@ function advancedFieldHtml(f, cfg) {
     return `<label class="adv-toggle${f.span ? " span-2" : ""}"><input type="checkbox" data-adv="${f.key}" ${v ? "checked" : ""} /> ${escapeHtml(f.label)}</label>`;
   }
   if (f.type === "seed") {
-    return `<label${span}>${escapeHtml(f.label)}<input type="number" class="form-input" data-adv="${f.key}" min="0" step="1" placeholder="Random" value="${v != null && v >= 0 ? v : ""}" />${hint}</label>`;
+    const seedVal = v != null && isFinite(Number(v)) && Number(v) >= 0 ? String(Math.floor(Number(v))) : "";
+    return `<label${span}>${escapeHtml(f.label)}<input type="number" class="form-input" data-adv="${escapeHtml(f.key)}" min="0" step="1" placeholder="Random" value="${escapeHtml(seedVal)}" />${hint}</label>`;
   }
   if (f.type === "text") {
-    return `<label${span}>${escapeHtml(f.label)}<input type="text" class="form-input" data-adv="${f.key}" value="${escapeHtml(v ?? "")}" placeholder="${escapeHtml(f.placeholder || "")}" spellcheck="false" />${hint}</label>`;
+    return `<label${span}>${escapeHtml(f.label)}<input type="text" class="form-input" data-adv="${escapeHtml(f.key)}" value="${escapeHtml(v ?? "")}" placeholder="${escapeHtml(f.placeholder || "")}" spellcheck="false" />${hint}</label>`;
   }
-  return `<label${span}>${escapeHtml(f.label)}<input type="number" class="form-input" data-adv="${f.key}" min="${f.min}" max="${f.max}" step="${f.step}" value="${v ?? ""}" />${hint}</label>`;
+  const numVal = v != null && v !== "" && isFinite(Number(v)) ? String(Number(v)) : "";
+  return `<label${span}>${escapeHtml(f.label)}<input type="number" class="form-input" data-adv="${escapeHtml(f.key)}" min="${escapeHtml(String(f.min ?? ""))}" max="${escapeHtml(String(f.max ?? ""))}" step="${escapeHtml(String(f.step ?? ""))}" value="${escapeHtml(numVal)}" />${hint}</label>`;
 }
 
 function speedSettingHtml(role, cfg) {
+  const safeRole = safeSettingsRole(role);
   const v = cfg.speed === "quick" ? "quick" : "detailed";
-  const hint = role === "music"
+  const hint = safeRole === "music"
     ? "Detailed uses the studio-quality model (about 20 minutes for a 3-minute song). Quick uses the fast model: a song of up to a minute in a few minutes."
     : "Detailed uses the size and length below. Quick renders 512×320, 5-second clips in a fraction of the time.";
   return `<div class="sheet-group-label">Quick or detailed</div>
-    <select class="form-select" data-speed="${role}">
+    <select class="form-select" data-speed="${escapeHtml(safeRole)}">
       <option value="detailed" ${v === "detailed" ? "selected" : ""}>Detailed (best quality, slower)</option>
       <option value="quick" ${v === "quick" ? "selected" : ""}>Quick (faster, simpler)</option>
     </select>
@@ -3958,24 +3994,27 @@ function speedSettingHtml(role, cfg) {
 }
 
 function lengthSettingsHtml(role, cfg) {
+  const safeRole = safeSettingsRole(role);
+  const musicDur = Number(cfg.duration_sec) || 90;
+  const videoDur = Number(cfg.duration_sec) || 4;
   return `
     ${
-      role === "music"
+      safeRole === "music"
         ? `<div class="sheet-group-label">Song length</div>
            <div class="sheet-range">
-             <input type="range" min="15" max="300" step="5" value="${cfg.duration_sec || 90}" data-music-duration />
-             <output data-music-duration-label>${formatDuration(cfg.duration_sec || 90)}</output>
+             <input type="range" min="15" max="300" step="5" value="${musicDur}" data-music-duration />
+             <output data-music-duration-label>${escapeHtml(formatDuration(musicDur))}</output>
            </div>
            <p class="sheet-hint">Every song is this long unless the request names a length, like "a 30 second jingle".</p>
            ${speedSettingHtml("music", cfg)}`
         : ""
     }
     ${
-      role === "video"
+      safeRole === "video"
         ? `<div class="sheet-group-label">Clip length</div>
            <div class="sheet-range">
-             <input type="range" min="2" max="20" step="1" value="${cfg.duration_sec || 4}" data-video-duration />
-             <output data-video-duration-label>${cfg.duration_sec || 4} s</output>
+             <input type="range" min="2" max="20" step="1" value="${videoDur}" data-video-duration />
+             <output data-video-duration-label>${videoDur} s</output>
            </div>
            <p class="sheet-hint">Every clip is this long unless the request names a length. Longer clips take proportionally longer to render (about 5 minutes per 4 seconds at the default size). Over 10 seconds, consider Low-memory mode.</p>
            ${speedSettingHtml("video", cfg)}
@@ -3997,6 +4036,13 @@ function lengthSettingsHtml(role, cfg) {
 
 // Settings live on their own panel at the top of Models, one job at a time, instead of inside the model picker.
 const SETTINGS_ROLES = ["diffusion", "music", "video", "main", "coding", "reasoning", "standby"];
+const SETTINGS_ROLE_MAP = Object.freeze({
+  diffusion: "diffusion", music: "music", video: "video",
+  main: "main", coding: "coding", reasoning: "reasoning", standby: "standby",
+});
+function safeSettingsRole(role) {
+  return Object.prototype.hasOwnProperty.call(SETTINGS_ROLE_MAP, role) ? SETTINGS_ROLE_MAP[role] : "diffusion";
+}
 const SETTINGS_LABELS = { diffusion: "Images", music: "Music", video: "Video", main: "Chat", coding: "Coding", reasoning: "Reasoning", standby: "Standby" };
 const SETTINGS_BLURB = {
   diffusion: "Steps, guidance, size, seed and what to avoid.",
@@ -4012,9 +4058,9 @@ function settingsRole() {
   if (!modelsState.settingsRole) {
     let saved = "";
     try { saved = localStorage.getItem("pixelbro_settings_job") || ""; } catch (_) {}
-    modelsState.settingsRole = SETTINGS_ROLES.includes(saved) ? saved : "diffusion";
+    modelsState.settingsRole = safeSettingsRole(saved);
   }
-  return modelsState.settingsRole;
+  return safeSettingsRole(modelsState.settingsRole);
 }
 
 function renderSettingsPanel() {
@@ -4030,26 +4076,29 @@ function renderSettingsPanel() {
 }
 
 function settingsFormHtml(role, statusId) {
-  const cfg = (currentSettings.models || {})[role] || {};
-  const cli = !ADVANCED_FIELDS[role] ? ((catalogData && catalogData.llama_cpp_cli_previews) || {})[role] || "" : "";
-  const entry = findCatalogEntry(cfg.model_id, role);
+  const safeRole = safeSettingsRole(role);
+  const safeStatusId = statusId === "role-sheet-status" ? "role-sheet-status" : "gen-settings-status";
+  const cfg = (currentSettings.models || {})[safeRole] || {};
+  const cli = !ADVANCED_FIELDS[safeRole] ? ((catalogData && catalogData.llama_cpp_cli_previews) || {})[safeRole] || "" : "";
+  const entry = findCatalogEntry(cfg.model_id, safeRole);
   return `
-    <div data-settings-scope="${role}">
-      <p class="gen-settings-using">Using <strong>${escapeHtml(entry ? entry.name : cfg.model_id || "no model")}</strong> <button type="button" class="link-btn" data-change-role="${role}">Change model</button></p>
-      ${lengthSettingsHtml(role, cfg)}
-      <div class="sheet-group-label">${role === "music" || role === "video" ? "More settings" : "Settings"}</div>
-      <div class="sheet-form-grid">${advancedFields(role).map((f) => advancedFieldHtml(f, cfg)).join("")}</div>
+    <div data-settings-scope="${escapeHtml(safeRole)}">
+      <p class="gen-settings-using">Using <strong>${escapeHtml(entry ? entry.name : cfg.model_id || "no model")}</strong> <button type="button" class="link-btn" data-change-role="${escapeHtml(safeRole)}">Change model</button></p>
+      ${lengthSettingsHtml(safeRole, cfg)}
+      <div class="sheet-group-label">${safeRole === "music" || safeRole === "video" ? "More settings" : "Settings"}</div>
+      <div class="sheet-form-grid">${advancedFields(safeRole).map((f) => advancedFieldHtml(f, cfg)).join("")}</div>
       ${cli ? `<details class="sheet-cli-wrap"><summary>Equivalent llama.cpp command</summary><div class="sheet-cli"><code>${escapeHtml(cli)}</code></div></details>` : ""}
       <div class="gen-settings-foot">
-        <span class="sheet-status" id="${statusId}" role="status" aria-live="polite"></span>
-        <button type="button" class="btn-crimson" data-adv-save>Save ${escapeHtml(SETTINGS_LABELS[role].toLowerCase())} settings</button>
+        <span class="sheet-status" id="${safeStatusId}" role="status" aria-live="polite"></span>
+        <button type="button" class="btn-crimson" data-adv-save>Save ${escapeHtml(SETTINGS_LABELS[safeRole].toLowerCase())} settings</button>
       </div>
     </div>`;
 }
 
 function showSettingsFor(role) {
-  modelsState.settingsRole = role;
-  try { localStorage.setItem("pixelbro_settings_job", role); } catch (_) {}
+  const safeRole = safeSettingsRole(role);
+  modelsState.settingsRole = safeRole;
+  try { localStorage.setItem("pixelbro_settings_job", safeRole); } catch (_) {}
   renderSettingsPanel();
 }
 
@@ -4057,29 +4106,30 @@ function renderRoleSheet(role, opts = {}) {
   const sheet = document.getElementById("role-sheet");
   const body = document.getElementById("role-sheet-body");
   if (!sheet || !body || !currentSettings || !catalogData) return;
-  const rm = roleMeta(role);
-  const cfg = (currentSettings.models || {})[role] || {};
-  const options = sheetOptions(role);
+  const safeRole = safeSettingsRole(role);
+  const rm = roleMeta(safeRole);
+  const cfg = (currentSettings.models || {})[safeRole] || {};
+  const options = sheetOptions(safeRole);
   const scroll = opts.keepScroll ? body.scrollTop : 0;
   document.getElementById("role-sheet-eyebrow").textContent = `${rm.icon}  ${rm.name}`;
   if (modelsState.sheetMode === "settings") {
-    document.getElementById("role-sheet-title").textContent = `${SETTINGS_LABELS[role]} settings`;
-    body.innerHTML = settingsFormHtml(role, "role-sheet-status");
+    document.getElementById("role-sheet-title").textContent = `${SETTINGS_LABELS[safeRole]} settings`;
+    body.innerHTML = settingsFormHtml(safeRole, "role-sheet-status");
     body.scrollTop = scroll;
     return;
   }
   document.getElementById("role-sheet-title").textContent = "Choose a model";
   const suggested = options.filter((o) => o.group === "suggested");
   const downloaded = options.filter((o) => o.group === "downloaded");
-  const isText = !["diffusion", "music", "video"].includes(role);
+  const isText = !["diffusion", "music", "video"].includes(safeRole);
   body.innerHTML = `
-    <p class="sheet-intro">${escapeHtml(rm.job)}${role === "standby" ? " Pick something smaller than the chat model so both fit in memory." : ""}</p>
+    <p class="sheet-intro">${escapeHtml(rm.job)}${safeRole === "standby" ? " Pick something smaller than the chat model so both fit in memory." : ""}</p>
     <div class="sheet-status" id="role-sheet-status" role="status" aria-live="polite">${escapeHtml(modelsState.sheetStatus || "")}</div>
     <div class="sheet-group-label">Suggested for the Mac</div>
-    <div class="model-options">${suggested.map((o) => optionHtml(role, o, cfg)).join("")}</div>
-    ${downloaded.length ? `<div class="sheet-group-label">Also downloaded</div><div class="model-options">${downloaded.map((o) => optionHtml(role, o, cfg)).join("")}</div>` : ""}
+    <div class="model-options">${suggested.map((o) => optionHtml(safeRole, o, cfg)).join("")}</div>
+    ${downloaded.length ? `<div class="sheet-group-label">Also downloaded</div><div class="model-options">${downloaded.map((o) => optionHtml(safeRole, o, cfg)).join("")}</div>` : ""}
     ${
-      role !== "music" && role !== "video"
+      safeRole !== "music" && safeRole !== "video"
         ? `<form class="sheet-custom" data-custom-form>
              <label class="sheet-group-label" for="role-custom-input">${isText ? "Use a model by name" : "Use a model by Hugging Face ID"}</label>
              <div class="sheet-custom-row">
@@ -4089,18 +4139,19 @@ function renderRoleSheet(role, opts = {}) {
            </form>`
         : ""
     }
-    <button type="button" class="sheet-settings-link" data-open-settings="${role}">
-      <span><strong>Settings for ${escapeHtml(rm.name.toLowerCase())}</strong><small>${escapeHtml(SETTINGS_BLURB[role] || "")}</small></span>
+    <button type="button" class="sheet-settings-link" data-open-settings="${escapeHtml(safeRole)}">
+      <span><strong>Settings for ${escapeHtml(rm.name.toLowerCase())}</strong><small>${escapeHtml(SETTINGS_BLURB[safeRole] || "")}</small></span>
       <span aria-hidden="true">→</span>
     </button>`;
   body.scrollTop = scroll;
 }
 
 function openRoleSheet(role, mode = "models") {
-  modelsState.sheetRole = role;
-  modelsState.sheetMode = mode;
+  const safeRole = safeSettingsRole(role);
+  modelsState.sheetRole = safeRole;
+  modelsState.sheetMode = mode === "settings" ? "settings" : "models";
   modelsState.sheetStatus = "";
-  renderRoleSheet(role);
+  renderRoleSheet(safeRole);
   document.getElementById("role-sheet-backdrop").hidden = false;
   document.getElementById("role-sheet").hidden = false;
   document.body.classList.add("role-sheet-open");
@@ -4737,9 +4788,9 @@ function syncActiveProfileSelect() {
 /** The card other household members see for a profile (the server sends them only these fields). */
 function limitedProfileCardHtml(p, extraClass = "") {
   return `
-        <div class="panel-box profile-card-limited ${extraClass}" style="background:var(--bg-deep); margin-bottom:0;">
+        <div class="panel-box profile-card-limited ${escapeHtml(extraClass)}" style="background:var(--bg-deep); margin-bottom:0;">
           <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-            <span style="display:inline-block; width:10px; height:10px; border-radius:50%; background:${escapeHtml(p.avatar_color || "#4a8dff")};"></span>
+            <span style="display:inline-block; width:10px; height:10px; border-radius:50%; background:${safeColor(p.avatar_color) || "#4a8dff"};"></span>
             <strong style="font-size:14px; color:var(--text-primary);">${escapeHtml(p.display_name)}</strong>
             ${p.honorific ? `<span class="chip-badge" style="color:var(--amber-pin); border-color:var(--amber-pin);">Addresses As: "${escapeHtml(p.honorific)}"</span>` : ""}
           </div>
@@ -6501,7 +6552,8 @@ function initials(name) {
 }
 
 function safeColor(c) {
-  return /^#[0-9a-f]{3,8}$/i.test(String(c || "")) ? c : "";
+  const s = String(c || "");
+  return /^#[0-9a-f]{3,8}$/i.test(s) ? escapeHtml(s) : "";
 }
 
 async function loadFacts(profileId, force = false) {
@@ -6569,15 +6621,17 @@ function factsSectionHtml(p, editable) {
       ${byCat[c].map((f) => {
         const src = f.source === "asked" ? "asked to remember" : f.source === "hand" ? "written by hand" : "learned from chats";
         const scope = f.scope === "private" ? "locked chats only" : "any chat with them";
+        const fid = Number(f.id) || 0;
+        const mentions = Number(f.mentions) || 0;
         if (peopleState.editingFact === f.id) {
-          return `<div class="fact-item" data-fact="${f.id}">
+          return `<div class="fact-item" data-fact="${fid}">
             <input class="form-input" data-fact-edit-text value="${escapeHtml(f.fact)}" maxlength="240" style="flex:1" />
             <select class="form-select" data-fact-edit-cat style="width:140px">${FACT_CATEGORIES.map(([cid, cl]) => `<option value="${cid}"${cid === f.category ? " selected" : ""}>${escapeHtml(cl)}</option>`).join("")}</select>
             <span class="fact-btns" style="opacity:1"><button type="button" data-fact-save title="Save">✓</button><button type="button" data-fact-cancel title="Cancel">✕</button></span>
           </div>`;
         }
-        return `<div class="fact-item" data-fact="${f.id}">
-          <span class="fact-text">${escapeHtml(f.fact)}<span class="fact-meta">${escapeHtml(src)} · ${escapeHtml(scope)}${f.mentions > 1 ? ` · mentioned ${f.mentions}×` : ""}</span></span>
+        return `<div class="fact-item" data-fact="${fid}">
+          <span class="fact-text">${escapeHtml(f.fact)}<span class="fact-meta">${escapeHtml(src)} · ${escapeHtml(scope)}${mentions > 1 ? ` · mentioned ${mentions}×` : ""}</span></span>
           ${editable ? `<span class="fact-btns">
             <button type="button" data-fact-scope title="${f.scope === "private" ? "Allow in any chat with them" : "Only use in their locked chats"}">${f.scope === "private" ? "🔒" : "🔓"}</button>
             <button type="button" data-fact-edit title="Edit">✎</button>
@@ -6631,7 +6685,7 @@ function renderPersonDetail() {
       <span class="person-avatar lg" style="${color ? `--pc:${color}` : ""}">${escapeHtml(initials(p.display_name))}</span>
       <div>
         <h2>${escapeHtml(p.display_name)}</h2>
-        <div class="person-sub">${escapeHtml(p.role_relation || "Household member")} · PixelBro calls them “${escapeHtml(p.honorific || p.display_name)}” · ${p.interaction_count || 0} chats${devs ? ` · ${escapeHtml(devs)}` : ""}</div>
+        <div class="person-sub">${escapeHtml(p.role_relation || "Household member")} · PixelBro calls them “${escapeHtml(p.honorific || p.display_name)}” · ${Number(p.interaction_count) || 0} chats${devs ? ` · ${escapeHtml(devs)}` : ""}</div>
       </div>
       <div class="person-actions">
         ${editable ? `<button type="button" class="btn-outline${publicPreviews.has(p.profile_id) ? " is-on" : ""}" data-person-preview>${p.profile_id === mine ? "How others see me" : "As others see it"}</button>
@@ -7241,7 +7295,7 @@ async function loadStudioPanel() {
     ${me.traits && me.traits.length ? `<div class="studio-chips"><b>Traits</b>${chips(me.traits)}</div>` : ""}
     ${me.interests && me.interests.length ? `<div class="studio-chips"><b>Into lately</b>${chips(me.interests)}</div>` : ""}
     ${me.likes_making && me.likes_making.length ? `<div class="studio-chips"><b>Likes making</b>${chips(me.likes_making)}</div>` : ""}
-    <div class="studio-mood">Mood: ${escapeHtml(me.mood || "curious")} · ${me.creations || 0} creation${me.creations === 1 ? "" : "s"} so far</div>`);
+    <div class="studio-mood">Mood: ${escapeHtml(me.mood || "curious")} · ${Number(me.creations) || 0} creation${Number(me.creations) === 1 ? "" : "s"} so far</div>`);
   const ta = document.getElementById("studio-summary");
   if (ta && document.activeElement !== ta) ta.value = me.summary || "";
 }
@@ -7351,7 +7405,7 @@ function networkDeviceHtml(d) {
         ${tierLine}
       </div>
       <div class="network-device-actions">
-        ${canUpdate ? `<button type="button" class="btn-crimson network-update">Update to ${escapeHtml(upd.local_version || "new version")}${upd.local_build ? ` · build ${upd.local_build}` : ""}</button>` : ""}
+        ${canUpdate ? `<button type="button" class="btn-crimson network-update">Update to ${escapeHtml(upd.local_version || "new version")}${upd.local_build ? ` · build ${escapeHtml(String(upd.local_build))}` : ""}</button>` : ""}
         ${d.id === "mac" ? "" : `<button type="button" class="btn-outline btn-danger network-remove" data-node="${escapeHtml(d.id)}" data-name="${escapeHtml(d.name)}">Remove</button>`}
       </div>
     </div>
@@ -7656,7 +7710,7 @@ function renderLegionPanel(st) {
   const gpu = st.gpu || {};
   const bits = [`<strong>${escapeHtml(st.name || "Legion")}</strong>`];
   if (st.online) {
-    if (gpu.name) bits.push(escapeHtml(gpu.name) + (gpu.vram_total_gb ? ` · ${gpu.vram_total_gb}&nbsp;GB` : ""));
+    if (gpu.name) bits.push(escapeHtml(gpu.name) + (gpu.vram_total_gb ? ` · ${escapeHtml(String(gpu.vram_total_gb))}&nbsp;GB` : ""));
     if (st.paused) bits.push("paused on the PC: its jobs run on the Mac until it's resumed");
     else if (st.busy) bits.push(`busy: ${escapeHtml(String(st.busy.label || "working").toLowerCase())}`);
     else bits.push("idle and ready");

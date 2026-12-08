@@ -21,6 +21,7 @@ the signed APK and Android refuses to install an older one over a newer one, so 
 import hashlib
 import io
 import json
+import os
 import re
 import secrets
 import shutil
@@ -63,10 +64,14 @@ def _save(rec: Dict[str, Any]) -> None:
 
 
 def get(pid: str) -> Optional[Dict[str, Any]]:
-    if not pid.isalnum() or len(pid) > 40:
+    if not pid or not pid.isalnum() or len(pid) > 40:
+        return None
+    base = os.path.abspath(str(_dir()))
+    rec_path = os.path.normpath(os.path.join(base, f"{pid}.json"))
+    if not rec_path.startswith(base + os.sep):
         return None
     try:
-        return json.loads(_record_path(pid).read_text(encoding="utf-8"))
+        return json.loads(Path(rec_path).read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return None
 
@@ -314,6 +319,11 @@ def delete(pid: str) -> bool:
     rec = get(pid)
     if not rec or rec.get("status") == "live":
         return False
-    (_dir() / rec["file"]).unlink(missing_ok=True)
-    _record_path(pid).unlink(missing_ok=True)
+    base = os.path.abspath(str(_dir()))
+    pkg_file = os.path.normpath(os.path.join(base, str(rec.get("file") or "")))
+    rec_file = os.path.normpath(os.path.join(base, f"{pid}.json"))
+    if pkg_file.startswith(base + os.sep):
+        Path(pkg_file).unlink(missing_ok=True)
+    if rec_file.startswith(base + os.sep):
+        Path(rec_file).unlink(missing_ok=True)
     return True
